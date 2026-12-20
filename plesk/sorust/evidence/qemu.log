@@ -1,0 +1,96 @@
+CPIO bytes 46789992
+Linux 6.12.117+deb13-cloud-amd64
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+NO_DOCKER_NO_PYTHON OK
+OK dsllm34_fees, Sorust worker v1, PHP 8.2–8.4, Linux x86_64
+FD3 handoff test process ready
+FD3_WORKER_UID_10002 PASS
+php PASS 259 values, 4 rejected, p50 2.38 us, p95 4.81 us
+sorust PASS 259 values, 4 rejected, p50 674.62 us, p95 2158.25 us
+Wire failures PASS 6 malformed frames and 3 configuration errors
+PASS dostawcy PHP, RSA, zgodność płatności, Von Halsky, ponowienia, stan magazynu
+PASS kuchnie-poznan korpus received, podział kwoty, podpis, SVGDoc
+PASS cnc-lodz panel received, podział kwoty, podpis, SVGDoc
+PASS cnc-lodz uchwyt received, podział kwoty, podpis, SVGDoc
+PASS serwis-gdansk opony received, podział kwoty, podpis, SVGDoc
+PASS 6 procesów PHP, 1 zatwierdzenie płatności, 5 konfliktów
+COMMERCE34 PASS
+PASS SALES DSL · NL, podgląd, niedozwolone pola, role, konflikt, publikacja, rollback
+PASS SALES kitchen stripe · oferta 246000 gr · rozliczona prowizja 60000 gr · wycofanie zgody
+PASS SALES cnc payu · oferta 369000 gr · rozliczona prowizja 90000 gr · wycofanie zgody
+PASS SALES service p24 · oferta 123000 gr · rozliczona prowizja 30000 gr · wycofanie zgody
+PASS SALES 3/3 · prowizje 180000 gr · korekta 30000 gr · brak ponownej aktywacji
+PASS SALES osobna firma · zmiana ceny, zachowanie wybranej bramki, brak prowizji bez polecenia
+PASS SALES restart · 3 firmy, 3 prowizje, 1 zwrot z korektą, 2 aktywne wdrożenia, podpisany SDC1.
+PASS SALES SVGDoc Umowa.pdf · integralność podpisu i załącznika
+PASS SALES SVGDoc UPO.xml · integralność podpisu i załącznika
+PASS cnc-lodz.svgdoc.svg import, photo, edit, restore, signed export, archive import, grant read/edit/revoke
+PASS kuchnie-poznan.svgdoc.svg import, photo, edit, restore, signed export, archive import, grant read/edit/revoke
+PASS serwis-gdansk.svgdoc.svg import, photo, edit, restore, signed export, archive import, grant read/edit/revoke
+PASS quota 3+3, completed order unlocks three slots, fourth and seventh blocked
+PASS kuchnie-poznan profiles, sessions, opt-in and reporting, tenant isolation
+PASS cnc-lodz profiles, sessions, opt-in and reporting, tenant isolation
+PASS serwis-gdansk profiles, sessions, opt-in and reporting, tenant isolation
+PASS 72 v22 quote parity cases across 8 templates, including 14 rejected combinations
+PASS external local directory, UserInfo fixture, IDCard mapping, TOTP replay, session revocation, SDC1 + signature tamper
+MODULES34 PASS
+nginx version: nginx/1.26.3
+PHP 8.4.27 (fpm-fcgi) (built: Oct 21 2026 07:53:46) (NTS)
+Copyright (c) The PHP Group
+Built by Debian
+Zend Engine v4.4.27, Copyright (c) Zend Technologies
+nginx: the configuration file /etc/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx.conf test is successful
+[20-Dec-2026 15:53:24] NOTICE: configuration file /etc/fpm.conf test is successful
+[20-Dec-2026 15:53:24] NOTICE: fpm is running, pid 167
+[20-Dec-2026 15:53:24] NOTICE: ready to handle connections
+[20-Dec-2026 15:53:24] NOTICE: systemd monitor interval set to 10000ms
+NGINX_FPM_SORUST_UP
+PASS wdrozenia php-fpm + Sorust, 5 paths denied, Host 421
+PASS application php-fpm + Sorust, 5 paths denied, Host 421
+PASS szybkawycena php-fpm + Sorust, 5 paths denied, Host 421
+PASS personauth php-fpm + Sorust, 5 paths denied, Host 421
+PASS wdrozenia HTML JS CSS /auth/me config
+PASS application HTML JS CSS /auth/me config
+PASS szybkawycena HTML JS CSS /auth/me config
+PASS kuchnie-poznan korpus oversize 149900 page /catalog /plan guard 403
+PASS cnc-lodz panel courier 42500 page /catalog /plan guard 403
+PASS cnc-lodz uchwyt locker 3900 page /catalog /plan guard 403
+PASS serwis-gdansk opony service 24000 page /catalog /plan guard 403
+PASS kuchnie-poznan PWA 8/8 HTTP SHA-256
+PASS cnc-lodz PWA 8/8 HTTP SHA-256
+PASS serwis-gdansk PWA 8/8 HTTP SHA-256
+WEB34 PASS
+PORTAL wdrozenia sorust OK
+PORTAL application sorust OK
+PORTAL szybkawycena sorust OK
+CHECKOUT kuchnie-poznan korpus 149900 SVGDoc PASS
+CHECKOUT cnc-lodz panel 42500 SVGDoc PASS
+CHECKOUT cnc-lodz uchwyt 3900 SVGDoc PASS
+CHECKOUT serwis-gdansk opony 24000 SVGDoc PASS
+HTTP34 PASS 3/3 stores 4/4 orders total=220300 fee=17624 PLN grosz
+HTTP34 PASS
+[20-Dec-2026 15:53:42] NOTICE: Terminating ...
+[20-Dec-2026 15:53:42] NOTICE: exiting, bye-bye!
+[20-Dec-2026 15:53:42] NOTICE: fpm is running, pid 176
+[20-Dec-2026 15:53:42] NOTICE: ready to handle connections
+[20-Dec-2026 15:53:42] NOTICE: systemd monitor interval set to 10000ms
+PORTAL wdrozenia sorust OK
+PORTAL application sorust OK
+PORTAL szybkawycena sorust OK
+READ kuchnie-poznan korpus 149900 SVGDoc PASS
+READ cnc-lodz panel 42500 SVGDoc PASS
+READ cnc-lodz uchwyt 3900 SVGDoc PASS
+READ serwis-gdansk opony 24000 SVGDoc PASS
+HTTP34 PASS 3/3 stores 4/4 orders total=220300 fee=17624 PLN grosz
+RESTART34 PASS
+[20-Dec-2026 15:53:47] NOTICE: Terminating ...
+HARNESS34 PASS
+GUEST_STATUS=0
+[20-Dec-2026 15:53:47] NOTICE: exiting, bye-bye!
+[   56.184507] reboot: Power down

@@ -1,0 +1,32 @@
+{
+    "cnc-lodz": {
+        "app.css": "00b11b2b90c12fb58ee41331ee0c7da9d717e6edbf62328e307a305f2c5f7152",
+        "app.js": "04276e47ec53d6b96f5fbda2a0142e69af4d65fedb35a36a53aea697418f2426",
+        "config.json": "9d3d6f6f0aa85b36cfb753581e7662027b966ee3d0ff63d36ed2519d5faae605",
+        "icon-192.png": "1b5511d48be45d0fbbe3f622d6108b8559583995e4513af2f423fc495bcb3aa1",
+        "icon-512.png": "8b0046b6e3f5f26010236d98ae51bd86656e48108d6051fe5b8bcceef53c8f51",
+        "index.html": "6a1b396355f5fc6a4500b46761230653332802a08dbb5dc792e831a9aa490855",
+        "manifest.webmanifest": "689b2acacd452fdced202d7c30c773b706b5091d65e3287bd0ed94c940feedfc",
+        "sw.js": "9af83f6a781128581ec9bec8c2c617a0db8855d5d81bc5b02d1486e14a35042a"
+    },
+    "kuchnie-poznan": {
+        "app.css": "00b11b2b90c12fb58ee41331ee0c7da9d717e6edbf62328e307a305f2c5f7152",
+        "app.js": "4e13505e1a0d8375dbbb00a202da28562340db964c46614194c99ecea9a6ef36",
+        "config.json": "9d505389f9a8f6953fcac2a473d2fb671136eb34ea12e8a04931c9ef7707481d",
+        "icon-192.png": "df0e1dc909b1086218cdbeed9e59628bcca9c0e02c7974926c96df3ff19006c7",
+        "icon-512.png": "ef1e19196c7ef50014e82332c0a9133a02e0e1e7c33019c752ed4738b8b73bee",
+        "index.html": "30c42ada1fe246947a3b7e024f3564dfb5b6b4b93701d26259a6bc29f2163e1c",
+        "manifest.webmanifest": "d72c2fdc28adf1a37473cf68645b0ad21df27fbf1bb1555c03a2561bfc9f104d",
+        "sw.js": "8850aac8a8de2807d8b7279cf26006ea37c62d0bc719efc9f75c3683165b6845"
+    },
+    "serwis-gdansk": {
+        "app.css": "00b11b2b90c12fb58ee41331ee0c7da9d717e6edbf62328e307a305f2c5f7152",
+        "app.js": "a1d246651a3ac3042955a447b4a7a094c6097e70c7a075f6ae1511b49331252e",
+        "config.json": "4cf0a88c0fe638b4330e6add89a53324b2cbcdb8969fa9847c32fb800470c7bf",
+        "icon-192.png": "6746f3f0d69a068b805be11d9ff146abe3569c7393c2bc697a3a7cae99bb036e",
+        "icon-512.png": "7aa2eb89cbe7af6049299f46c6ac85d707df9afd276d8ebca34f3d0e95340d3d",
+        "index.html": "6a514c2b6667f05ad62db6468a26cf732b5e452ba8c91ef54ce9137322ea6b3b",
+        "manifest.webmanifest": "b7b65588d5fc03543ad3b1196a10ee2e9486933b379075613b0ca08d5be53d6b",
+        "sw.js": "12a1c912e9d7fea6ded20b9ac6353367fb773d4aa5d0bd81e03e08368cecb276"
+    }
+}

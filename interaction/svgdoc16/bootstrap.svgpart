@@ -1,0 +1,21 @@
+<foreignObject width="100%" height="100%" id="surface"/><script><![CDATA[(function bootstrap() {
+    if (window.self !== window.top) return;
+    const get = (id) => document.getElementById(id).textContent,
+      reader = get("reader"),
+      t = get("svgdoc-collection");
+    if (!/^(SDC1|SDPUBLIC1)\.[A-Za-z0-9+/]+=*$/.test(t)) return;
+    const html = new TextDecoder().decode(
+      Uint8Array.from(atob(reader), (s) => s.charCodeAt(0)),
+    );
+    const f = document.createElementNS(
+      "http://www.w3.org/1999/xhtml",
+      "iframe",
+    );
+    f.setAttribute("title", "SVGDoc");
+    f.setAttribute(
+      "style",
+      "display:block;width:100%;height:100%;border:0;background:#f6f7f4",
+    );
+    f.srcdoc = html.replace("@@PAYLOAD@@", t);
+    document.getElementById("surface").appendChild(f);
+  })()]]></script></svg>

@@ -1,0 +1,23 @@
+{
+  "schema": "dsllm.purchase/33",
+  "currency": "PLN",
+  "slots": ["09:00", "12:00", "15:00"],
+  "max_days": 90,
+  "stores": {
+    "kuchnie-poznan": {
+      "org": "1234563218", "name": "Kuchnie Poznań", "default": "korpus",
+      "items": {"korpus":{"delivery":"oversize","assembly":true,"payment":"shop_demo","keywords":["szafka","korpus"]}}
+    },
+    "cnc-lodz": {
+      "org": "1234567819", "name": "CNC Łódź", "default": "panel",
+      "items": {
+        "panel":{"delivery":"courier","geometry":[800,480,4,8],"payment":"inpost_pay","keywords":["panel","płyta"]},
+        "uchwyt":{"delivery":"locker","points":["LOD01A","LOD02A"],"payment":"inpost_pay","keywords":["uchwyt","gałka"]}
+      }
+    },
+    "serwis-gdansk": {
+      "org": "1234567825", "name": "Serwis Gdańsk", "default": "opony",
+      "items":{"opony":{"delivery":"service","payment":"shop_demo","keywords":["opon","koła"]}}
+    }
+  }
+}

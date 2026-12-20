@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07634f">
+  <title>Zakupy · SzybkaWycena</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/commerce33.css">
+  <script defer src="/commerce33.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a href="/" class="brand" aria-label="SzybkaWycena, strona główna">
+        <svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true">
+          <path fill="currentColor" d="M2 11 21 1 40 11 21 21Z M2 14 19.5 23.5V41L2 31Z"/>
+          <path fill="currentColor" opacity=".65" d="M22.5 41V23.5L40 14V31Z"/>
+        </svg>
+        <span>Szybka<b>Wycena</b></span>
+      </a>
+      <span class="badge">Demo</span>
+      <div id="account"></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="context">
+      <nav class="picker" id="shop" aria-label="Zmień firmę">
+        <a href="/zakupy/kuchnie-poznan">Kuchnie Poznań</a>
+        <a href="/zakupy/cnc-lodz">CNC Łódź</a>
+        <a href="/zakupy/serwis-gdansk">Serwis Gdańsk</a>
+      </nav>
+      <span class="demo">Symulacja zakupu. Nie pobieramy pieniędzy.</span>
+    </div>
+    <ol id="progress" aria-label="Etapy zamówienia"></ol>
+    <div id="notice" role="alert" hidden tabindex="-1"></div>
+    <div id="screen"><p role="status">Pobieram ofertę…</p></div>
+    <p id="message" role="status" hidden></p>
+    <section id="history" aria-label="Zamówienia"></section>
+    <section id="external" aria-label="Zamówienia z innych platform"></section>
+    <noscript>Włącz JavaScript w przeglądarce, aby przejrzeć ofertę i złożyć zamówienie.</noscript>
+  </main>
+  <footer class="wrap">
+    <a href="/">Wróć do portalu</a>
+    <span>Dane przykładowe. Płatności, dostawy i rezerwacje są testowe.</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+Próba 20 grudnia 2026 r. na lokalnej dystrybucji testowej z trzema raportami i trzema podpisanymi wydaniami v30 z czytnikiem v32. Użyto wspólnego czytnika DSLLM 33.
+Dodatkowe testy z application-pl/studio/tests wykonano z DSLLM_RELEASE_VERSION=30.0.0.
+test_customer_exports_use_shared_reader (__main__.Reader33.test_customer_exports_use_shared_reader) ... ok
+test_import_never_reuses_embedded_reader (__main__.Reader33.test_import_never_reuses_embedded_reader) ... ok
+test_maximum_total_and_count (__main__.Reader33.test_maximum_total_and_count) ... ok
+test_only_offline_profile_exceeds_customer_limit (__main__.Reader33.test_only_offline_profile_exceeds_customer_limit) ... ok
+test_private_and_passive_paths_unchanged (__main__.Reader33.test_private_and_passive_paths_unchanged) ... ok
+test_studio020_roundtrip (__main__.Reader33.test_studio020_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.619s
+
+OK
+PASS text-only nested preview, save and round-trip
+Chromium 158.0.8127.0
+PASS 1152 Kuchnie Poznań
+PASS 1152 CNC Łódź
+PASS 1152 Serwis Gdańsk
+PASS 360 Kuchnie Poznań
+PASS 360 CNC Łódź
+PASS 360 Serwis Gdańsk
+PASS offline cover
+test_archive_100_edits_and_restore (test_projects29.ProjectsTest.test_archive_100_edits_and_restore) ... ok
+test_cloned_release_and_32_files (test_projects29.ProjectsTest.test_cloned_release_and_32_files) ... ok
+test_corrupted_file_does_not_get_overwritten (test_projects29.ProjectsTest.test_corrupted_file_does_not_get_overwritten) ... ok
+test_edit_archive_in_studio_as_new_revision (test_projects29.ProjectsTest.test_edit_archive_in_studio_as_new_revision) ... ok
+test_only_one_writer_at_same_revision (test_projects29.ProjectsTest.test_only_one_writer_at_same_revision) ... ok
+test_project_survives_move_without_db (test_projects29.ProjectsTest.test_project_survives_move_without_db) ... ok
+test_shell_rebuilt_and_unsafe_input_rejected (test_projects29.ProjectsTest.test_shell_rebuilt_and_unsafe_input_rejected) ... ok
+test_at_rest_envelope (test_secure30.Security.test_at_rest_envelope) ... ok
+test_grant_expiry_and_no_leakage (test_secure30.Security.test_grant_expiry_and_no_leakage) ... ok
+test_invalid_invite (test_secure30.Security.test_invalid_invite) ... ok
+test_issuer_wrong_pin_and_modified_shell (test_secure30.Security.test_issuer_wrong_pin_and_modified_shell) ... ok
+test_non_repeating_envelopes (test_secure30.Security.test_non_repeating_envelopes) ... ok
+test_race_one_invitation_and_revoke (test_secure30.Security.test_race_one_invitation_and_revoke) ... ok
+test_unprotected_downgrade (test_secure30.Security.test_unprotected_downgrade) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 4.089s
+
+OK

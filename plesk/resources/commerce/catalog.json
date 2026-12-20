@@ -1,0 +1,24 @@
+{
+  "kuchnie-poznan": {
+    "account": 331,
+    "products": {
+      "korpus": {"number": 101, "name": "Korpus szafki", "price_grosz": 149900, "stock": 30, "delivery": "oversize", "inpost_pay": false}
+    }
+  },
+  "cnc-lodz": {
+    "account": 332,
+    "products": {
+      "panel": {"number": 201, "name": "Panel frezowany CNC", "price_grosz": 42500, "stock": 30, "delivery": "courier", "inpost_pay": true},
+      "uchwyt": {"number": 202, "name": "Uchwyt CNC", "price_grosz": 3900, "stock": 30, "delivery": "locker", "inpost_pay": true}
+    },
+    "marketplace": [
+      {"id": 3320001, "order_id": "VH-332-1", "source": "inpsa", "item_id": "uchwyt", "price_grosz": 3900, "payment_done_grosz": 3900, "delivery_grosz": 0}
+    ]
+  },
+  "serwis-gdansk": {
+    "account": 333,
+    "products": {
+      "opony": {"number": 301, "name": "Wymiana opon", "price_grosz": 24000, "stock": 30, "delivery": "service", "inpost_pay": false}
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+    "schema": "sorust.php-component/v1",
+    "abi_version": 1,
+    "package": "dsllm34_fees",
+    "platform": "linux_x86_64",
+    "rustc": "1.85.1",
+    "source_sha256": "3aca8ff42f3b832f1b9e6fbcd708c9c9d06674263f13e53d5927f964bec5f1fc",
+    "php": {
+        "mode": "worker",
+        "min_version": "8.2",
+        "max_version": "8.4"
+    },
+    "headers": [],
+    "artifacts": [
+        {
+            "kind": "php-worker",
+            "path": "_bin/dsllm34-fees",
+            "sha256": "f7589a8195c04a9ab75f7e033e5135df3e3f3eb7a7a971ed1d1baa3381616530"
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oqlos-dsllm"
+version = "34.0.0"
+description = "DSLLM — restricted NL->DSL deployment specifications, SVGDoc studio, and PHP/Sorust server runtime"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "fastapi>=0.110",
+    "httpx>=0.25",
+    "pydantic>=2.0",
+    "cryptography>=42.0",
+    "keyring>=24.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["core"]
+include = ["dsllm*"]
+
+[tool.setuptools.package-data]
+dsllm = ["*.json"]

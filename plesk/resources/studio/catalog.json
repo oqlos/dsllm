@@ -1,0 +1,17 @@
+{
+  "kitchen": [
+    {"sku":"korpus","name":"Korpus szafki kuchennej","detail":"60 × 72 × 56 cm · dąb naturalny","amount_minor":149900},
+    {"sku":"front","name":"Front do zmywarki","detail":"60 × 72 cm · biały mat","amount_minor":27900},
+    {"sku":"polka","name":"Półka do szafki","detail":"56 × 32 cm · dąb","amount_minor":8900}
+  ],
+  "cnc": [
+    {"sku":"panel","name":"Panel ażurowy CNC","detail":"80 × 120 cm · sklejka 12 mm","amount_minor":42500},
+    {"sku":"tablica","name":"Tablica z grawerem","detail":"Format A4 · sklejka brzozowa","amount_minor":11900},
+    {"sku":"uchwyt","name":"Uchwyt montażowy","detail":"10 × 6 cm · aluminium","amount_minor":7600}
+  ],
+  "service": [
+    {"sku":"opony","name":"Wymiana opon","detail":"4 koła do 17″ · z wyważeniem","amount_minor":24000},
+    {"sku":"geometria","name":"Pomiar geometrii","detail":"Obie osie · wydruk pomiaru","amount_minor":15000},
+    {"sku":"klima","name":"Kontrola klimatyzacji","detail":"Diagnostyka · 30 min","amount_minor":9900}
+  ]
+}

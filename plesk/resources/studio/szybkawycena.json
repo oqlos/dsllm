@@ -1,0 +1,166 @@
+{
+  "schema": "dsllm.app/1",
+  "platform": "szybkawycena",
+  "name": "SzybkaWycena",
+  "color": "#096749",
+  "tagline": "Opisz pomysł, dodaj zdjęcie lub wybierz gotowy projekt.",
+  "tabs": [
+    {
+      "id": "home",
+      "label": "Start",
+      "capability": "home.read",
+      "enabled": true
+    },
+    {
+      "id": "projects",
+      "label": "Projekty",
+      "capability": "projects.read",
+      "enabled": true
+    },
+    {
+      "id": "offers",
+      "label": "Oferty",
+      "capability": "offers.read",
+      "enabled": true
+    },
+    {
+      "id": "orders",
+      "label": "Zamówienia",
+      "capability": "orders.read",
+      "enabled": true
+    },
+    {
+      "id": "business",
+      "label": "Firma",
+      "capability": "business.read",
+      "enabled": true
+    },
+    {
+      "id": "settings",
+      "label": "Ustawienia",
+      "capability": "core.admin",
+      "enabled": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "idea",
+      "label": "Pomysł",
+      "priority": 1,
+      "requires": [],
+      "capability": "home.read",
+      "description": "Klient wskazuje przykład, plik lub opis potrzeby.",
+      "risk": "Usuń z materiałów zbędne dane prywatne."
+    },
+    {
+      "id": "project",
+      "label": "Projekt",
+      "priority": 1,
+      "requires": [
+        "idea"
+      ],
+      "capability": "projects.read",
+      "description": "Klient zapisuje wymiary projektu, wybrane materiały i wersję pliku.",
+      "risk": "Potwierdź jednostki, tolerancje i wersję przekazaną wykonawcy."
+    },
+    {
+      "id": "quote",
+      "label": "Wycena",
+      "priority": 1,
+      "requires": [
+        "project"
+      ],
+      "capability": "offers.read",
+      "description": "Klient sprawdza cenę, termin i zakres oferty.",
+      "risk": "Porównaj taki sam zakres, uwzględniając dostawę i ewentualny montaż."
+    },
+    {
+      "id": "order",
+      "label": "Zamówienie",
+      "priority": 1,
+      "requires": [
+        "quote"
+      ],
+      "capability": "orders.read",
+      "description": "Klient zamawia wybrany wariant i śledzi zmiany statusu.",
+      "risk": "Sprawdź kwotę i warunki płatności."
+    },
+    {
+      "id": "receipt",
+      "label": "Odbiór",
+      "priority": 2,
+      "requires": [
+        "order"
+      ],
+      "capability": "orders.read",
+      "description": "Po otrzymaniu zamówienia klient potwierdza odbiór i może je ocenić.",
+      "risk": "Zweryfikuj zgodność z projektem przed potwierdzeniem."
+    }
+  ],
+  "roles": {
+    "guest": [
+      "flow.read",
+      "home.read"
+    ],
+    "customer": [
+      "ai.use",
+      "flow.read",
+      "flow.request",
+      "home.read",
+      "offers.read",
+      "orders.read",
+      "projects.read",
+      "projects.write"
+    ],
+    "business": [
+      "ai.use",
+      "business.read",
+      "business.write",
+      "flow.read",
+      "flow.request",
+      "home.read",
+      "offers.read",
+      "orders.read",
+      "projects.read"
+    ],
+    "partner": [
+      "ai.use",
+      "flow.read",
+      "flow.request",
+      "home.read",
+      "offers.read",
+      "orders.read",
+      "projects.read"
+    ],
+    "admin": [
+      "ai.use",
+      "business.read",
+      "business.write",
+      "core.admin",
+      "flow.read",
+      "flow.request",
+      "home.read",
+      "offers.read",
+      "orders.read",
+      "projects.read"
+    ]
+  },
+  "api": [
+    {
+      "id": "roadmap",
+      "action": "roadmap"
+    },
+    {
+      "id": "check",
+      "action": "check"
+    },
+    {
+      "id": "requests",
+      "action": "requests"
+    },
+    {
+      "id": "submit",
+      "action": "submit"
+    }
+  ]
+}

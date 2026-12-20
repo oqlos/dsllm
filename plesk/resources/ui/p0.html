@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel wdrożeń</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/p0.css"><script defer src="/p0.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+<a class="brand" href="/"><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true"><path fill="currentColor" d="M2 11 21 1 40 11 21 21Z M2 14 19.5 23.5V41L2 31Z"/><path fill="currentColor" opacity=".66" d="M22.5 41V23.5L40 14V31Z"/></svg><strong id="brand">DSLLM</strong></a>
+<span class="flag">Test lokalny</span>
+<div class="row end" id="account"></div>
+</div></header>
+<main class="wrap">
+<p id="info" role="status" hidden></p>
+<div id="screen" aria-live="polite"><p>Łączenie z platformą…</p></div>
+<section class="assistant" hidden id="ask">
+<div class="row"><strong>Pomoc krok po kroku</strong><a id="manual" class="end">Instrukcja</a></div>
+<textarea rows="1" id="question" maxlength="1500" aria-label="Pytanie o proces" placeholder="Np. Kiedy otrzymam prowizję?"></textarea>
+<div class="row">
+<button id="speak" class="quiet">Mów</button><button id="listen" class="quiet">Czytaj</button>
+<button id="answer" class="end">Wyjaśnij →</button></div>
+<p id="result" aria-live="polite" hidden></p>
+</section>
+<nav id="services" aria-label="Platformy"></nav>
+<p class="fine">Środowisko testowe · Dane przykładowe · Brak prawdziwych płatności i wysyłki do KSeF</p>
+</main>
+</body></html>

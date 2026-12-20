@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176651"><meta name="referrer" content="no-referrer">
+<title>Kuchnie · Poznań</title>
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="app.css"><script defer src="app.js"></script>
+</head>
+<body>
+<header id="top22"><div class="wrap22 bar22">
+<a id="logo22" href="./"><img id="cube22" alt="" src="icon-192.png"><strong id="brand22">Kuchnie · Poznań</strong></a>
+<span class="badge22" id="mode22">Pilot</span><nav><button id="install25" class="outline22" hidden>Instaluj</button><button type="button" class="outline22" id="account22" disabled aria-label="Konto klienta"><span data-icon="user"></span><span id="who22">Moje projekty</span></button></nav>
+</div></header><nav id="nav25" class="wrap22" aria-label="Nawigacja"></nav><div class="wrap22" id="notice25" role="status" hidden></div>
+<main class="wrap22">
+<section id="orders25" class="surface22" hidden></section><section id="business25" class="surface22" hidden></section><section id="quotes24" class="surface22" hidden>
+ <div class="row22"><h2 id="title24">Oferty wykonawców</h2><button id="back24" class="outline22">Wróć do kreatora</button></div>
+ <div id="market24"></div><p id="marketNote24" role="status"></p>
+</section>
+<section id="entry22" class="hero22">
+ <div id="brief22">
+  <h1 id="question22">Co zabudujemy?</h1>
+  <p id="subtitle22">Opisz pomysł, dodaj zdjęcie lub wybierz gotowy projekt.</p>
+  <form id="form22">
+   <textarea rows="2" autocomplete="off" id="prompt22" aria-label="Opisz swój pomysł" maxlength="4000" placeholder="Np. szafka nad pralką, 70 cm szerokości, dąb…"></textarea>
+   <div id="attached22" hidden></div>
+   <div id="tools22"><div id="controls22"></div><button id="submit22" class="solid22" type="submit" aria-label="Dopasuj przykłady" title="Dopasuj przykłady"><span data-icon="arrow"></span></button></div>
+   <input type="file" id="files22" hidden accept=".txt,.md,.csv,.pdf,.json,.png,.jpeg,.jpg,.webp,.svg,.obj,.stl,.dxf">
+   <input type="file" id="camera22" hidden accept="image/*" capture="environment">
+  </form>
+  <div id="capture22" hidden><video muted playsinline></video><button class="solid22" id="snap22">Zrób zdjęcie</button> <button class="outline22" id="stop22">Anuluj</button></div>
+  <label id="ai22" hidden><input type="checkbox" id="llm22"> Użyj lokalnego modelu dla tego opisu <span id="aiPhoto22"></span></label>
+  <div id="msg22" role="status"></div>
+  <div id="try22"></div>
+  <button type="button" id="openOffers24" class="outline22" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Zbierz oferty</button>
+  <button type="button" id="pick23"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 19V5h7l2 3h8v3M3 19l3-7h16l-3 7Z"/></svg>Otwórz projekt SVGDoc</button>
+  <button hidden type="button" id="example23">Przykład z historią ↗</button>
+  <div id="guard-home30"><div id="guard30"></div></div><input hidden type="file" id="input23" accept=".svg">
+ </div>
+ <aside id="intro22" class="preview22" aria-label="Jak to działa">
+  <div class="tour22"><span class="over22" id="tourLabel22">Jak to działa</span><button id="pause22" class="round22" aria-label="Wstrzymaj animacje"></button></div>
+  <div id="tourArt22"></div>
+  <div id="tourText22"><b></b><small></small></div>
+  <div id="rail22" aria-label="Etapy projektu"></div>
+ </aside>
+</section>
+<section id="accountArea22" class="surface22" hidden>
+ <div class="row22"><h2 id="my22">Moje projekty</h2><button class="round22" data-close="accountArea22" aria-label="Zamknij panel konta"><span data-icon="close"></span></button></div>
+ <div id="login22"></div><div id="team22"></div>
+</section>
+<section id="edit22" class="surface22" hidden>
+ <div class="row22"><h2 id="editTitle22"></h2><button class="round22" id="closeEdit22" aria-label="Wróć do przykładów"><span data-icon="close"></span></button></div>
+ <details id="workflow23" hidden><summary>Jak firma zrealizuje zlecenie?</summary><ol></ol></details>
+ <div id="editorTabs22" class="rail22"></div>
+ <div class="editor22">
+  <div id="model22"><div id="art22" tabindex="0" role="img" aria-label="Model projektu. Użyj strzałek w lewo i w prawo, by go obrócić. Ctrl+C kopiuje kartę z linkiem."></div><div id="turn22"><button class="round22" aria-label="Obróć w lewo" data-turn="-1"><span data-icon="left"></span></button><span>Przeciągnij, aby obrócić</span><button class="round22" aria-label="Obróć w prawo" data-turn="1"><span data-icon="arrow"></span></button></div></div>
+  <div id="options22"></div>
+ </div>
+ <div class="row22 total22"><div id="estimate22" role="status"></div><button id="next22" class="solid22"></button></div>
+ <div id="editMsg22" role="status"></div>
+ <button id="invite24" hidden class="outline22">Zaproś wykonawców do wyceny</button>
+ <div id="tools23">
+  <details id="book23" open><summary>Projekt i pliki <small id="count23"></small></summary>
+  <div class="columns23">
+    <div>
+      <label for="title29">Nazwa projektu</label>
+      <input id="title29" maxlength="100" autocomplete="off">
+      <div id="guard-edit30"></div>
+        <label id="copy-warning30" hidden><input type="checkbox" id="plain-copy30">Chcę pobrać lub przekazać jawną kopię bez podpisu, z całą historią i plikami.</label>
+        <div id="plain-tools30"><p>Jawny plik zawiera model, historię i wszystkie załączniki. Poufne dane zabezpiecz hasłem przed wysłaniem.</p>
+      <div class="inline22">
+        <button id="download23" class="solid22">Pobierz jawny SVGDoc</button>
+        <button id="rewrite23" class="outline22" hidden>Zapisz w tym pliku</button>
+        <button id="send29" class="outline22" hidden>Udostępnij jawną kopię</button>
+      </div>
+      </div>
+        <a id="collab30" rel="noopener noreferrer">Współpraca i uprawnienia ↗</a>
+        <small>W portalu wczytaj plik jako projekt i zaproś osobę do odczytu lub edycji. Otwarcie portalu nie wysyła pliku.</small>
+        <p id="status23" role="status"></p><small id="pending23"></small>
+      <div class="inline22">
+        <button id="attach23" class="outline22">Dodaj zdjęcia lub pliki</button>
+        <input id="files23" type="file" hidden multiple accept=".txt,.md,.csv,.pdf,.json,.png,.jpeg,.jpg,.webp,.svg,.obj,.stl,.dxf">
+      </div>
+      <small>Do 31 plików po 2 MiB. Razem do 8 MiB.</small>
+      <label for="note23">Kolejne polecenie lub uwaga</label>
+      <textarea id="note23" rows="2" maxlength="4000" placeholder="Co jeszcze warto zapisać?"></textarea>
+      <button id="noteAdd23" class="outline22">Dodaj do historii</button>
+    </div>
+    <div><h3>Historia</h3><ol id="log23"></ol></div>
+  </div>
+</details>
+
+<details id="link23"><summary>Udostępnij wzór</summary>
+   <p>Obraz pokaże bieżący widok. Link i QR otworzą wzór z katalogu na tym kroku. Dostęp do projektu ustawisz w portalu w sekcji Współpraca i uprawnienia.</p>
+   <div id="share23"></div>
+  </details>
+  <details id="crews23"><summary>Zaplanuj ekipy</summary><div id="appointments23"></div></details>
+ </div>
+</section>
+<section id="examples22">
+ <div class="row22"><h2 id="examplesTitle22">Gotowe projekty</h2><button id="reset22" hidden>Wyczyść wybór</button></div>
+ <div class="filters22" id="categories22" aria-label="Kategorie"></div>
+ <div id="cards22"><p>Wczytuję przykłady…</p></div>
+</section>
+<section id="further22" hidden></section>
+<noscript>Włącz JavaScript, aby dopasować projekt i wycenę.</noscript>
+</main>
+<footer class="wrap22"><span id="fine25"></span><div id="statsConsent24"></div></footer>
+</body></html>

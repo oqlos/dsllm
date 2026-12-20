@@ -1,0 +1,134 @@
+PASS reject duplicate-origins
+PASS reject public-dns
+PASS reject www-root
+PASS reject override
+DSLLM 35 · demo · wydanie 98f23a446ea5a1fd57a4
+http://127.0.0.1:8411
+http://127.0.0.1:8412
+http://127.0.0.1:8413
+http://127.0.0.1:8414
+Publiczny katalog /tmp/TEST/dsllm/current/public
+PLAN · bez zapisu
+DSLLM 35 · demo · wydanie 98f23a446ea5a1fd57a4
+http://127.0.0.1:8411
+http://127.0.0.1:8412
+http://127.0.0.1:8413
+http://127.0.0.1:8414
+Publiczny katalog /tmp/TEST/dsllm/current/public
+PASS PHP 8.4.28 · php · 3 marki · 12 pakietów · dokumenty 0
+ACTIVATED 98f23a446ea5a1fd57a4
+DSLLM 35 · demo · wydanie 98f23a446ea5a1fd57a4
+http://127.0.0.1:8411
+http://127.0.0.1:8412
+http://127.0.0.1:8413
+http://127.0.0.1:8414
+Publiczny katalog /tmp/TEST/dsllm/current/public
+PASS PHP 8.4.28 · php · 3 marki · 12 pakietów · dokumenty 0
+CURRENT 98f23a446ea5a1fd57a4
+PASS plan without changes, idempotent install, local PHP
+PASS PHP 8.4.28 · php · 3 marki · 12 pakietów · dokumenty 0
+PASS http://127.0.0.1:8411/healthz
+PASS http://127.0.0.1:8412/healthz
+PASS http://127.0.0.1:8413/healthz
+PASS http://127.0.0.1:8414/healthz
+CURRENT 98f23a446ea5a1fd57a4
+PASS PHP 8.4.28 · php · 3 marki · 12 pakietów · dokumenty 0
+PASS http://127.0.0.1:8411/healthz
+PASS http://127.0.0.1:8412/healthz
+PASS http://127.0.0.1:8413/healthz
+PASS http://127.0.0.1:8414/healthz
+CURRENT 98f23a446ea5a1fd57a4
+PASS wdrozenia · strona i zasoby
+PASS application · strona i zasoby
+PASS szybkawycena · strona i zasoby
+PASS kuchnie-poznan · zakup, katalog, PWA 8/8 SHA-256
+PASS cnc-lodz · zakup, katalog, PWA 8/8 SHA-256
+PASS serwis-gdansk · zakup, katalog, PWA 8/8 SHA-256
+WEB35 PASS · 4 domeny, 3 aplikacje, 24 zasoby PWA
+PORTAL wdrozenia php OK
+PORTAL application php OK
+PORTAL szybkawycena php OK
+CHECKOUT kuchnie-poznan korpus 149900 SVGDoc PASS
+CHECKOUT cnc-lodz panel 42500 SVGDoc PASS
+CHECKOUT cnc-lodz uchwyt 3900 SVGDoc PASS
+CHECKOUT serwis-gdansk opony 24000 SVGDoc PASS
+HTTP34 PASS 3/3 stores 4/4 orders total=220300 fee=17624 PLN grosz
+PASS reject broken-socket
+DSLLM 35 · demo · wydanie a223f5677891ca3874ce
+https://wdrozenie.test
+https://application.test
+https://sklep.test
+https://login.test
+Publiczny katalog /tmp/TEST/dsllm/current/public
+PASS PHP 8.4.28 · php · 3 marki · 12 pakietów · dokumenty 5
+ACTIVATED a223f5677891ca3874ce
+PASS PHP 8.4.28 · php · 3 marki · 12 pakietów · dokumenty 5
+ACTIVATED 98f23a446ea5a1fd57a4
+PASS configuration change, rollback, same data key
+PASS PHP 8.4.28 · php · 3 marki · 12 pakietów · dokumenty 5
+PASS http://127.0.0.1:8411/healthz
+PASS http://127.0.0.1:8412/healthz
+PASS http://127.0.0.1:8413/healthz
+PASS http://127.0.0.1:8414/healthz
+CURRENT 98f23a446ea5a1fd57a4
+PASS PHP 8.4.28 · php · 3 marki · 12 pakietów · dokumenty 5
+PASS http://127.0.0.1:8411/healthz
+PASS http://127.0.0.1:8412/healthz
+PASS http://127.0.0.1:8413/healthz
+PASS http://127.0.0.1:8414/healthz
+CURRENT 98f23a446ea5a1fd57a4
+PASS wdrozenia · strona i zasoby
+PASS application · strona i zasoby
+PASS szybkawycena · strona i zasoby
+PASS kuchnie-poznan · zakup, katalog, PWA 8/8 SHA-256
+PASS cnc-lodz · zakup, katalog, PWA 8/8 SHA-256
+PASS serwis-gdansk · zakup, katalog, PWA 8/8 SHA-256
+WEB35 PASS · 4 domeny, 3 aplikacje, 24 zasoby PWA
+PORTAL wdrozenia php OK
+PORTAL application php OK
+PORTAL szybkawycena php OK
+READ kuchnie-poznan korpus 149900 SVGDoc PASS
+READ cnc-lodz panel 42500 SVGDoc PASS
+READ cnc-lodz uchwyt 3900 SVGDoc PASS
+READ serwis-gdansk opony 24000 SVGDoc PASS
+HTTP34 PASS 3/3 stores 4/4 orders total=220300 fee=17624 PLN grosz
+PASS reject damaged-document
+PASS PHP 8.4.28 · php · 3 marki · 12 pakietów · dokumenty 5
+CURRENT 98f23a446ea5a1fd57a4
+PASS PHP 8.4.28 · php · 3 marki · 12 pakietów · dokumenty 5
+PASS http://127.0.0.1:8411/healthz
+PASS http://127.0.0.1:8412/healthz
+PASS http://127.0.0.1:8413/healthz
+PASS http://127.0.0.1:8414/healthz
+CURRENT 98f23a446ea5a1fd57a4
+PASS PHP 8.4.28 · php · 3 marki · 12 pakietów · dokumenty 5
+PASS http://127.0.0.1:8411/healthz
+PASS http://127.0.0.1:8412/healthz
+PASS http://127.0.0.1:8413/healthz
+PASS http://127.0.0.1:8414/healthz
+CURRENT 98f23a446ea5a1fd57a4
+PASS wdrozenia · strona i zasoby
+PASS application · strona i zasoby
+PASS szybkawycena · strona i zasoby
+PASS kuchnie-poznan · zakup, katalog, PWA 8/8 SHA-256
+PASS cnc-lodz · zakup, katalog, PWA 8/8 SHA-256
+PASS serwis-gdansk · zakup, katalog, PWA 8/8 SHA-256
+WEB35 PASS · 4 domeny, 3 aplikacje, 24 zasoby PWA
+PORTAL wdrozenia php OK
+PORTAL application php OK
+PORTAL szybkawycena php OK
+READ kuchnie-poznan korpus 149900 SVGDoc PASS
+READ cnc-lodz panel 42500 SVGDoc PASS
+READ cnc-lodz uchwyt 3900 SVGDoc PASS
+READ serwis-gdansk opony 24000 SVGDoc PASS
+HTTP34 PASS 3/3 stores 4/4 orders total=220300 fee=17624 PLN grosz
+PASS offline recovery of 4 orders, same volume key, fresh sessions
+PASS PHP 8.4.28 · php · 3 marki · 12 pakietów · dokumenty 5
+CURRENT 98f23a446ea5a1fd57a4
+PASS reject altered-release
+PASS reject symlink-target
+PASS reject extra-public-file
+PASS reject missing-volume
+PASS PHP 8.4.28 · php · 3 marki · 12 pakietów · dokumenty 5
+CURRENT 98f23a446ea5a1fd57a4
+INSTALLER35 PASS

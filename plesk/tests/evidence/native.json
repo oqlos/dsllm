@@ -1,0 +1,182 @@
+{
+  "chromium": "158.0.8127.0",
+  "releases": {
+    "cnc-lodz": {
+      "shop": "https://szybkawycena.pl/zakupy/cnc-lodz",
+      "manifest_sha256": "b04e57df2ca63b76e2af17a6140d56f4ac2336096868a50084ac3cce893dde3a",
+      "signatures": [
+        "Ed25519",
+        "APK",
+        "Authenticode"
+      ],
+      "rejected": [
+        "wrong_tenant",
+        "modified_apk",
+        "modified_deb",
+        "modified_exe",
+        "modified_pwa",
+        "modified_svgdoc"
+      ],
+      "assets": {
+        "apk": "pl.application.t_cnc_lodz",
+        "pe": "amd64",
+        "shared_assets": 8,
+        "svgdoc_rebuilt": true
+      },
+      "apk_assets": {
+        "runtime": "Chromium with APK assets and WebView CSP",
+        "touch_editor": true,
+        "shop": "https://szybkawycena.pl/zakupy/cnc-lodz",
+        "service_worker": false,
+        "bridge": {
+          "scope": "DEX JavaScript, simulated Android MessagePort receiver",
+          "files": 3,
+          "encrypted": true,
+          "trusted_signature": true,
+          "reopened": true,
+          "collaboration_link": true
+        }
+      },
+      "pwa": {
+        "offline": [
+          "34.0.0"
+        ],
+        "sw_update": false,
+        "cache_removed": true,
+        "project_open": true,
+        "mobile_viewport": "390x844"
+      },
+      "deb": {
+        "isolated_dpkg": true,
+        "xdg_utils": "skipped (--no-browser)",
+        "launcher": [
+          "34.0.0"
+        ],
+        "purged": true
+      },
+      "svgdoc": {
+        "runtime": "Chromium file, sandbox",
+        "editor": true,
+        "webcrypto": true
+      }
+    },
+    "kuchnie-poznan": {
+      "shop": "https://szybkawycena.pl/zakupy/kuchnie-poznan",
+      "manifest_sha256": "2d6236726acbb6c4b99119cce89809142dfd6143af308867acceab3b6ba44c6b",
+      "signatures": [
+        "Ed25519",
+        "APK",
+        "Authenticode"
+      ],
+      "rejected": [
+        "wrong_tenant",
+        "modified_apk",
+        "modified_deb",
+        "modified_exe",
+        "modified_pwa",
+        "modified_svgdoc"
+      ],
+      "assets": {
+        "apk": "pl.application.t_kuchnie_poznan",
+        "pe": "amd64",
+        "shared_assets": 8,
+        "svgdoc_rebuilt": true
+      },
+      "apk_assets": {
+        "runtime": "Chromium with APK assets and WebView CSP",
+        "touch_editor": true,
+        "shop": "https://szybkawycena.pl/zakupy/kuchnie-poznan",
+        "service_worker": false,
+        "bridge": {
+          "scope": "DEX JavaScript, simulated Android MessagePort receiver",
+          "files": 3,
+          "encrypted": true,
+          "trusted_signature": true,
+          "reopened": true,
+          "collaboration_link": true
+        }
+      },
+      "pwa": {
+        "offline": [
+          "34.0.0"
+        ],
+        "sw_update": false,
+        "cache_removed": true,
+        "project_open": true,
+        "mobile_viewport": "390x844"
+      },
+      "deb": {
+        "isolated_dpkg": true,
+        "xdg_utils": "skipped (--no-browser)",
+        "launcher": [
+          "34.0.0"
+        ],
+        "purged": true
+      },
+      "svgdoc": {
+        "runtime": "Chromium file, sandbox",
+        "editor": true,
+        "webcrypto": true
+      }
+    },
+    "serwis-gdansk": {
+      "shop": "https://szybkawycena.pl/zakupy/serwis-gdansk",
+      "manifest_sha256": "3df2443f3492f4372497296d0d2621f05c5732ad9a707f16c5492908dc6a1d62",
+      "signatures": [
+        "Ed25519",
+        "APK",
+        "Authenticode"
+      ],
+      "rejected": [
+        "wrong_tenant",
+        "modified_apk",
+        "modified_deb",
+        "modified_exe",
+        "modified_pwa",
+        "modified_svgdoc"
+      ],
+      "assets": {
+        "apk": "pl.application.t_serwis_gdansk",
+        "pe": "amd64",
+        "shared_assets": 8,
+        "svgdoc_rebuilt": true
+      },
+      "apk_assets": {
+        "runtime": "Chromium with APK assets and WebView CSP",
+        "touch_editor": true,
+        "shop": "https://szybkawycena.pl/zakupy/serwis-gdansk",
+        "service_worker": false,
+        "bridge": {
+          "scope": "DEX JavaScript, simulated Android MessagePort receiver",
+          "files": 3,
+          "encrypted": true,
+          "trusted_signature": true,
+          "reopened": true,
+          "collaboration_link": true
+        }
+      },
+      "pwa": {
+        "offline": [
+          "34.0.0"
+        ],
+        "sw_update": false,
+        "cache_removed": true,
+        "project_open": true,
+        "mobile_viewport": "390x844"
+      },
+      "deb": {
+        "isolated_dpkg": true,
+        "xdg_utils": "skipped (--no-browser)",
+        "launcher": [
+          "34.0.0"
+        ],
+        "purged": true
+      },
+      "svgdoc": {
+        "runtime": "Chromium file, sandbox",
+        "editor": true,
+        "webcrypto": true
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "application.whitelabel/1",
+  "version": "34.0.0",
+  "slug": "serwis-gdansk",
+  "name": "Serwis · Gdańsk",
+  "color": "#A3421B",
+  "process": "service",
+  "mark": "wheel",
+  "logo_png": "",
+  "tagline": "Umów usługę bez dodatkowych ofert.",
+  "question": "Co trzeba zrobić przy aucie?",
+  "placeholder": "Np. wymiana opon na zimowe, 17 cali…",
+  "industry": "Serwis i opony",
+  "origin": "https://szybkawycena.pl",
+  "visible_ids": [
+    "auto",
+    "tyres"
+  ],
+  "offers": "off",
+  "pages": [
+    "home",
+    "projects",
+    "orders",
+    "business"
+  ]
+}

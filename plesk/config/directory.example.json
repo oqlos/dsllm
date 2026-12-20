@@ -1,0 +1,9 @@
+{
+ "clients": {
+   "application":{"id":"","secret":"","callback":"https://application.test/auth/callback"}
+ },
+ "members": {
+   "replace-with-sub":{"sites":["application"],"role":"business","org_id":"DEMO","tenant":"demo-abc","active":false,"totp_hex":"","idcard":""}
+ },
+ "idcard":{}
+}

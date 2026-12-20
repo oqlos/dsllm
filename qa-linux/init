@@ -1,0 +1,121 @@
+#!/bin/busybox sh
+# Disposable QEMU guest. No network card, host disk or production credentials.
+export PATH=/bin PHPRC=/etc/php.ini
+/bin/busybox --install -s /bin
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+ip link set lo up
+chmod 1777 /tmp
+uname -sr
+ip addr show
+(
+    set -eu
+    for app in python python3 docker podman; do
+        if command -v "$app" >/dev/null 2>&1; then exit 1; fi
+    done
+    echo 'NO_DOCKER_NO_PYTHON OK'
+    mkdir -p /opt/dsllm34 /var/lib/nginx/body /var/lib/nginx/fastcgi
+    chown sw34-fpm:sw34-fpm /opt/dsllm34
+    chmod 0750 /opt/dsllm34
+    chown -R www-data:www-data /var/lib/nginx
+    cd /stage/dsllm/plesk
+    launch_worker() {
+        php -n sorust/verify.php
+        SW34_QEMU_ONLY=1 php tests/sorust-activation.php &
+        listener=$!
+        sleep 1
+        test -S /run/dsllm34-fees.sock
+        worker=$(cat /run/worker.pid)
+        grep -q "^Uid:.*10002" /proc/$worker/status
+        echo "FD3_WORKER_UID_10002 PASS"
+    }
+    launch_worker
+    run_fpm_user() {
+        su -s /bin/sh sw34-fpm -c "cd /opt/dsllm34/current && PHPRC=/etc/php.ini SW_PROFILE=demo SW_DATA=/opt/dsllm34/shared/var DSLLM_QA_DISPOSABLE=1 /bin/php $*"
+    }
+    install35() {
+        su -s /bin/sh sw34-fpm -c "test \"\$(id -u)\" = 10001 && cd /stage/dsllm/plesk-installer && PHPRC=/etc/php.ini /bin/php install.php $* --target=/opt/dsllm34" >/tmp/installer.log 2>&1 || {
+            echo 'INSTALL35 FAIL'
+            tail -c 1024 /tmp/installer.log | sed -E 's/[A-Za-z0-9_-]{16,}/(hidden)/g'
+            exit 1
+        }
+        cat /tmp/installer.log
+    }
+    install35 plan --local --socket=/run/dsllm34-fees.sock
+    test ! -e /opt/dsllm34/current
+    install35 apply --local --socket=/run/dsllm34-fees.sock
+    cd /opt/dsllm34/current
+    test -f public/index.php
+    test -f config/local.php
+    test -d /opt/dsllm34/shared/var
+    run_fpm_user bin/console.php verify
+    echo "INSTALL35 PASS non-root UID 10001"
+    kill "$worker"
+    wait "$listener" || :
+    rm -f /run/dsllm34-fees.sock /run/worker.pid
+    # Worker lives under root-controlled files. Validate the installed copy is identical.
+    cmp sorust/component/_bin/dsllm34-fees /stage/dsllm/plesk/sorust/component/_bin/dsllm34-fees
+    cd /stage/dsllm/plesk
+    launch_worker
+    cd /opt/dsllm34/current
+    echo 'WORKER_RESTART35 PASS'
+    DSLLM_SORUST_SOCKET=/run/dsllm34-fees.sock php -n tests/sorust-check.php
+    DSLLM_SORUST_SOCKET=/run/dsllm34-fees.sock php tests/commerce.php
+    echo "COMMERCE34 PASS"
+    (
+        export DSLLM_SORUST_SOCKET=/run/dsllm34-fees.sock SW_PROFILE=demo SW_DATA=/tmp/sales-fixtures
+        mkdir -m 700 "$SW_DATA"
+        php tests/sales.php
+        php tests/sales.php recheck
+        php tests/sales.php document pdf
+        php tests/sales.php document upo
+        php tests/projects.php
+        php tests/legacy.php
+        php tests/identity.php
+        echo "MODULES34 PASS"
+        php tests/studio34.php
+        echo "STUDIO35 PASS"
+    )
+    # Point nginx at the activated release. PHP reads origins and the socket from local.php.
+    sed 's@/opt/dsllm34/public@/opt/dsllm34/current/public@g' infra/dsllm34.nginx.conf > /etc/server.conf
+    sed -e '/^env\[/d' -e 's@/var/lib/dsllm34/sessions@/opt/dsllm34/shared/var/sessions@g' infra/dsllm34.pool.conf > /etc/pool.conf
+    nginx -v
+    php-fpm -v
+    nginx -p /tmp -e stderr -t -c /etc/nginx.conf
+    php-fpm -t -y /etc/fpm.conf
+    php-fpm -F -y /etc/fpm.conf &
+    fpm=$!
+    nginx -p /tmp -e stderr -c /etc/nginx.conf
+    sleep 1
+    test -S /run/sw34-fpm.sock
+    echo 'NGINX_FPM_SORUST_UP'
+    install35 probe
+    echo 'PROBE35 PASS'
+    run_fpm_user tests/sorust-web.php
+    echo 'WEB34 PASS'
+    run_fpm_user tests/http.php
+    echo 'HTTP34 PASS'
+    run_fpm_user /http-cycle.php
+    kill "$fpm"
+    wait "$fpm" || :
+    php-fpm -F -y /etc/fpm.conf &
+    fpm=$!
+    sleep 1
+    test -S /run/sw34-fpm.sock
+    run_fpm_user tests/http.php --recheck
+    run_fpm_user /http-cycle.php --recheck
+    echo "RESTART34 PASS"
+    run_fpm_user tests/device.php
+    echo "TERMINAL35 PASS"
+    run_fpm_user bin/console.php verify
+    echo "DATA35 PASS"
+    kill "$worker"
+    kill "$fpm"
+    echo 'HARNESS34 PASS'
+)
+status=$?
+echo "GUEST_STATUS=$status"
+if test -f /tmp/fpm.log; then cat /tmp/fpm.log; fi
+if test -f /tmp/nginx.log; then cat /tmp/nginx.log; fi
+poweroff -f

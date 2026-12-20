@@ -1,0 +1,98 @@
+{
+  "deployment": {
+    "name": "Umowa wdrożeniowa",
+    "version": "2026-12-18.1",
+    "source": "wdrozenie/settlement/billing/contract.dsl.json",
+    "template_sha256": "e38f00e5364a97bc61be6a5eada09e291c5ad1ff72adbc5f0b579952d3614e49",
+    "clauses": [
+      {
+        "title": "Przedmiot i zakres",
+        "text": "Dostawca {seller} przygotuje dla {buyer} pilotaż „{title}” na platformie application.pl zgodnie z zamówieniem {id}. Zakres obejmuje konfigurację marki, proces zamówienia i przekazanie pakietu demonstracyjnego.",
+        "explanation": "Zamawiasz przygotowanie konkretnej wersji aplikacji. Załącznik wdrożeniowy powinien wymieniać docelowe urządzenia oraz integracje.",
+        "risk": "Brak uzgodnionego testu odbiorczego utrudni potwierdzenie zgodności."
+      },
+      {
+        "title": "Wynagrodzenie",
+        "text": "Cena wdrożenia wynosi {gross} brutto. Płatność następuje w terminie {days} dni od wystawienia faktury. Dodatkowe prace wymagają oddzielnej wyceny zaakceptowanej przez zamawiającego.",
+        "explanation": "Wskazana kwota dotyczy tej wersji zamówienia. Symulacja w laboratorium nie pobiera pieniędzy.",
+        "risk": "Koszty hostingu, modeli AI i licencji usług obcych wymagają odrębnych uzgodnień."
+      },
+      {
+        "title": "Odbiór i dostęp",
+        "text": "Strony uzgodnią termin i sposób testów przed uruchomieniem produkcyjnym. Zamawiający zapewni niezbędne uprawnienia o ograniczonym zakresie. Dostawca wyłączy tymczasowe dostępy po zakończeniu odbioru.",
+        "explanation": "Przed wdrożeniem sprawdź wersję pakietu, domenę, administratora oraz listę danych przekazywanych dostawcom.",
+        "risk": "Przed użyciem realnych danych uzupełnij warunki utrzymania, przetwarzania danych, odpowiedzialności i licencji."
+      }
+    ]
+  },
+  "partner": {
+    "name": "Umowa partnerska",
+    "version": "p0-2",
+    "source": "wdrozenie/portal/wportal/commercial27.dsl.json",
+    "template_sha256": "dc0c01a50b3d0df11d3420addb0b6252a25608cb1df49fd5df27ed5c2d7c30ef",
+    "clauses": [
+      {
+        "title": "Materiały",
+        "text": "Partner oznacza polecenie jako reklamę i przekazuje wyłącznie swój link. Nie składa zamówienia we własnym imieniu w celu uzyskania prowizji.",
+        "risk": "Prowizja nie przysługuje za własne polecenie.",
+        "explanation": "Odbiorca może zrezygnować z przypisania sprzedaży do partnera."
+      },
+      {
+        "title": "Przypisanie",
+        "text": "Kupujący wybiera kod partnera przy utworzeniu oferty. Wyłączenie kodu blokuje nowe zgłoszenia i zachowuje już przyjęte przypisania.",
+        "risk": "Samo otwarcie adresu nie gwarantuje wynagrodzenia.",
+        "explanation": "Zgoda na pomiar interakcji jest odrębna od użycia kodu do rozliczenia sprzedaży."
+      },
+      {
+        "title": "Rozliczenie",
+        "text": "Po zaksięgowaniu zapłaty partnerowi przypada {udział}% dodatniego wyniku. Podstawą jest cena netto pomniejszona o uzgodniony koszt netto wdrożenia. Niepodzielny grosz zaokrąglamy na korzyść partnera.",
+        "risk": "Wzrost kosztów przed przyjęciem oferty obniża podstawę.",
+        "explanation": "W pilotażu można odnotować dokument partnera i oznaczyć symulowane rozliczenie. Środki nie są przekazywane."
+      },
+      {
+        "title": "Zwroty i korekty",
+        "text": "Pełny zwrot wycofuje należność. Po jej rozliczeniu powstaje saldo do odzyskania. Zwrot częściowy blokuje pozostałą kwotę do uzgodnienia dokumentu korekty.",
+        "risk": "Po zwrocie może powstać obowiązek zwrotu części lub całej wypłaconej prowizji.",
+        "explanation": "Ponowne potwierdzenie tego samego zwrotu nie zmieni salda. W środowisku testowym nie ma rzeczywistych wypłat."
+      },
+      {
+        "title": "Zakres testów",
+        "text": "To uzgodnienie obowiązuje w symulacji między kontem partnera i operatorem wdrozenie.pl. Przed wykorzystaniem w obrocie potrzebne są zatwierdzone warunki współpracy i dane stron.",
+        "risk": "Dokument testowy nie uruchamia przelewu.",
+        "explanation": "Zapisujemy wersję warunków, datę i identyfikator testowego konta."
+      }
+    ]
+  },
+  "pilot": {
+    "name": "Warunki zlecenia pilotażowego (wzór demonstracyjny)",
+    "version": "28.1",
+    "clauses": [
+      {
+        "title": "Materiały",
+        "text": "Przekazuj wyłącznie materiały potrzebne do wyceny lub realizacji. Usuń dane osób postronnych.",
+        "risk": "Zdjęcie może ujawniać prywatne informacje."
+      },
+      {
+        "title": "Projekt i parametry",
+        "text": "Przed zleceniem prac strony potwierdzają wymiary, dopuszczalne odchylenia i wersję pliku.",
+        "risk": "Różne jednostki miary zmieniają wynik realizacji."
+      },
+      {
+        "title": "Zakres oferty",
+        "text": "Oferta wymienia zakres, cenę, termin oraz koszty dostawy i montażu.",
+        "risk": "Najniższa cena może pomijać montaż lub transport."
+      },
+      {
+        "title": "Płatność",
+        "text": "Klient weryfikuje sumę i odbiorcę przed potwierdzeniem płatności testowej.",
+        "risk": "Ponowienie operacji bez sprawdzenia statusu grozi podwójnym zleceniem."
+      },
+      {
+        "title": "Odbiór",
+        "text": "Przed potwierdzeniem odbioru klient sprawdza zamówienie według zaakceptowanej wersji projektu.",
+        "risk": "Zgłoszenie błędu wymaga wskazania konkretnej różnicy."
+      }
+    ],
+    "template_sha256": "62cecee8d9388fe8a9fc4890e9d8fdec6e0f06d81ad04ee66193341c58d86c5f"
+  }
+}

@@ -1,0 +1,2 @@
+# Weryfikacja dokumentu 34
+Testy wymagają lokalnego Chromium, Pythona i Playwright na stacji roboczej. Wskaż ścieżkę przeglądarki przez SW26_CHROMIUM. W katalogu roboczym umieść zaufany plik DSLLM-v34.svgdoc.svg. Skrypt bin/verify-release.php z archiwum serwera umożliwia zweryfikowanie podpisu i utworzenie katalogu unpacked z plikiem SHA256SUMS.txt. Uruchom test_reader34.py z argumentem DSLLM-v34.svgdoc.svg, a potem test_downloads34.py bez dodatkowych argumentów. Nie uruchamiaj testów na obcych plikach. Serwer nie używa tych narzędzi.

@@ -1,0 +1,1083 @@
+{
+  "items": {
+    "auto": {
+      "id": "auto",
+      "category": "Motoryzacja",
+      "title": "Serwis olejowy",
+      "summary": "Oszacuj robociznę, filtr i olej dla jednego auta lub floty.",
+      "tags": [
+        "serwis",
+        "warsztat samochodowy",
+        "olej",
+        "auto",
+        "samochód",
+        "filtr",
+        "naprawa"
+      ],
+      "steps": [
+        "Ustal czas serwisu",
+        "Dobierz olej",
+        "Podaj ilość",
+        "Porównaj koszt"
+      ],
+      "kind": "auto",
+      "fields": [
+        {
+          "key": "minutes",
+          "label": "Praca na pojazd",
+          "unit": "min",
+          "min": 15,
+          "max": 480,
+          "step": 5,
+          "value": 45
+        },
+        {
+          "key": "oil",
+          "label": "Olej na pojazd",
+          "unit": "l",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "value": 5
+        },
+        {
+          "key": "qty",
+          "label": "Liczba pojazdów",
+          "unit": "szt.",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "value": 1
+        }
+      ],
+      "materials": [
+        "oilB",
+        "oilA"
+      ],
+      "base_minor": 1900,
+      "unit_minor": 15900,
+      "rate_unit": "roboczogodzina",
+      "days": 1,
+      "notes": [
+        "Potwierdź po numerze VIN dobór filtra, specyfikację oleju i pojemność układu."
+      ],
+      "service": "minutes qty * 1000 * 60 ceil",
+      "usage": "oil qty * 1000 *",
+      "extras": [
+        [
+          "Filtr oleju",
+          "qty 4100 *"
+        ]
+      ]
+    },
+    "cabinet": {
+      "id": "cabinet",
+      "category": "Meble",
+      "title": "Regał z półkami",
+      "summary": "Zaplanuj szerokość otwartego korpusu, rozstaw półek i wykończenie.",
+      "tags": [
+        "szafka",
+        "szafkę",
+        "półki",
+        "regał",
+        "meble",
+        "korpus",
+        "szafa"
+      ],
+      "steps": [
+        "Podaj wymiary",
+        "Rozmieść półki",
+        "Dobierz dekor",
+        "Sprawdź cenę"
+      ],
+      "kind": "cabinet",
+      "fields": [
+        {
+          "key": "width",
+          "label": "Szerokość",
+          "unit": "mm",
+          "min": 180,
+          "max": 1200,
+          "step": 1,
+          "value": 800
+        },
+        {
+          "key": "height",
+          "label": "Wysokość",
+          "unit": "mm",
+          "min": 150,
+          "max": 2700,
+          "step": 1,
+          "value": 1320
+        },
+        {
+          "key": "depth",
+          "label": "Głębokość",
+          "unit": "mm",
+          "min": 150,
+          "max": 1100,
+          "step": 1,
+          "value": 400
+        },
+        {
+          "key": "shelves",
+          "label": "Półki",
+          "unit": "szt.",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "value": 3
+        },
+        {
+          "key": "qty",
+          "label": "Liczba sztuk",
+          "unit": "szt.",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "value": 1
+        }
+      ],
+      "materials": [
+        "halifax",
+        "white",
+        "grey",
+        "stone"
+      ],
+      "base_minor": 6200,
+      "unit_minor": 3950,
+      "rate_unit": "m² rozkroju",
+      "days": 4,
+      "variables": [
+        [
+          "inside",
+          "width thickness 2 * -"
+        ],
+        [
+          "clearance",
+          "height shelves 2 + thickness * - shelves 1 + floor"
+        ]
+      ],
+      "rules": [
+        [
+          "clearance 80 >=",
+          "Zmniejsz liczbę półek lub podwyższ regał. Ten wariant wymaga 80 mm między półkami."
+        ]
+      ],
+      "parts": [
+        [
+          "Bok",
+          2,
+          "height",
+          "depth"
+        ],
+        [
+          "Wieniec",
+          2,
+          "inside",
+          "depth"
+        ],
+        [
+          "Półka",
+          "shelves",
+          "inside",
+          "depth"
+        ]
+      ],
+      "notes": [
+        "W każdym polu pozostaje ok. {clearance} mm wysokości i {inside} mm szerokości.",
+        "Potwierdź kierunek wzoru, krawędzie i wymiary gotowe przed rozkrojem."
+      ],
+      "service": "area 1000 ceil",
+      "usage": "area 100 waste_pct + * 100000 ceil",
+      "extras": [
+        [
+          "Obrzeże ABS z przodu",
+          "height 2 * inside shelves 2 + * + qty * edge_minor * 1000 ceil"
+        ],
+        [
+          "Montaż korpusu",
+          "qty 5200 *"
+        ],
+        [
+          "Podpórki i nawiercanie",
+          "shelves qty * 4 * 120 *"
+        ]
+      ]
+    },
+    "cnc": {
+      "id": "cnc",
+      "category": "Warsztat",
+      "title": "Formatka CNC z otworami",
+      "summary": "Wyceń prostokątny element z parą lub kompletem otworów narożnych.",
+      "tags": [
+        "frezowanie",
+        "cnc",
+        "otwory",
+        "cięcie",
+        "skrawanie",
+        "wiercenie"
+      ],
+      "steps": [
+        "Ustaw wymiar",
+        "Rozmieść otwory",
+        "Wybierz dekor",
+        "Sprawdź obróbkę"
+      ],
+      "kind": "cnc",
+      "fields": [
+        {
+          "key": "width",
+          "label": "Szerokość",
+          "unit": "mm",
+          "min": 60,
+          "max": 2700,
+          "step": 1,
+          "value": 800
+        },
+        {
+          "key": "height",
+          "label": "Wysokość",
+          "unit": "mm",
+          "min": 60,
+          "max": 2700,
+          "step": 1,
+          "value": 480
+        },
+        {
+          "key": "holes",
+          "label": "Otwory na formatkę",
+          "unit": "szt.",
+          "min": 0,
+          "max": 4,
+          "step": 2,
+          "value": 4
+        },
+        {
+          "key": "diameter",
+          "label": "Średnica otworu",
+          "unit": "mm",
+          "min": 3,
+          "max": 60,
+          "step": 1,
+          "value": 8
+        },
+        {
+          "key": "margin",
+          "label": "Oś od krawędzi",
+          "unit": "mm",
+          "min": 5,
+          "max": 300,
+          "step": 1,
+          "value": 22
+        },
+        {
+          "key": "qty",
+          "label": "Liczba sztuk",
+          "unit": "szt.",
+          "min": 1,
+          "max": 500,
+          "step": 1,
+          "value": 4
+        }
+      ],
+      "materials": [
+        "halifax",
+        "white",
+        "grey",
+        "stone"
+      ],
+      "base_minor": 5100,
+      "unit_minor": 1020,
+      "rate_unit": "m obwodu",
+      "days": 3,
+      "variables": [
+        [
+          "small",
+          "width height min"
+        ],
+        [
+          "spacing",
+          "margin 2 * diameter +"
+        ]
+      ],
+      "rules": [
+        [
+          "holes 0 == margin 2 * diameter > or",
+          "Przesuń otwory w głąb elementu."
+        ],
+        [
+          "holes 0 == small spacing > or",
+          "Otwory zachodzą na siebie. Zmień margines lub średnicę."
+        ]
+      ],
+      "parts": [
+        [
+          "Formatka CNC",
+          1,
+          "width",
+          "height"
+        ]
+      ],
+      "notes": [
+        "Liczba otworów na formatkę wynosi {holes}. Przy dwóch otworach obrabiana jest górna para.",
+        "Potwierdź kierunek wzoru, krawędzie i wymiary gotowe przed rozkrojem."
+      ],
+      "service": "width height + 2 * qty *",
+      "usage": "area 100 waste_pct + * 100000 ceil",
+      "extras": [
+        [
+          "Nawiercanie",
+          "holes qty * diameter 12 > 350 145 if *"
+        ]
+      ]
+    },
+    "laser": {
+      "id": "laser",
+      "category": "Warsztat",
+      "title": "Tabliczka z grawerem",
+      "summary": "Oszacuj materiał i czas grawerowania na podstawie pokrycia wzorem.",
+      "tags": [
+        "grawer",
+        "grawerowanie",
+        "laser",
+        "tabliczka",
+        "napis",
+        "logo"
+      ],
+      "steps": [
+        "Ustaw wymiar",
+        "Wybierz podłoże",
+        "Oszacuj pokrycie",
+        "Porównaj wyceny"
+      ],
+      "kind": "laser",
+      "fields": [
+        {
+          "key": "width",
+          "label": "Szerokość",
+          "unit": "mm",
+          "min": 10,
+          "max": 900,
+          "step": 1,
+          "value": 150
+        },
+        {
+          "key": "height",
+          "label": "Wysokość",
+          "unit": "mm",
+          "min": 10,
+          "max": 600,
+          "step": 1,
+          "value": 90
+        },
+        {
+          "key": "coverage",
+          "label": "Pokrycie wzorem",
+          "unit": "%",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "value": 35
+        },
+        {
+          "key": "qty",
+          "label": "Liczba sztuk",
+          "unit": "szt.",
+          "min": 1,
+          "max": 1000,
+          "step": 1,
+          "value": 10
+        }
+      ],
+      "materials": [
+        "birch",
+        "anodized"
+      ],
+      "base_minor": 3500,
+      "unit_minor": 20,
+      "rate_unit": "cm² graweru",
+      "days": 2,
+      "variables": [
+        [
+          "surface",
+          "width height * qty *"
+        ]
+      ],
+      "notes": [
+        "Przygotuj plik wzoru i potwierdź wielkość napisu na próbce."
+      ],
+      "service": "surface coverage * 10 ceil",
+      "usage": "surface 1000 ceil",
+      "extras": [
+        [
+          "Przygotowanie tabliczek",
+          "qty 135 *"
+        ]
+      ]
+    },
+    "pallet": {
+      "id": "pallet",
+      "category": "Transport",
+      "title": "Transport paletowy",
+      "summary": "Podaj obrys ładunku, masę i długość trasy.",
+      "tags": [
+        "paleta",
+        "palety",
+        "transport paletowy",
+        "kurier",
+        "spedycja",
+        "ładunek"
+      ],
+      "steps": [
+        "Zmierz ładunek",
+        "Wybierz paletę",
+        "Podaj trasę",
+        "Porównaj stawki"
+      ],
+      "kind": "freight",
+      "fields": [
+        {
+          "key": "width",
+          "label": "Szerokość",
+          "unit": "mm",
+          "min": 300,
+          "max": 1200,
+          "step": 1,
+          "value": 800
+        },
+        {
+          "key": "height",
+          "label": "Wysokość",
+          "unit": "mm",
+          "min": 300,
+          "max": 2300,
+          "step": 1,
+          "value": 1450
+        },
+        {
+          "key": "depth",
+          "label": "Długość",
+          "unit": "mm",
+          "min": 300,
+          "max": 1600,
+          "step": 1,
+          "value": 1200
+        },
+        {
+          "key": "weight",
+          "label": "Masa z paletą",
+          "unit": "kg",
+          "min": 5,
+          "max": 1200,
+          "step": 1,
+          "value": 350
+        },
+        {
+          "key": "km",
+          "label": "Trasa",
+          "unit": "km",
+          "min": 1,
+          "max": 3000,
+          "step": 1,
+          "value": 250
+        },
+        {
+          "key": "qty",
+          "label": "Liczba palet",
+          "unit": "szt.",
+          "min": 1,
+          "max": 33,
+          "step": 1,
+          "value": 2
+        }
+      ],
+      "materials": [
+        "wood",
+        "poly"
+      ],
+      "base_minor": 12900,
+      "unit_minor": 95,
+      "rate_unit": "paletokilometr",
+      "days": 2,
+      "variables": [
+        [
+          "mass",
+          "weight qty *"
+        ]
+      ],
+      "rules": [
+        [
+          "mass 24000 <=",
+          "Przekroczono limit 24 t na kurs w tym cenniku. Podziel ładunek."
+        ]
+      ],
+      "notes": [
+        "Łączna masa wynosi {mass} kg. Potwierdź warunki rozładunku i ograniczenia pojazdu."
+      ],
+      "service": "km qty * 1000 *",
+      "usage": "qty 1000 *",
+      "extras": [
+        [
+          "Dopłata za gabaryt lub masę",
+          "width 800 > depth 1200 > or height 1800 > or weight 700 > or 8900 0 if qty *"
+        ]
+      ]
+    },
+    "panel": {
+      "id": "panel",
+      "category": "Warsztat",
+      "title": "Rozkrój i obrzeże ABS",
+      "summary": "Wybierz dekor, liczbę formatek i krawędzie do oklejenia.",
+      "tags": [
+        "rozkrój",
+        "płyty",
+        "obrzeża",
+        "oklejanie",
+        "formatki",
+        "egger",
+        "kronospan"
+      ],
+      "steps": [
+        "Wybierz płytę",
+        "Ustaw format",
+        "Zaznacz krawędzie",
+        "Porównaj magazyny"
+      ],
+      "kind": "cnc",
+      "fields": [
+        {
+          "key": "width",
+          "label": "Szerokość",
+          "unit": "mm",
+          "min": 50,
+          "max": 2700,
+          "step": 1,
+          "value": 950
+        },
+        {
+          "key": "height",
+          "label": "Wysokość",
+          "unit": "mm",
+          "min": 50,
+          "max": 2700,
+          "step": 1,
+          "value": 380
+        },
+        {
+          "key": "long_edges",
+          "label": "Dłuższe krawędzie",
+          "unit": "szt.",
+          "min": 0,
+          "max": 2,
+          "step": 1,
+          "value": 1
+        },
+        {
+          "key": "short_edges",
+          "label": "Krótsze krawędzie",
+          "unit": "szt.",
+          "min": 0,
+          "max": 2,
+          "step": 1,
+          "value": 2
+        },
+        {
+          "key": "qty",
+          "label": "Liczba sztuk",
+          "unit": "szt.",
+          "min": 1,
+          "max": 500,
+          "step": 1,
+          "value": 8
+        }
+      ],
+      "materials": [
+        "halifax",
+        "white",
+        "grey",
+        "stone"
+      ],
+      "base_minor": 2400,
+      "unit_minor": 520,
+      "rate_unit": "m cięcia",
+      "days": 2,
+      "variables": [
+        [
+          "edges",
+          "width height max long_edges * width height min short_edges * + qty *"
+        ]
+      ],
+      "parts": [
+        [
+          "Formatka",
+          1,
+          "width",
+          "height"
+        ]
+      ],
+      "notes": [
+        "Do oklejenia łącznie {edges} mm.",
+        "Potwierdź kierunek wzoru, krawędzie i wymiary gotowe przed rozkrojem."
+      ],
+      "service": "width height + 2 * qty *",
+      "usage": "area 100 waste_pct + * 100000 ceil",
+      "extras": [
+        [
+          "Oklejanie ABS",
+          "edges edge_minor * 1000 ceil"
+        ]
+      ]
+    },
+    "tyres": {
+      "id": "tyres",
+      "category": "Motoryzacja",
+      "title": "Wymiana opon",
+      "summary": "Dobierz usługę do rozmiaru opony i typu felgi.",
+      "tags": [
+        "opony",
+        "opon",
+        "koła",
+        "kół",
+        "wulkanizacja",
+        "wymiana opon",
+        "wyważenie"
+      ],
+      "steps": [
+        "Odczytaj rozmiar",
+        "Wybierz felgę",
+        "Podaj liczbę kół",
+        "Sprawdź koszt"
+      ],
+      "kind": "tyres",
+      "fields": [
+        {
+          "key": "width",
+          "label": "Szerokość opony",
+          "unit": "mm",
+          "min": 125,
+          "max": 355,
+          "step": 1,
+          "value": 205
+        },
+        {
+          "key": "profile",
+          "label": "Profil",
+          "unit": "%",
+          "min": 25,
+          "max": 85,
+          "step": 5,
+          "value": 55
+        },
+        {
+          "key": "rim",
+          "label": "Średnica felgi",
+          "unit": "cal",
+          "min": 12,
+          "max": 24,
+          "step": 1,
+          "value": 16
+        },
+        {
+          "key": "qty",
+          "label": "Liczba kół",
+          "unit": "szt.",
+          "min": 1,
+          "max": 24,
+          "step": 1,
+          "value": 4
+        }
+      ],
+      "materials": [
+        "steel",
+        "alloy"
+      ],
+      "base_minor": 1000,
+      "unit_minor": 3250,
+      "rate_unit": "koło",
+      "days": 1,
+      "notes": [
+        "Rozmiar {width}/{profile} R{rim}. Cena zakłada wymianę i wyważenie opon klienta. Potwierdź TPMS i run-flat z serwisem."
+      ],
+      "service": "qty 1000 *",
+      "usage": "qty 1000 *",
+      "extras": [
+        [
+          "Dopłata za duże koła lub niski profil",
+          "rim 18 >= profile 45 <= or width 245 >= or 1500 0 if qty *"
+        ]
+      ]
+    },
+    "washer": {
+      "id": "washer",
+      "category": "Meble",
+      "title": "Zabudowa pralki",
+      "summary": "Połącz wymiary pralki z otwartą obudową i blatem.",
+      "tags": [
+        "pralka",
+        "pralki",
+        "pralnia",
+        "zabudowa",
+        "łazienka",
+        "AGD",
+        "blat"
+      ],
+      "steps": [
+        "Zmierz pralkę",
+        "Ustaw luzy i korpus",
+        "Wybierz płytę",
+        "Porównaj wyceny"
+      ],
+      "kind": "washer",
+      "fields": [
+        {
+          "key": "washer_w",
+          "label": "Szerokość pralki",
+          "unit": "mm",
+          "min": 350,
+          "max": 1000,
+          "step": 1,
+          "value": 600
+        },
+        {
+          "key": "washer_h",
+          "label": "Wysokość pralki",
+          "unit": "mm",
+          "min": 500,
+          "max": 1400,
+          "step": 1,
+          "value": 850
+        },
+        {
+          "key": "washer_d",
+          "label": "Głębokość z drzwiami",
+          "unit": "mm",
+          "min": 300,
+          "max": 950,
+          "step": 1,
+          "value": 600
+        },
+        {
+          "key": "width",
+          "label": "Szerokość obudowy",
+          "unit": "mm",
+          "min": 450,
+          "max": 1500,
+          "step": 1,
+          "value": 720
+        },
+        {
+          "key": "height",
+          "label": "Wysokość z blatem",
+          "unit": "mm",
+          "min": 650,
+          "max": 1700,
+          "step": 1,
+          "value": 940
+        },
+        {
+          "key": "depth",
+          "label": "Głębokość blatu",
+          "unit": "mm",
+          "min": 350,
+          "max": 1200,
+          "step": 1,
+          "value": 730
+        },
+        {
+          "key": "gap",
+          "label": "Luz z każdej strony i u góry",
+          "unit": "mm",
+          "min": 1,
+          "max": 150,
+          "step": 1,
+          "value": 30
+        },
+        {
+          "key": "back",
+          "label": "Miejsce na przyłącza",
+          "unit": "mm",
+          "min": 1,
+          "max": 300,
+          "step": 1,
+          "value": 100
+        },
+        {
+          "key": "qty",
+          "label": "Liczba sztuk",
+          "unit": "szt.",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "value": 1
+        }
+      ],
+      "materials": [
+        "halifax",
+        "white",
+        "grey",
+        "stone"
+      ],
+      "base_minor": 7900,
+      "unit_minor": 4300,
+      "rate_unit": "m² rozkroju",
+      "days": 5,
+      "variables": [
+        [
+          "inside",
+          "width thickness 2 * -"
+        ],
+        [
+          "side",
+          "height thickness -"
+        ],
+        [
+          "need_w",
+          "washer_w gap thickness + 2 * +"
+        ],
+        [
+          "need_h",
+          "washer_h thickness + gap +"
+        ],
+        [
+          "need_d",
+          "washer_d back +"
+        ]
+      ],
+      "rules": [
+        [
+          "width need_w >=",
+          "Poszerz obudowę do minimum {need_w} mm."
+        ],
+        [
+          "height need_h >=",
+          "Zwiększ wysokość z blatem do co najmniej {need_h} mm."
+        ],
+        [
+          "depth need_d >=",
+          "Na pralkę z przyłączami potrzeba {need_d} mm głębokości."
+        ]
+      ],
+      "reference": {
+        "title": "Pralka klienta",
+        "width": "washer_w",
+        "height": "washer_h",
+        "depth": "washer_d"
+      },
+      "parts": [
+        [
+          "Bok",
+          2,
+          "side",
+          "depth"
+        ],
+        [
+          "Blat",
+          1,
+          "width",
+          "depth"
+        ]
+      ],
+      "notes": [
+        "Wnęka ma {inside} × {side} mm. Głębokość z rezerwą na przyłącza wymaga co najmniej {need_d} mm.",
+        "Cena obejmuje obudowę. Sprawdź w instrukcji pralki dopuszczalność zabudowy, wentylację i odstępy. Potwierdź otwarcie drzwi i dostęp serwisowy."
+      ],
+      "service": "area 1000 ceil",
+      "usage": "area 100 waste_pct + * 100000 ceil",
+      "extras": [
+        [
+          "Obrzeże ABS na bokach i blacie",
+          "side 2 * width + depth 2 * + qty * edge_minor * 1000 ceil"
+        ],
+        [
+          "Montaż korpusu",
+          "qty 5200 *"
+        ]
+      ]
+    }
+  },
+  "materials": {
+    "alloy": {
+      "id": "alloy",
+      "code": "AL",
+      "name": "Felgi aluminiowe",
+      "color": "#C1C3C9",
+      "unit": "koło",
+      "unit_minor": 925
+    },
+    "anodized": {
+      "id": "anodized",
+      "code": "AL-01",
+      "name": "Aluminium anodowane 1 mm",
+      "color": "#899DAD",
+      "unit": "m²",
+      "unit_minor": 25800
+    },
+    "birch": {
+      "id": "birch",
+      "code": "SK-03",
+      "name": "Sklejka brzozowa 3 mm",
+      "color": "#D2B994",
+      "unit": "m²",
+      "unit_minor": 7100
+    },
+    "grey": {
+      "id": "grey",
+      "code": "U708 ST9",
+      "name": "Szary jasny",
+      "color": "#C7C5C2",
+      "unit": "m²",
+      "unit_minor": 8450,
+      "manufacturer": "EGGER",
+      "source": "https://www.egger.com/pl/meble-i-aranzacja-wnetrz/dekory/U708_9",
+      "thickness": 18,
+      "format": [
+        2800,
+        2070
+      ],
+      "waste_pct": 8,
+      "edge_minor": 790,
+      "directional": false,
+      "processes": [
+        "Rozkrój z możliwością obrotu formatek",
+        "Oklejanie ABS pod kolor",
+        "Nawiercanie według projektu"
+      ]
+    },
+    "halifax": {
+      "id": "halifax",
+      "code": "H1180 ST37",
+      "name": "Dąb Halifax naturalny",
+      "color": "#BB885E",
+      "unit": "m²",
+      "unit_minor": 13100,
+      "manufacturer": "EGGER",
+      "source": "https://www.egger.com/pl/meble-i-aranzacja-wnetrz/dekory/H1180_37",
+      "thickness": 18,
+      "format": [
+        2800,
+        2070
+      ],
+      "waste_pct": 13,
+      "edge_minor": 970,
+      "directional": true,
+      "processes": [
+        "Rozkrój zgodnie z usłojeniem",
+        "Oklejanie ABS pod kolor",
+        "Nawiercanie według projektu"
+      ]
+    },
+    "oilA": {
+      "id": "oilA",
+      "code": "O-A",
+      "name": "Olej klienta",
+      "color": "#C49043",
+      "unit": "l",
+      "unit_minor": 0
+    },
+    "oilB": {
+      "id": "oilB",
+      "code": "O-B",
+      "name": "Olej serwisowy po doborze",
+      "color": "#AF7535",
+      "unit": "l",
+      "unit_minor": 4900
+    },
+    "poly": {
+      "id": "poly",
+      "code": "P-T",
+      "name": "Paleta z tworzywa",
+      "color": "#6B9E99",
+      "unit": "szt.",
+      "unit_minor": 12900
+    },
+    "steel": {
+      "id": "steel",
+      "code": "ST",
+      "name": "Felgi stalowe",
+      "color": "#849395",
+      "unit": "koło",
+      "unit_minor": 310
+    },
+    "stone": {
+      "id": "stone",
+      "code": "5527 SN",
+      "name": "Stone Oak",
+      "color": "#9E795B",
+      "unit": "m²",
+      "unit_minor": 10300,
+      "manufacturer": "Kronospan",
+      "source": "https://kronospan.com/pl_PL/decors/view/kronodesign/standard/5527/",
+      "thickness": 18,
+      "format": [
+        2800,
+        2070
+      ],
+      "waste_pct": 13,
+      "edge_minor": 850,
+      "directional": true,
+      "processes": [
+        "Rozkrój zgodnie z usłojeniem",
+        "Oklejanie ABS pod kolor",
+        "Nawiercanie według projektu"
+      ]
+    },
+    "white": {
+      "id": "white",
+      "code": "W980 ST7",
+      "name": "Biały platynowy",
+      "color": "#F6F5EE",
+      "unit": "m²",
+      "unit_minor": 7050,
+      "manufacturer": "EGGER",
+      "source": "https://www.egger.com/pl/meble-i-aranzacja-wnetrz/dekory/W980_7",
+      "thickness": 18,
+      "format": [
+        2800,
+        2070
+      ],
+      "waste_pct": 8,
+      "edge_minor": 710,
+      "directional": false,
+      "processes": [
+        "Rozkrój z możliwością obrotu formatek",
+        "Oklejanie ABS pod kolor",
+        "Nawiercanie według projektu"
+      ]
+    },
+    "wood": {
+      "id": "wood",
+      "code": "P-D",
+      "name": "Paleta drewniana",
+      "color": "#B5936A",
+      "unit": "szt.",
+      "unit_minor": 6250
+    }
+  },
+  "warehouses": [
+    {
+      "warehouse": "Magazyn Zachód",
+      "source": "DEMO-W",
+      "pct": 100,
+      "days": 3,
+      "quality": 78,
+      "stock": 1000000
+    },
+    {
+      "warehouse": "Magazyn Centrum",
+      "source": "DEMO-C",
+      "pct": 111,
+      "days": 0,
+      "quality": 84,
+      "stock": 1000000
+    },
+    {
+      "warehouse": "Magazyn Północ",
+      "source": "DEMO-N",
+      "pct": 123,
+      "days": 2,
+      "quality": 95,
+      "stock": 1000000
+    }
+  ]
+}

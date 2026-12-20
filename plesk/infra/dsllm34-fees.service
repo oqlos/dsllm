@@ -1,0 +1,23 @@
+[Unit]
+Description=DSLLM 34 Sorust integer fee calculation
+Requires=dsllm34-fees.socket
+After=dsllm34-fees.socket
+
+[Service]
+Type=simple
+ExecStart=/opt/dsllm34/sorust/component/_bin/dsllm34-fees
+DynamicUser=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateNetwork=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+NoNewPrivileges=true
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=true
+MemoryMax=32M
+TasksMax=4
+Restart=on-failure

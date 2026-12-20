@@ -1,0 +1,212 @@
+{
+  "schema": "dsllm.app/1",
+  "platform": "wdrozenia",
+  "name": "wdrozenie.pl",
+  "color": "#10654E",
+  "tagline": "Polecaj wdrożenia i sprawdzaj rozliczenia.",
+  "tabs": [
+    {
+      "id": "home",
+      "label": "Start",
+      "capability": "home.read",
+      "enabled": true
+    },
+    {
+      "id": "links",
+      "label": "Linki",
+      "capability": "portal.links",
+      "enabled": true
+    },
+    {
+      "id": "stats",
+      "label": "Statystyki",
+      "capability": "portal.stats",
+      "enabled": true
+    },
+    {
+      "id": "offers",
+      "label": "Oferty",
+      "capability": "portal.plans",
+      "enabled": true
+    },
+    {
+      "id": "contracts",
+      "label": "Umowy",
+      "capability": "billing.read",
+      "enabled": true
+    },
+    {
+      "id": "invoices",
+      "label": "Faktury",
+      "capability": "billing.read",
+      "enabled": true
+    },
+    {
+      "id": "payments",
+      "label": "Płatności",
+      "capability": "payments.read",
+      "enabled": true
+    },
+    {
+      "id": "settlements",
+      "label": "Rozliczenia",
+      "capability": "settlements.read",
+      "enabled": true
+    },
+    {
+      "id": "media",
+      "label": "Media",
+      "capability": "portal.media",
+      "enabled": true
+    },
+    {
+      "id": "settings",
+      "label": "Ustawienia",
+      "capability": "core.admin",
+      "enabled": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "referral",
+      "label": "Polecenie",
+      "priority": 2,
+      "requires": [],
+      "capability": "portal.links",
+      "description": "Partner przekazuje link do wyceny. Samo kliknięcie nie prowadzi do wypłaty.",
+      "risk": "Przed udostępnieniem sprawdź odbiorcę, adres i zasady przypisania polecenia."
+    },
+    {
+      "id": "quote",
+      "label": "Wybór oferty",
+      "priority": 1,
+      "requires": [],
+      "capability": "portal.orders",
+      "description": "Firma porównuje dostępne pakiety i ustala cenę wdrożenia.",
+      "risk": "Sprawdź zakres prac, kwotę, koszty dodatkowe i termin."
+    },
+    {
+      "id": "contract",
+      "label": "Umowa i podpis",
+      "priority": 1,
+      "requires": [
+        "quote"
+      ],
+      "capability": "portal.sign",
+      "description": "Osoba reprezentująca firmę sprawdza ofertę, wersję umowy i dane stron przed podpisaniem.",
+      "risk": "Sprawdź umocowanie, sposób podpisania, warunki odbioru, odstąpienia i prawa do materiałów. Wyjaśnienie nie rozstrzyga skuteczności podpisu."
+    },
+    {
+      "id": "invoice",
+      "label": "Faktura",
+      "priority": 1,
+      "requires": [
+        "contract"
+      ],
+      "capability": "billing.read",
+      "description": "Sprzedawca przygotowuje dokument sprzedaży dla zatwierdzonego zlecenia.",
+      "risk": "Sprawdź dane nabywcy, numer dokumentu i odpowiedź systemu fakturowego. Podgląd nie potwierdza przyjęcia przez KSeF."
+    },
+    {
+      "id": "payment",
+      "label": "Płatność",
+      "priority": 1,
+      "requires": [
+        "invoice"
+      ],
+      "capability": "portal.pay",
+      "description": "Firma opłaca właściwy dokument. Status rozliczenia zależy od potwierdzenia płatności.",
+      "risk": "Zweryfikuj kwotę i odbiorcę przed zapłatą. Sprawdź stan przed ponowieniem."
+    },
+    {
+      "id": "settlement",
+      "label": "Rozliczenie partnera",
+      "priority": 2,
+      "requires": [
+        "referral",
+        "payment"
+      ],
+      "capability": "portal.settle",
+      "description": "Operator rozlicza kwalifikujące się polecenie na zasadach współpracy.",
+      "risk": "Sprawdź podstawę wyliczenia prowizji, warunki zwrotu i identyfikator rozliczenia."
+    }
+  ],
+  "roles": {
+    "guest": [
+      "flow.read",
+      "home.read",
+      "portal.plans"
+    ],
+    "customer": [
+      "ai.use",
+      "flow.read",
+      "flow.request",
+      "home.read",
+      "portal.media",
+      "portal.plans",
+      "portal.read"
+    ],
+    "business": [
+      "ai.use",
+      "billing.read",
+      "flow.read",
+      "flow.request",
+      "home.read",
+      "payments.read",
+      "portal.media",
+      "portal.orders",
+      "portal.pay",
+      "portal.plans",
+      "portal.read",
+      "portal.sign",
+      "portal.stats"
+    ],
+    "partner": [
+      "ai.use",
+      "billing.read",
+      "flow.read",
+      "flow.request",
+      "home.read",
+      "portal.links",
+      "portal.media",
+      "portal.plans",
+      "portal.read",
+      "portal.stats",
+      "settlements.read"
+    ],
+    "admin": [
+      "ai.use",
+      "billing.read",
+      "core.admin",
+      "flow.read",
+      "flow.request",
+      "home.read",
+      "payments.read",
+      "portal.links",
+      "portal.media",
+      "portal.plans",
+      "portal.read",
+      "portal.settle",
+      "portal.stats",
+      "settlements.read"
+    ]
+  },
+  "api": [
+    {
+      "id": "roadmap",
+      "action": "roadmap"
+    },
+    {
+      "id": "check",
+      "action": "check"
+    },
+    {
+      "id": "requests",
+      "action": "requests"
+    },
+    {
+      "id": "submit",
+      "action": "submit"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "profile": "wdrozenie.partners/1",
+  "version": 2,
+  "currency": "PLN",
+  "partner_bps": 5000,
+  "plans": [
+    {
+      "id": "kitchen",
+      "title": "Stolarnia i kuchnie",
+      "description": "Wycena zabudowy, oferty na zaproszenie i nadzór nad dostawą.",
+      "amount_minor": 246000,
+      "cost_minor": 80000,
+      "color": "#176651",
+      "slug": "kuchnie-poznan"
+    },
+    {
+      "id": "cnc",
+      "title": "Produkcja CNC",
+      "description": "Konfigurator detali, porównanie poufnych ofert i obsługa realizacji.",
+      "amount_minor": 369000,
+      "cost_minor": 120000,
+      "color": "#254ba6",
+      "slug": "cnc-lodz"
+    },
+    {
+      "id": "service",
+      "title": "Serwis i warsztat",
+      "description": "Rezerwacja usługi, kontrola stanu zlecenia, odbiór i ocena.",
+      "amount_minor": 123000,
+      "cost_minor": 40000,
+      "color": "#a3421b",
+      "slug": "serwis-gdansk"
+    }
+  ],
+  "clauses": [
+    {
+      "title": "Materiały",
+      "text": "Partner oznacza polecenie jako reklamę i przekazuje wyłącznie swój link. Nie składa zamówienia we własnym imieniu w celu uzyskania prowizji.",
+      "risk": "Prowizja nie przysługuje za własne polecenie.",
+      "explanation": "Odbiorca może zrezygnować z przypisania sprzedaży do partnera."
+    },
+    {
+      "title": "Przypisanie",
+      "text": "Kupujący wybiera kod partnera przy utworzeniu oferty. Wyłączenie kodu blokuje nowe zgłoszenia i zachowuje już przyjęte przypisania.",
+      "risk": "Samo otwarcie adresu nie gwarantuje wynagrodzenia.",
+      "explanation": "Zgoda na pomiar interakcji jest odrębna od użycia kodu do rozliczenia sprzedaży."
+    },
+    {
+      "title": "Rozliczenie",
+      "text": "Po zaksięgowaniu zapłaty partnerowi przypada {udział}% dodatniego wyniku. Podstawą jest cena netto pomniejszona o uzgodniony koszt netto wdrożenia. Niepodzielny grosz zaokrąglamy na korzyść partnera.",
+      "risk": "Wzrost kosztów przed przyjęciem oferty obniża podstawę.",
+      "explanation": "W pilotażu można odnotować dokument partnera i oznaczyć symulowane rozliczenie. Środki nie są przekazywane."
+    },
+    {
+      "title": "Zwroty i korekty",
+      "text": "Pełny zwrot wycofuje należność. Po jej rozliczeniu powstaje saldo do odzyskania. Zwrot częściowy blokuje pozostałą kwotę do uzgodnienia dokumentu korekty.",
+      "risk": "Po zwrocie może powstać obowiązek zwrotu części lub całej wypłaconej prowizji.",
+      "explanation": "Ponowne potwierdzenie tego samego zwrotu nie zmieni salda. W środowisku testowym nie ma rzeczywistych wypłat."
+    },
+    {
+      "title": "Zakres testów",
+      "text": "To uzgodnienie obowiązuje w symulacji między kontem partnera i operatorem wdrozenie.pl. Przed wykorzystaniem w obrocie potrzebne są zatwierdzone warunki współpracy i dane stron.",
+      "risk": "Dokument testowy nie uruchamia przelewu.",
+      "explanation": "Zapisujemy wersję warunków, datę i identyfikator testowego konta."
+    }
+  ]
+}

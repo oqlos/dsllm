@@ -1,0 +1,70 @@
+PASS external local directory, UserInfo fixture, IDCard mapping, TOTP replay, session revocation, SDC1 + signature tamper
+PASS kuchnie-poznan profiles, sessions, opt-in and reporting, tenant isolation
+PASS cnc-lodz profiles, sessions, opt-in and reporting, tenant isolation
+PASS serwis-gdansk profiles, sessions, opt-in and reporting, tenant isolation
+PASS 72 v22 quote parity cases across 8 templates, including 14 rejected combinations
+PASS dostawcy PHP, RSA, zgodność płatności, Von Halsky, ponowienia, stan magazynu
+PASS kuchnie-poznan korpus received, podział kwoty, podpis, SVGDoc
+PASS cnc-lodz panel received, podział kwoty, podpis, SVGDoc
+PASS cnc-lodz uchwyt received, podział kwoty, podpis, SVGDoc
+PASS serwis-gdansk opony received, podział kwoty, podpis, SVGDoc
+PASS 6 procesów PHP, 1 zatwierdzenie płatności, 5 konfliktów
+PASS cnc-lodz.svgdoc.svg import, photo, edit, restore, signed export, archive import, grant read/edit/revoke
+PASS kuchnie-poznan.svgdoc.svg import, photo, edit, restore, signed export, archive import, grant read/edit/revoke
+PASS serwis-gdansk.svgdoc.svg import, photo, edit, restore, signed export, archive import, grant read/edit/revoke
+PASS quota 3+3, completed order unlocks three slots, fourth and seventh blocked
+PASS SALES DSL · NL, podgląd, niedozwolone pola, role, konflikt, publikacja, rollback
+PASS SALES kitchen stripe · oferta 246000 gr · rozliczona prowizja 60000 gr · wycofanie zgody
+PASS SALES cnc payu · oferta 369000 gr · rozliczona prowizja 90000 gr · wycofanie zgody
+PASS SALES service p24 · oferta 123000 gr · rozliczona prowizja 30000 gr · wycofanie zgody
+PASS SALES 3/3 · prowizje 180000 gr · korekta 30000 gr · brak ponownej aktywacji
+PASS SALES osobna firma · zmiana ceny, zachowanie wybranej bramki, brak prowizji bez polecenia
+PASS DSL wdrozenia · NL, cykl, eskalacja, OpenAPI, konflikt, rollback
+PASS DSL application · NL, cykl, eskalacja, OpenAPI, konflikt, rollback
+PASS DSL szybkawycena · NL, cykl, eskalacja, OpenAPI, konflikt, rollback
+PASS kuchnie-poznan · podpisane instalatory, SVGDoc, PWA, sklep, płatność, przekazanie, cofnięcie, własna marka, 2 × 3 produkty, 4 odbiory, 2 zwroty, blokada po zwrocie B2B
+PASS cnc-lodz · podpisane instalatory, SVGDoc, PWA, sklep, płatność, przekazanie, cofnięcie, własna marka, 2 × 3 produkty, 4 odbiory, 2 zwroty, blokada po zwrocie B2B
+PASS serwis-gdansk · podpisane instalatory, SVGDoc, PWA, sklep, płatność, przekazanie, cofnięcie, własna marka, 2 × 3 produkty, 4 odbiory, 2 zwroty, blokada po zwrocie B2B
+PASS STUDIO · 3 portale, 3 pilotaże, 3 wdrożenia płatne, 18 koszyków w symulacji.
+PORTAL wdrozenia php OK
+PORTAL application php OK
+PORTAL szybkawycena php OK
+CHECKOUT kuchnie-poznan korpus 149900 SVGDoc PASS
+CHECKOUT cnc-lodz panel 42500 SVGDoc PASS
+CHECKOUT cnc-lodz uchwyt 3900 SVGDoc PASS
+CHECKOUT serwis-gdansk opony 24000 SVGDoc PASS
+HTTP34 PASS 3/3 stores 4/4 orders total=220300 fee=17624 PLN grosz
+PORTAL wdrozenia php OK
+PORTAL application php OK
+PORTAL szybkawycena php OK
+READ kuchnie-poznan korpus 149900 SVGDoc PASS
+READ cnc-lodz panel 42500 SVGDoc PASS
+READ cnc-lodz uchwyt 3900 SVGDoc PASS
+READ serwis-gdansk opony 24000 SVGDoc PASS
+HTTP34 PASS 3/3 stores 4/4 orders total=220300 fee=17624 PLN grosz
+Zweryfikowane dokumenty SVGDoc 5
+{"php":"8.4.28","mode":"php","issuer":"74b25cc43fd3ee6be77082c68f102c1f87fc7c8a4e927ffc71b621770f5697c5","check":{"fee_grosz":800,"seller_grosz":9200}}
+PASS Device PHP wdrozenia · potwierdzenie, autoryzacja, ograniczenie do domeny, API i wylogowanie
+PASS Device PHP application · potwierdzenie, autoryzacja, ograniczenie do domeny, API i wylogowanie
+PASS Device PHP szybkawycena · potwierdzenie, autoryzacja, ograniczenie do domeny, API i wylogowanie
+PASS 360px kuchnie-poznan korpus pay ship deliver approve finish receive SVGDoc
+PASS 360px cnc-lodz panel pay ship deliver receive SVGDoc
+PASS 360px cnc-lodz uchwyt pay ship deliver receive SVGDoc
+PASS 360px serwis-gdansk opony pay finish receive SVGDoc
+PASS intercepted shop origin → real loopback PHP catalog kuchnie-poznan 1
+PASS intercepted shop origin → real loopback PHP catalog cnc-lodz 2
+PASS intercepted shop origin → real loopback PHP catalog serwis-gdansk 1
+PASS kuchnie-poznan PWA editor/download/import/edit/PNG/signed export/restore
+PASS cnc-lodz PWA editor/download/import/edit/PNG/signed export/restore
+PASS serwis-gdansk PWA editor/download/import/edit/PNG/signed export/restore
+PASS kuchnie-poznan E2EE two accounts, keys, request + approval, read, edit, revoke, 7 revisions
+PASS cnc-lodz E2EE two accounts, keys, request + approval, read, edit, revoke, 7 revisions
+PASS serwis-gdansk E2EE two accounts, keys, request + approval, read, edit, revoke, 7 revisions
+PASS Studio · pobrano 3 zestawy instalatorów SVGDoc
+PASS kuchnie-poznan · PWA, formularz, płatność, realizacja, odbiór i ocena
+PASS cnc-lodz · PWA, formularz, płatność, realizacja, odbiór i ocena
+PASS serwis-gdansk · PWA, formularz, płatność, realizacja, odbiór i ocena
+PASS BROWSER SALES kitchen stripe 60000
+PASS BROWSER SALES cnc payu 90000
+PASS BROWSER SALES service p24 30000
+PASS DSLLM PHP 34

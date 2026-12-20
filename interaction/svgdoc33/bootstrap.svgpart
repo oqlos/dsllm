@@ -1,0 +1,34 @@
+<foreignObject width="100%" height="100%" id="surface"/><script><![CDATA[(async function bootstrap() {
+    if (window.self !== window.top) return;
+    const get = (id) => document.getElementById(id).textContent,
+      reader = get("reader"),
+      t = get("svgdoc-collection");
+    if (!/^(SDC1|SDPUBLIC1)\.[A-Za-z0-9+/]+=*$/.test(t)) return;
+    const zipped=reader.startsWith("GZ1.");
+    const raw=Uint8Array.from(atob(zipped?reader.slice(4):reader), s=>s.charCodeAt(0));
+    let bytes=raw;
+    if(zipped){
+      if(!globalThis.DecompressionStream)return;
+      const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip")).getReader();
+      const parts=[];let total=0;
+      while(true){
+        const {done,value}=await stream.read();
+        if(done)break;
+        if((total+=value.length)>1500000){await stream.cancel();return}
+        parts.push(value)
+      }
+      bytes=await new Blob(parts).arrayBuffer()
+    }
+    const html=new TextDecoder().decode(bytes);
+    const f = document.createElementNS(
+      "http://www.w3.org/1999/xhtml",
+      "iframe",
+    );
+    f.setAttribute("title", "SVGDoc");
+    f.setAttribute(
+      "style",
+      "display:block;width:100%;height:100%;border:0;background:#f6f7f4",
+    );
+    f.srcdoc = html.replace("@@PAYLOAD@@", "");
+    document.getElementById("surface").appendChild(f);
+  })()]]></script></svg>

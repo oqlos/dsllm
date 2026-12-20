@@ -1,0 +1,151 @@
+{
+  "schema": "dsllm.app/1",
+  "platform": "application",
+  "name": "application.pl",
+  "color": "#244DA0",
+  "tagline": "Przygotuj wersję aplikacji dla swojej firmy.",
+  "tabs": [
+    {
+      "id": "home",
+      "label": "Start",
+      "capability": "home.read",
+      "enabled": true
+    },
+    {
+      "id": "deployments",
+      "label": "Wdrożenia",
+      "capability": "deployments.read",
+      "enabled": true
+    },
+    {
+      "id": "versions",
+      "label": "Wersje",
+      "capability": "versions.read",
+      "enabled": true
+    },
+    {
+      "id": "integrations",
+      "label": "Integracje",
+      "capability": "integrations.read",
+      "enabled": true
+    },
+    {
+      "id": "settings",
+      "label": "Ustawienia",
+      "capability": "core.admin",
+      "enabled": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "scope",
+      "label": "Zakres wdrożenia",
+      "priority": 1,
+      "requires": [],
+      "capability": "deployments.read",
+      "description": "Właściciel określa domenę, dostępy, kanały i grupy odbiorców.",
+      "risk": "Uzgodnij zakres danych i właściciela domeny."
+    },
+    {
+      "id": "profile",
+      "label": "Profil firmy",
+      "priority": 1,
+      "requires": [
+        "scope"
+      ],
+      "capability": "deployments.write",
+      "description": "Administrator zatwierdza schemat interfejsu i uprawnień.",
+      "risk": "Sprawdź ograniczenia dla każdej roli oraz obsługę gościa."
+    },
+    {
+      "id": "integration",
+      "label": "Integracje",
+      "priority": 2,
+      "requires": [
+        "scope"
+      ],
+      "capability": "integrations.read",
+      "description": "Operator weryfikuje połączenia z kontami dostawców.",
+      "risk": "Korzystaj wyłącznie z dostępów przewidzianych dla danej firmy."
+    },
+    {
+      "id": "build",
+      "label": "Wersja aplikacji",
+      "priority": 1,
+      "requires": [
+        "profile",
+        "integration"
+      ],
+      "capability": "deployments.write",
+      "description": "Z zatwierdzonego profilu powstają pliki PWA, APK, EXE i DEB.",
+      "risk": "Sprawdź adres API, sumy plików i podpisy przed instalacją."
+    },
+    {
+      "id": "release",
+      "label": "Odbiór wdrożenia",
+      "priority": 1,
+      "requires": [
+        "build"
+      ],
+      "capability": "versions.read",
+      "description": "Firma potwierdza działanie aplikacji przed udostępnieniem jej odbiorcom.",
+      "risk": "Ustal kryteria odbioru, sposób wycofania zmian i odtworzenia danych."
+    }
+  ],
+  "roles": {
+    "guest": [
+      "flow.read",
+      "home.read"
+    ],
+    "customer": [
+      "ai.use",
+      "flow.read",
+      "flow.request",
+      "home.read"
+    ],
+    "business": [
+      "ai.use",
+      "deployments.read",
+      "flow.read",
+      "flow.request",
+      "home.read",
+      "integrations.read",
+      "versions.read"
+    ],
+    "partner": [
+      "ai.use",
+      "flow.read",
+      "flow.request",
+      "home.read"
+    ],
+    "admin": [
+      "ai.use",
+      "core.admin",
+      "deployments.read",
+      "deployments.write",
+      "flow.read",
+      "flow.request",
+      "home.read",
+      "integrations.read",
+      "versions.read"
+    ]
+  },
+  "api": [
+    {
+      "id": "roadmap",
+      "action": "roadmap"
+    },
+    {
+      "id": "check",
+      "action": "check"
+    },
+    {
+      "id": "requests",
+      "action": "requests"
+    },
+    {
+      "id": "submit",
+      "action": "submit"
+    }
+  ]
+}

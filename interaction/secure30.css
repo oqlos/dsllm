@@ -1,0 +1,27 @@
+.secure30 {min-width:0;max-width:100%;margin-block:14px;--s30:#10634e;--s30-line:#d3e2dd;color:#173b33;font:inherit;}
+.secure30 * {box-sizing:border-box;min-width:0}
+.secure30 [hidden] {display:none!important}
+.secure30 details {border:1px solid var(--s30-line);background:#fff;border-radius:16px;margin:0;padding:0;overflow-wrap:anywhere;box-shadow:none}
+.secure30 summary {display:flex;align-items:center;gap:8px;cursor:pointer;font-size:16px;font-weight:650;color:var(--s30);padding:16px;list-style:none}
+.secure30 summary::-webkit-details-marker {display:none}
+.secure30 summary:after {content:"+";margin-left:auto;font-size:20px;line-height:1}
+.secure30 details[open] summary:after {content:"−"}
+.secure30 summary svg {flex:none}
+.secure30 .s30-inner,.secure30 .s30-page,.secure30 .s30-fields {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.secure30 .s30-inner {padding:0 14px 14px}
+.secure30 .s30-nav {display:flex;flex-wrap:wrap;gap:5px}
+.secure30 p,.secure30 small,.secure30 output {display:block;white-space:pre-line;font-size:14px;line-height:1.55;color:#425c55;letter-spacing:normal;margin:0}
+.secure30 label {display:grid;gap:5px;line-height:1.45;font-weight:600;font-size:15px;margin:0;color:#173b33}
+.secure30 .s30-check {display:flex;flex-direction:row;align-items:center;gap:9px;min-height:44px}
+.secure30 input:not([type=checkbox]) {display:block;min-height:44px;width:100%;max-width:100%;background:#fff;border:1px solid #a6bfb7;border-radius:10px;padding:10px;font:inherit;font-weight:400;font-size:16px;color:#183b33;overflow:hidden}
+.secure30 input[type=file] {font-size:14px}
+.secure30 input[type=checkbox] {display:block;flex:none;width:21px;height:21px;min-height:0;padding:0;accent-color:var(--s30);margin:0}
+.secure30 button {display:block;white-space:normal;overflow-wrap:anywhere;font-size:15px;font-weight:600;line-height:1.35;min-height:44px;height:auto;padding:10px 12px;border:1px solid var(--s30-line);border-radius:11px;width:100%;margin:0;cursor:pointer;background:#fff;color:var(--s30);text-transform:none;box-shadow:none}
+.secure30 .s30-nav button {flex:1 1 95px;font-size:14px;padding:8px}
+.secure30 button.s30-primary {background:var(--s30);border-color:var(--s30);color:white}
+.secure30 button[aria-pressed=true] {border-color:var(--s30);background:#e8f6f0;color:#104536}
+.secure30 :focus-visible {outline:3px solid #1c806a;outline-offset:2px}
+.secure30 button:disabled {opacity:.55;cursor:default}
+.secure30 output {padding:11px;border-radius:10px;background:#edf8f3;color:#144b3c;overflow-wrap:anywhere}
+.secure30 output.s30-error {color:#853426;background:#fff2eb}
+.secure30 output:empty,.secure30 small:empty {display:none}

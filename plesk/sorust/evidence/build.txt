@@ -1,0 +1,20 @@
+
+running 2 tests
+test tests::exact ... ok
+test tests::denied ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+OK dsllm34_fees, Sorust worker v1, PHP 8.2–8.4, Linux x86_64
+OK dsllm34_fees, Sorust worker v1, PHP 8.2–8.4, Linux x86_64
+977221b8851d1abb1fa9c70403c4beb2be3168999b8614afa8193c9b21907800  wellmanifest/sorust/src/sorust/php_component.py
+OK: dsllm34_fees worker _bin/dsllm34-fees
+f7589a8195c04a9ab75f7e033e5135df3e3f3eb7a7a971ed1d1baa3381616530  component/_bin/dsllm34-fees
+GLIBC_2.34
+Rebuild byte identical: OK
+systemd-analyze 257.13 verify --root=<staged-root> --man=no /etc/systemd/system/dsllm34-fees.service /etc/systemd/system/dsllm34-fees.socket: exit 0
+880a7ccc84ac9ed5964379ff2f2c2de2763dc87cb2c812963cefb44008306587  libstd-rust-1.85_1.85.1+dfsg1-1+deb13u1_amd64.deb
+f10847d21f156e700c16fede486e404d078183197187406b4b512ccc92468adb  libstd-rust-dev_1.85.1+dfsg1-1+deb13u1_amd64.deb
+8dc8db527ef0e4e64c1361281c123c461b768c148d5308f841ef47c7b90b19d4  rustc_1.85.1+dfsg1-1+deb13u1_amd64.deb
+222f1f296cb91a67323fdca0e37c4f34a7be78d14de043f15b2f76acdd8750a9  nginx_1.26.3-3+deb13u10_amd64.deb
+4ec57a9b040383c94a70cfcceae5cd53708103ccc99db750144019bb5233b23b  php8.4-fpm_8.4.27-1~deb13u1_amd64.deb

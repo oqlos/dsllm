@@ -1,0 +1,7 @@
+PASS kuchnie-poznan profiles, sessions, opt-in and reporting, tenant isolation
+PASS cnc-lodz profiles, sessions, opt-in and reporting, tenant isolation
+PASS serwis-gdansk profiles, sessions, opt-in and reporting, tenant isolation
+PASS 72 v22 quote parity cases across 8 templates, including 14 rejected combinations
+PASS HTTP kuchnie-poznan v1 legacy public profile, anonymous session, opt-in, rejection of foreign origins and unauthenticated reporting, redirect to auth broker, washer estimate 52774 grosz
+PASS HTTP cnc-lodz v1 legacy public profile, anonymous session, opt-in, rejection of foreign origins and unauthenticated reporting, redirect to auth broker, panel estimate 69495 grosz
+PASS HTTP serwis-gdansk v1 legacy public profile, anonymous session, opt-in, rejection of foreign origins and unauthenticated reporting, redirect to auth broker, auto estimate 42425 grosz

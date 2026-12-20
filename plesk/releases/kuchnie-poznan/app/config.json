@@ -1,0 +1,28 @@
+{
+  "schema": "application.whitelabel/1",
+  "version": "34.0.0",
+  "slug": "kuchnie-poznan",
+  "name": "Kuchnie · Poznań",
+  "color": "#176651",
+  "process": "production",
+  "mark": "home",
+  "logo_png": "",
+  "tagline": "Zapytaj wybrane stolarnie o wykonanie zabudowy.",
+  "question": "Co zabudujemy?",
+  "placeholder": "Np. szafka nad pralką, 70 cm szerokości, dąb…",
+  "industry": "Kuchnie na wymiar",
+  "origin": "https://szybkawycena.pl",
+  "visible_ids": [
+    "washer",
+    "cabinet",
+    "cnc"
+  ],
+  "offers": "private",
+  "pages": [
+    "home",
+    "projects",
+    "offers",
+    "orders",
+    "business"
+  ]
+}

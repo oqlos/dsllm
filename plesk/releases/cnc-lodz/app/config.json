@@ -1,0 +1,29 @@
+{
+  "schema": "application.whitelabel/1",
+  "version": "34.0.0",
+  "slug": "cnc-lodz",
+  "name": "CNC · Łódź",
+  "color": "#254BA6",
+  "process": "production",
+  "mark": "mill",
+  "logo_png": "",
+  "tagline": "Zbierz poufne oferty wykonania detalu i wysyłki.",
+  "question": "Jaki detal wykonać?",
+  "placeholder": "Np. frezowanie płyty 800 × 480 mm z czterema otworami Ø 8 mm…",
+  "industry": "Produkcja krótkoseryjna",
+  "origin": "https://szybkawycena.pl",
+  "visible_ids": [
+    "cnc",
+    "panel",
+    "laser",
+    "pallet"
+  ],
+  "offers": "public",
+  "pages": [
+    "home",
+    "projects",
+    "offers",
+    "orders",
+    "business"
+  ]
+}

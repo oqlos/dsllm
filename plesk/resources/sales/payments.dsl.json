@@ -1,0 +1,9 @@
+{
+  "schema": "wdrozenie/payments.v1",
+  "currency": "PLN",
+  "plans": {
+    "kitchen": "stripe",
+    "cnc": "payu",
+    "service": "p24"
+  }
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=DSLLM 34 local fee socket for PHP
+
+[Socket]
+ListenStream=/run/dsllm34-fees.sock
+SocketUser=root
+SocketGroup=sw34-fpm
+SocketMode=0660
+RemoveOnStop=true
+Accept=false
+
+[Install]
+WantedBy=sockets.target

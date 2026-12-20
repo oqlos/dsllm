@@ -1,0 +1,6 @@
+PASS kuchnie-poznan PWA editor/download/import/edit/PNG/signed export/restore
+PASS cnc-lodz PWA editor/download/import/edit/PNG/signed export/restore
+PASS serwis-gdansk PWA editor/download/import/edit/PNG/signed export/restore
+PASS kuchnie-poznan E2EE two accounts, keys, request + approval, read, edit, revoke, 7 revisions
+PASS cnc-lodz E2EE two accounts, keys, request + approval, read, edit, revoke, 7 revisions
+PASS serwis-gdansk E2EE two accounts, keys, request + approval, read, edit, revoke, 7 revisions

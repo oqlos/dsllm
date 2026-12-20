@@ -1,0 +1,17 @@
+PHP 8.4.28 (cli) (built: Nov 18 2026 10:55:31) (NTS)
+systemd 257 (257.13-1~deb13u1)
+No syntax errors detected in service.php
+No syntax errors detected in tests.php
+PLAN · brak zmian na serwerze
+Zweryfikowana wersja 46cb142f3e7a0e337c3c1783481126f36bdfb54da7d3483821756f10fd1faab3
+Pula pleskdemo · grupa sw-fees · gniazdo /run/dsllm34-fees.sock
+Jednostki /etc/systemd/system · pliki /opt/dsllm34-fees
+Zapis wymaga install lub rollback z flagą --apply.
+PASS dry run, separate group, invalid input and duplicate flags
+PASS pinned hashes of binary, source, manifest and both unit templates
+PASS refused occupied path; failed first installation restored absence
+PASS systemd-analyze verify of staged service and socket
+PASS installation, verification and idempotent retry with stub manager
+PASS failed probe restores prior service, upgrade and rollback with stub manager
+PASS refused modified service, unsafe mode and interrupted transaction
+PASS rollback of first release detaches units from temporary directory

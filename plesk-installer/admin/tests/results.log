@@ -1,0 +1,10 @@
+8.4.28 CLI Linux, isolated Plesk stub
+No syntax errors detected in roots.php
+No syntax errors detected in tests/run.php
+PASS actual PHP installer applied to four isolated test hosts, Plesk CLI simulated
+PASS dry run, four verified reads, no writes, CLI output redacted
+PASS domain scope, duplicate/unknown options, manifest order, unsafe public file
+PASS cross-subscription, duplicate WWW-Root and failed CLI preflight prevent writes
+PASS apply 4/4, readback, private backup, idempotency, restore preview, restore 4/4
+PASS rollback after CLI failed post-write and after false success
+PASS partial restore failure identified, independent domains restored

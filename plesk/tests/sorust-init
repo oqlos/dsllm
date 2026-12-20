@@ -1,0 +1,78 @@
+#!/bin/busybox sh
+# QEMU guest with a fresh RAM volume. No access to host devices or credentials.
+export PATH=/bin
+export PHPRC=/etc/php.ini
+/bin/busybox --install -s /bin
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+ip link set lo up
+chmod 1777 /tmp
+uname -sr
+ip addr show
+(
+    set -eu
+    for app in python python3 docker podman; do
+        if command -v "$app" >/dev/null 2>&1; then exit 1; fi
+    done
+    echo 'NO_DOCKER_NO_PYTHON OK'
+    cd /opt/dsllm34
+    mkdir -p /var/lib/dsllm34/sessions /var/lib/nginx/body /var/lib/nginx/fastcgi
+    chown -R sw34-fpm:sw34-fpm /var/lib/dsllm34
+    chmod 0700 /var/lib/dsllm34 /var/lib/dsllm34/sessions
+    chown -R www-data:www-data /var/lib/nginx
+    php -n sorust/verify.php
+    SW34_QEMU_ONLY=1 php tests/sorust-activation.php &
+    sleep 1
+    test -S /run/dsllm34-fees.sock
+    worker=$(cat /run/worker.pid)
+    grep -q "^Uid:.*10002" /proc/$worker/status
+    echo "FD3_WORKER_UID_10002 PASS"
+    DSLLM_SORUST_SOCKET=/run/dsllm34-fees.sock php -n tests/sorust-check.php
+    DSLLM_SORUST_SOCKET=/run/dsllm34-fees.sock php tests/commerce.php
+    echo "COMMERCE34 PASS"
+    (
+        export DSLLM_SORUST_SOCKET=/run/dsllm34-fees.sock SW_PROFILE=demo SW_DATA=/tmp/sales-fixtures
+        mkdir -m 700 "$SW_DATA"
+        php tests/sales.php
+        php tests/sales.php recheck
+        php tests/sales.php document pdf
+        php tests/sales.php document upo
+        php tests/projects.php
+        php tests/legacy.php
+        php tests/identity.php
+        echo "MODULES34 PASS"
+    )
+    nginx -v
+    php-fpm -v
+    nginx -p /tmp -e stderr -t -c /etc/nginx.conf
+    php-fpm -t -y /etc/fpm.conf
+    php-fpm -F -y /etc/fpm.conf &
+    fpm=$!
+    nginx -p /tmp -e stderr -c /etc/nginx.conf
+    sleep 1
+    test -S /run/sw34-fpm.sock
+    echo 'NGINX_FPM_SORUST_UP'
+    if test -f public/index.php; then
+        php tests/sorust-web.php
+        echo 'WEB34 PASS'
+        su -s /bin/sh sw34-fpm -c "cd /opt/dsllm34 && PHPRC=/etc/php.ini SW_PROFILE=demo SW_DATA=/var/lib/dsllm34 DSLLM_SORUST_SOCKET=/run/dsllm34-fees.sock /bin/php tests/http.php"
+        echo "HTTP34 PASS"
+        kill "$fpm"
+        wait "$fpm" || :
+        php-fpm -F -y /etc/fpm.conf &
+        fpm=$!
+        sleep 1
+        test -S /run/sw34-fpm.sock
+        su -s /bin/sh sw34-fpm -c "cd /opt/dsllm34 && PHPRC=/etc/php.ini SW_PROFILE=demo SW_DATA=/var/lib/dsllm34 DSLLM_SORUST_SOCKET=/run/dsllm34-fees.sock /bin/php tests/http.php --recheck"
+        echo "RESTART34 PASS"
+    fi
+    kill "$worker"
+    kill "$fpm"
+    echo 'HARNESS34 PASS'
+)
+status=$?
+echo "GUEST_STATUS=$status"
+if test -f /tmp/fpm.log; then cat /tmp/fpm.log; fi
+if test -f /tmp/nginx.log; then cat /tmp/nginx.log; fi
+poweroff -f
