@@ -1,0 +1,16 @@
+version: '1.0'
+project:
+  name: oqlos-dsllm
+  type:
+    - python
+  description: DSLLM — restricted NL->DSL deployment specifications, SVGDoc studio, and PHP/Sorust server runtime
+governance:
+  delivery:
+    require_goal_a: true
+versioning:
+  strategy: semver
+  files:
+    - pyproject.toml:version
+strategies:
+  python:
+    publish_enabled: false
