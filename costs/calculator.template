@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Ile kosztuje ruch? · DSLLM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f2;color:#12382d;font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,94%);margin:18px auto 42px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+a{color:#08634b;text-underline-offset:4px}header b{font-size:1.3rem;letter-spacing:-.04em}
+section{padding:clamp(16px,3vw,26px);background:white;border:1px solid #dfe9e2;border-radius:22px;margin-top:18px}
+.hero{background:#063f35;color:white;border:0;padding:clamp(18px,4vw,36px)}.hero b{color:#b4ffdb}.hero p{color:#d8ece4}h1,h2,p{margin:0 0 12px}h1,h2{line-height:1.14;letter-spacing:-.04em}h2{font-size:1.3rem}h1{font-size:clamp(25px,4vw,36px)}p{color:#4c615b}
+input{width:100%;accent-color:#74d59f;margin:18px 0;cursor:pointer}button{background:white;color:#0a5e47;border:1px solid #c8dcd4;border-radius:12px;font:inherit;font-weight:600;min-height:44px;padding:8px 14px;cursor:pointer}button[aria-pressed=true]{background:#dcf7e9;border-color:#067052}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cards>div{border:1px solid #397166;border-radius:16px;padding:16px}.cards b{display:block;font-size:clamp(20px,3vw,31px);letter-spacing:-.035em}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+small{font-size:.875rem;color:#48675b}.data{padding:10px 0;border-bottom:1px solid #e3ebe5}progress{width:100%;height:15px;accent-color:#137b5b}.warn{color:#963f17}.warn progress{accent-color:#ac4c19}#modes{display:flex;gap:6px;flex-wrap:wrap}.label{margin-top:14px}footer{margin:20px auto;color:#416157}strong{font-variant-numeric:tabular-nums}#people{font-size:1.2rem}
+@media(max-width:700px){.split{display:block}.cards{grid-template-columns:1fr}.cards>div{display:flex;align-items:center;justify-content:space-between;padding:10px}.row{gap:7px}.hero p{font-size:.92rem}}
+</style></head>
+<body><main><header><b>DSLLM · OQLLM</b><a href="../../application-pl/lab/START.html">Do przeglądu wdrożeń</a></header>
+<section class="hero"><h1>Ile kosztuje obsługa klientów?</h1>
+<p>Symulacja dla trzech firm razem. Każda osoba wysyła jedno polecenie. Obraz, transkrypcja i synteza głosu przypadają po 20% osób. Co dziesiąte zadanie wymaga dodatkowej próby na drugim modelu.</p>
+<div class="row"><label for="slider">Osoby dziennie</label><b id="people"></b></div>
+<input type="range" min="50" max="1500" step="50" value="600" id="slider">
+<div class="cards" aria-live="polite"><div>Koszt dzienny<b id="day"></b></div><div>Za 30 dni<b id="month"></b></div><div>Próby dziennie<b id="calls"></b></div></div></section>
+<div class="split">
+<section><h2>Na co idzie budżet?</h2><p>Prognoza na 30 dni według rodzaju zadania.</p><div id="parts"></div><p class="label" id="fallback"></p><small>Koszt dodatkowej próby wchodzi już do sumy. Wartości przed zatrzymaniem ruchu przez limity.</small></section>
+<section><h2>Czy wystarczą limity?</h2><p>Każda firma ma do dyspozycji 1 USD i 800 prób dziennie. Sprawdź, co się stanie, gdy dostawca nie zwróci informacji o koszcie.</p>
+<div id="modes"><button data-id="metered">Koszt znany</button><button data-id="unmetered_first_failures">Brak przy błędzie</button><button data-id="without_usage">Brak danych</button></div>
+<div id="limits" aria-live="polite"></div><p class="label" id="result"></p></section>
+</div>
+<section><h2>Jak czytać liczby</h2><p>Rezerwacja zmniejsza dostępny budżet. Jeżeli API nie zwróci kosztu, router zachowuje rezerwację w danym dniu. Kwota prognozy po lewej pozostaje taka sama. Ujemny zapas oznacza ryzyko odrzucenia zadań.</p><p>Rozdział równomierny. STT obejmuje 30 sekund, TTS 100 tokenów wejścia i 375 audio, tekst 1000 i 256 tokenów, obraz 10 000 i 1200. Stawki z polityki testowej z 20.12.2026. Prognoza pomija hosting, pracę ludzi, prowizje bramek i własne opłaty pośrednika.</p><a href="RESULTS.md">Pełna kalkulacja i porównanie dla CAD</a> · <a href="../gateway/evidence/catalogues.json">Źródła stawek</a></section>
+<footer>Symulacja offline · Bez płatnych wywołań</footer></main>
+<script>
+const data=__BUDGET__, $=id=>document.getElementById(id);
+const money=(n,d=2)=>n.toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d})+' USD';
+const firms={'kuchnie-poznan':'Kuchnie Poznań','cnc-lodz':'CNC Łódź','serwis-gdansk':'Serwis Gdańsk'};
+let mode='metered';
+function draw(){
+ const s=data.find(r=>r.people===+$('slider').value);
+ $('people').textContent=s.people;$('month').textContent=money(s.days30_usd);$('day').textContent=money(s.day_usd,3);$('calls').textContent=s.attempts;
+ let html='',retries=0;
+ for(const [k,l] of Object.entries({vision:'Obraz',tts:'Synteza mowy',text:'Opis projektu',stt:'Transkrypcja'})){
+  const a=s.by_task[k],cost=a.primary_usd+a.retry_usd;retries+=a.retry_usd;
+  html+='<div class="data"><div class="row"><strong>'+l+'</strong><b>'+money(30*cost)+'</b></div><progress aria-label="'+l+'" value="'+cost+'" max="'+s.day_usd+'"></progress><small>'+a.calls+' zadań i '+a.retries+' dodatkowych prób dziennie</small></div>';
+ }
+ $('parts').innerHTML=html;$('fallback').textContent='Drugi model kosztuje łącznie '+money(30*retries)+' miesięcznie.';
+ let ok=true;html='';
+ for(const [k,v] of Object.entries(s.tenants)){
+  const r=v[mode];ok=ok&&r.fits;
+  html+='<div class="data '+(r.fits?'':'warn')+'"><div class="row"><strong>'+firms[k]+'</strong><b>'+money(r.remaining_usd,3)+'</b></div><progress aria-label="Wykorzystany limit '+firms[k]+'" max="1" value="'+Math.min(1,1-r.remaining_usd)+'"></progress><small>'+v.people+' osób · '+v.attempts+' prób · '+(r.fits?'w limicie':'przekroczenie')+'</small></div>';
+ }
+ $('limits').innerHTML=html;
+ $('result').textContent=ok?'Zapas wystarcza we wszystkich trzech firmach.':'Router może wstrzymać część zadań. Sprawdź raportowanie kosztów i liczbę prób.';
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(mode===b.dataset.id))
+}
+$('slider').oninput=draw;for(const b of document.querySelectorAll('button'))b.onclick=()=>{mode=b.dataset.id;draw()};draw();
+</script></body></html>

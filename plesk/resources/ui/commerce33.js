@@ -11,6 +11,7 @@
     return;
   }
   shop.setAttribute('aria-current', 'page');
+  $('plate36').href='/projekt/'+slug;
   const name = shop.textContent;
   document.title = name + ' · Zakupy · SzybkaWycena';
   document.documentElement.dataset.shop = slug;

@@ -1,0 +1,456 @@
+{
+    "schema": "dsllm.costs/v1",
+    "rates_date": "2026-12-20",
+    "policy_sha256": "db5a3e3ed7389c7db166d0b04709faa6338260aa7a49a65e31d4422d17c72a99",
+    "operator_cap_confirmed": false,
+    "per_tenant": {
+        "daily_usd": 1,
+        "daily_attempts": 800
+    },
+    "rates": {
+        "qwen/qwen3-vl-8b-instruct": {
+            "unit": "tokens",
+            "input_usd_m": 0.25,
+            "output_usd_m": 0.75
+        },
+        "qwen/qwen3-vl-235b-a22b-instruct": {
+            "unit": "tokens",
+            "input_usd_m": 0.21,
+            "output_usd_m": 1.9
+        },
+        "z-ai/glm-5.3-flash": {
+            "unit": "tokens",
+            "input_usd_m": 0.042,
+            "output_usd_m": 0.184
+        },
+        "deepseek/deepseek-v4-flash-0731": {
+            "unit": "tokens",
+            "input_usd_m": 0.06,
+            "output_usd_m": 0.18
+        },
+        "qwen/qwen3.8-flash": {
+            "unit": "tokens",
+            "input_usd_m": 0.15,
+            "output_usd_m": 0.47
+        },
+        "qwen/qwen3-asr-0.6b": {
+            "unit": "seconds",
+            "input_usd_m": 3.33,
+            "output_usd_m": 0
+        },
+        "openai/whisper-large-v3": {
+            "unit": "seconds",
+            "input_usd_m": 7.5,
+            "output_usd_m": 0
+        },
+        "google/gemini-3.8-flash-lite-tts": {
+            "unit": "tokens",
+            "input_usd_m": 0.5,
+            "output_usd_m": 6
+        },
+        "qwen/qwen-audio-3.1-tts-flash": {
+            "unit": "tokens",
+            "input_usd_m": 0.23,
+            "output_usd_m": 1.87
+        }
+    },
+    "profiles": {
+        "text": [
+            {
+                "model": "z-ai/glm-5.3-flash",
+                "cost_nano": 89104,
+                "reservation_micro": 243
+            },
+            {
+                "model": "deepseek/deepseek-v4-flash-0731",
+                "cost_nano": 106080,
+                "reservation_micro": 263
+            }
+        ],
+        "vision": [
+            {
+                "model": "qwen/qwen3-vl-8b-instruct",
+                "cost_nano": 3400000,
+                "reservation_micro": 4730
+            },
+            {
+                "model": "qwen/qwen3-vl-235b-a22b-instruct",
+                "cost_nano": 4380000,
+                "reservation_micro": 6574
+            }
+        ],
+        "stt": [
+            {
+                "model": "qwen/qwen3-asr-0.6b",
+                "cost_nano": 99900,
+                "reservation_micro": 100
+            },
+            {
+                "model": "openai/whisper-large-v3",
+                "cost_nano": 225000,
+                "reservation_micro": 225
+            }
+        ],
+        "tts": [
+            {
+                "model": "google/gemini-3.8-flash-lite-tts",
+                "cost_nano": 2300000,
+                "reservation_micro": 24721
+            },
+            {
+                "model": "qwen/qwen-audio-3.1-tts-flash",
+                "cost_nano": 724250,
+                "reservation_micro": 7726
+            }
+        ]
+    },
+    "scenarios": [
+        {
+            "people": 300,
+            "by_task": {
+                "text": {
+                    "calls": 300,
+                    "retries": 30,
+                    "primary_usd": 0.0267312,
+                    "retry_usd": 0.0031824
+                },
+                "vision": {
+                    "calls": 60,
+                    "retries": 6,
+                    "primary_usd": 0.204,
+                    "retry_usd": 0.02628
+                },
+                "stt": {
+                    "calls": 60,
+                    "retries": 6,
+                    "primary_usd": 0.005994,
+                    "retry_usd": 0.00135
+                },
+                "tts": {
+                    "calls": 60,
+                    "retries": 6,
+                    "primary_usd": 0.138,
+                    "retry_usd": 0.0043455
+                }
+            },
+            "attempts": 528,
+            "day_usd": 0.4098831,
+            "days30_usd": 12.296493,
+            "metered_day_usd": 0.41019,
+            "failures_unmetered_day_usd": 0.557286,
+            "without_usage_day_usd": 1.941,
+            "all_on_one_tenant": {
+                "remaining_usd": 0.58981,
+                "remaining_attempts": 272,
+                "fits": true
+            },
+            "tenants": {
+                "kuchnie-poznan": {
+                    "people": 100,
+                    "attempts": 176,
+                    "forecast_usd": 0.1366277,
+                    "metered_usd": 0.13673,
+                    "without_usage_usd": 0.647,
+                    "metered": {
+                        "remaining_usd": 0.86327,
+                        "remaining_attempts": 624,
+                        "fits": true
+                    },
+                    "unmetered_first_failures": {
+                        "remaining_usd": 0.814238,
+                        "remaining_attempts": 624,
+                        "fits": true
+                    },
+                    "without_usage": {
+                        "remaining_usd": 0.353,
+                        "remaining_attempts": 624,
+                        "fits": true
+                    }
+                },
+                "cnc-lodz": {
+                    "people": 100,
+                    "attempts": 176,
+                    "forecast_usd": 0.1366277,
+                    "metered_usd": 0.13673,
+                    "without_usage_usd": 0.647,
+                    "metered": {
+                        "remaining_usd": 0.86327,
+                        "remaining_attempts": 624,
+                        "fits": true
+                    },
+                    "unmetered_first_failures": {
+                        "remaining_usd": 0.814238,
+                        "remaining_attempts": 624,
+                        "fits": true
+                    },
+                    "without_usage": {
+                        "remaining_usd": 0.353,
+                        "remaining_attempts": 624,
+                        "fits": true
+                    }
+                },
+                "serwis-gdansk": {
+                    "people": 100,
+                    "attempts": 176,
+                    "forecast_usd": 0.1366277,
+                    "metered_usd": 0.13673,
+                    "without_usage_usd": 0.647,
+                    "metered": {
+                        "remaining_usd": 0.86327,
+                        "remaining_attempts": 624,
+                        "fits": true
+                    },
+                    "unmetered_first_failures": {
+                        "remaining_usd": 0.814238,
+                        "remaining_attempts": 624,
+                        "fits": true
+                    },
+                    "without_usage": {
+                        "remaining_usd": 0.353,
+                        "remaining_attempts": 624,
+                        "fits": true
+                    }
+                }
+            }
+        },
+        {
+            "people": 600,
+            "by_task": {
+                "text": {
+                    "calls": 600,
+                    "retries": 60,
+                    "primary_usd": 0.0534624,
+                    "retry_usd": 0.0063648
+                },
+                "vision": {
+                    "calls": 120,
+                    "retries": 12,
+                    "primary_usd": 0.408,
+                    "retry_usd": 0.05256
+                },
+                "stt": {
+                    "calls": 120,
+                    "retries": 12,
+                    "primary_usd": 0.011988,
+                    "retry_usd": 0.0027
+                },
+                "tts": {
+                    "calls": 120,
+                    "retries": 12,
+                    "primary_usd": 0.276,
+                    "retry_usd": 0.008691
+                }
+            },
+            "attempts": 1056,
+            "day_usd": 0.8197662,
+            "days30_usd": 24.592986,
+            "metered_day_usd": 0.82038,
+            "failures_unmetered_day_usd": 1.114572,
+            "without_usage_day_usd": 3.882,
+            "all_on_one_tenant": {
+                "remaining_usd": 0.17962,
+                "remaining_attempts": -256,
+                "fits": false
+            },
+            "tenants": {
+                "kuchnie-poznan": {
+                    "people": 200,
+                    "attempts": 352,
+                    "forecast_usd": 0.2732554,
+                    "metered_usd": 0.27346,
+                    "without_usage_usd": 1.294,
+                    "metered": {
+                        "remaining_usd": 0.72654,
+                        "remaining_attempts": 448,
+                        "fits": true
+                    },
+                    "unmetered_first_failures": {
+                        "remaining_usd": 0.628476,
+                        "remaining_attempts": 448,
+                        "fits": true
+                    },
+                    "without_usage": {
+                        "remaining_usd": -0.294,
+                        "remaining_attempts": 448,
+                        "fits": false
+                    }
+                },
+                "cnc-lodz": {
+                    "people": 200,
+                    "attempts": 352,
+                    "forecast_usd": 0.2732554,
+                    "metered_usd": 0.27346,
+                    "without_usage_usd": 1.294,
+                    "metered": {
+                        "remaining_usd": 0.72654,
+                        "remaining_attempts": 448,
+                        "fits": true
+                    },
+                    "unmetered_first_failures": {
+                        "remaining_usd": 0.628476,
+                        "remaining_attempts": 448,
+                        "fits": true
+                    },
+                    "without_usage": {
+                        "remaining_usd": -0.294,
+                        "remaining_attempts": 448,
+                        "fits": false
+                    }
+                },
+                "serwis-gdansk": {
+                    "people": 200,
+                    "attempts": 352,
+                    "forecast_usd": 0.2732554,
+                    "metered_usd": 0.27346,
+                    "without_usage_usd": 1.294,
+                    "metered": {
+                        "remaining_usd": 0.72654,
+                        "remaining_attempts": 448,
+                        "fits": true
+                    },
+                    "unmetered_first_failures": {
+                        "remaining_usd": 0.628476,
+                        "remaining_attempts": 448,
+                        "fits": true
+                    },
+                    "without_usage": {
+                        "remaining_usd": -0.294,
+                        "remaining_attempts": 448,
+                        "fits": false
+                    }
+                }
+            }
+        },
+        {
+            "people": 1000,
+            "by_task": {
+                "text": {
+                    "calls": 1000,
+                    "retries": 100,
+                    "primary_usd": 0.089104,
+                    "retry_usd": 0.010608
+                },
+                "vision": {
+                    "calls": 200,
+                    "retries": 20,
+                    "primary_usd": 0.68,
+                    "retry_usd": 0.0876
+                },
+                "stt": {
+                    "calls": 200,
+                    "retries": 20,
+                    "primary_usd": 0.01998,
+                    "retry_usd": 0.0045
+                },
+                "tts": {
+                    "calls": 200,
+                    "retries": 20,
+                    "primary_usd": 0.46,
+                    "retry_usd": 0.014485
+                }
+            },
+            "attempts": 1760,
+            "day_usd": 1.366277,
+            "days30_usd": 40.98831,
+            "metered_day_usd": 1.3673,
+            "failures_unmetered_day_usd": 1.85762,
+            "without_usage_day_usd": 6.47,
+            "all_on_one_tenant": {
+                "remaining_usd": -0.3673,
+                "remaining_attempts": -960,
+                "fits": false
+            },
+            "tenants": {
+                "kuchnie-poznan": {
+                    "people": 334,
+                    "attempts": 590,
+                    "forecast_usd": 0.459265506,
+                    "metered_usd": 0.459608,
+                    "without_usage_usd": 2.171696,
+                    "metered": {
+                        "remaining_usd": 0.540392,
+                        "remaining_attempts": 210,
+                        "fits": true
+                    },
+                    "unmetered_first_failures": {
+                        "remaining_usd": 0.368933,
+                        "remaining_attempts": 210,
+                        "fits": true
+                    },
+                    "without_usage": {
+                        "remaining_usd": -1.171696,
+                        "remaining_attempts": 210,
+                        "fits": false
+                    }
+                },
+                "cnc-lodz": {
+                    "people": 333,
+                    "attempts": 588,
+                    "forecast_usd": 0.459070322,
+                    "metered_usd": 0.459411,
+                    "without_usage_usd": 2.17119,
+                    "metered": {
+                        "remaining_usd": 0.540589,
+                        "remaining_attempts": 212,
+                        "fits": true
+                    },
+                    "unmetered_first_failures": {
+                        "remaining_usd": 0.369283,
+                        "remaining_attempts": 212,
+                        "fits": true
+                    },
+                    "without_usage": {
+                        "remaining_usd": -1.17119,
+                        "remaining_attempts": 212,
+                        "fits": false
+                    }
+                },
+                "serwis-gdansk": {
+                    "people": 333,
+                    "attempts": 582,
+                    "forecast_usd": 0.447941172,
+                    "metered_usd": 0.448281,
+                    "without_usage_usd": 2.127114,
+                    "metered": {
+                        "remaining_usd": 0.551719,
+                        "remaining_attempts": 218,
+                        "fits": true
+                    },
+                    "unmetered_first_failures": {
+                        "remaining_usd": 0.404164,
+                        "remaining_attempts": 218,
+                        "fits": true
+                    },
+                    "without_usage": {
+                        "remaining_usd": -1.127114,
+                        "remaining_attempts": 218,
+                        "fits": false
+                    }
+                }
+            }
+        }
+    ],
+    "vision_comparison": {
+        "only_arithmetic": true,
+        "input": 10000,
+        "output": 5000,
+        "configured_max_output": 2048,
+        "prices": {
+            "qwen/qwen3-vl-8b-instruct": {
+                "one_usd": 0.00625,
+                "100_usd": 0.625,
+                "1000_usd": 6.25
+            },
+            "qwen/qwen3-vl-235b-a22b-instruct": {
+                "one_usd": 0.0116,
+                "100_usd": 1.16,
+                "1000_usd": 11.6
+            },
+            "z-ai/glm-5.3-flash": {
+                "one_usd": 0.00134,
+                "100_usd": 0.134,
+                "1000_usd": 1.34
+            }
+        }
+    }
+}

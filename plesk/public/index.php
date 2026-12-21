@@ -32,12 +32,14 @@ if(!in_array($profile,['demo','external'],true))fail(503,'Sprawdź SW_PROFILE.')
 if($profile==='external'&&!str_starts_with(origin(),'https://'))fail(503,'Wymagany HTTPS.');
 if($path==='/healthz'&&$method==='GET'){
     $result=fees(10000);
-    respond(json_data(['ok'=>true,'platform'=>$site,'environment'=>$profile,'version'=>34,'runtime'=>'php','fees'=>Sorust34::mode(),'test_fee_grosz'=>$result['fee_grosz'],'commerce'=>$profile==='demo'&&$site==='szybkawycena','e2ee'=>$profile==='demo'&&$site==='szybkawycena','svgdoc'=>'studio/2']),'application/json');
+    respond(json_data(['ok'=>true,'platform'=>$site,'environment'=>$profile,'version'=>34,'lab_release'=>36,'runtime'=>'php','fees'=>Sorust34::mode(),'test_fee_grosz'=>$result['fee_grosz'],'commerce'=>$profile==='demo'&&$site==='szybkawycena','e2ee'=>$profile==='demo'&&$site==='szybkawycena','svgdoc'=>'studio/2']),'application/json');
 }
 if($profile==='external'&&!in_array($path,['/','/p0.css','/p0.js','/auth/me','/auth/start','/auth/callback','/auth/logout','/auth/step-up'],true)
    && !str_starts_with($path,'/api/core/'.$site.'/') && !str_starts_with($path,'/api/apps/'.$site.'/'))fail(404,'Funkcja wyłączona w trybie konta.');
 if($method==='GET'&&$site!=='personauth'){
     $name=match(true){
+        $profile==='demo'&&(($site==='szybkawycena'&&preg_match('~^/projekt/(kuchnie-poznan|cnc-lodz|serwis-gdansk)$~D',$path))||($site==='wdrozenia'&&$path==='/wyniki'))=>'p2.html',
+        $profile==='demo'&&in_array($path,['/p2.css','/p2.js'],true)=>substr($path,1),
         $path==='/'||($site==='szybkawycena'&&preg_match('~^/shop/[a-z][a-z0-9-]{1,30}[a-z0-9]$~D',$path))=>'p0.html',
         $site==='szybkawycena'&&preg_match('~^/zakupy/(kuchnie-poznan|cnc-lodz|serwis-gdansk)$~D',$path)=>'commerce33.html',
         in_array($path,['/p0.css','/p0.js','/commerce33.css','/commerce33.js'],true)=>substr($path,1),
@@ -86,7 +88,8 @@ if($path==='/api/ops/health'&&$method==='GET'){
     require_actor($actor,'admin');
     respond(json_data(['runtime'=>'php','store'=>'svgdoc','version'=>34,'fees'=>Sorust34::mode(),'php'=>PHP_VERSION,'extensions'=>['sodium'=>extension_loaded('sodium'),'zlib'=>extension_loaded('zlib')]]),'application/json');
 }
-$modules=['Studio'];
+if(str_starts_with($path,'/api/p2/'))session_write_close();
+$modules=['Pilot36','Studio'];
 if($site==='wdrozenia')$modules[]='Sales';
 if($site==='szybkawycena')$modules=array_merge($modules,['Commerce','Projects']);
 if($site==='szybkawycena'&&str_starts_with($path,'/api/v1/'))$modules[]='Legacy';

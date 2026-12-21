@@ -1,0 +1,74 @@
+# Disposable environment only. The portals use the shared Unix socket.
+x-base: &base
+  image: dsllm/php36:lab
+  pull_policy: never
+  working_dir: /opt/dsllm34
+  read_only: true
+  security_opt:
+    - no-new-privileges:true
+  environment: &env
+    PHPRC: /etc/php.ini
+    PATH: /bin
+  tmpfs:
+    - /tmp:mode=1777,size=64m
+services:
+  fees:
+    <<: *base
+    network_mode: none
+    command: ["/bin/sh", "/lab/fees.sh"]
+    volumes:
+      - ../plesk:/opt/dsllm34:ro
+      - ./runtime:/lab:ro
+      - sockets:/run
+  nginx:
+    <<: *base
+    network_mode: none
+    volumes:
+      - ../plesk:/opt/dsllm34:ro
+      - ./runtime:/lab:ro
+      - sockets:/run
+    command: ["/bin/sh", "/lab/nginx.sh"]
+  oqllm:
+    <<: *base
+    network_mode: service:nginx
+    depends_on:
+      - nginx
+    user: "10003:10003"
+    working_dir: /gateway
+    volumes:
+      - ../gateway/mock.php:/gateway/mock.php:ro
+    command: ["/bin/php", "-S", "127.0.0.1:18636", "/gateway/mock.php"]
+  php:
+    <<: *base
+    network_mode: service:nginx
+    depends_on:
+      - fees
+      - oqllm
+      - nginx
+    environment:
+      <<: *env
+      SW_PROFILE: demo
+      OQLLM_MODE: mock
+      OQLLM_MOCK_BASE: http://127.0.0.1:18636/api/v1
+      DSLLM_PLESK: /opt/dsllm34
+      SW_DATA: /var/lib/dsllm34
+      DSLLM_QA_DISPOSABLE: "1"
+      DSLLM_SORUST_SOCKET: /run/dsllm34-fees.sock
+    volumes:
+      - ../plesk:/opt/dsllm34:ro
+      - ../qa-linux/http-cycle.php:/qa/http-cycle.php:ro
+      - ../gateway/e2e.php:/gateway/e2e.php:ro
+      - ../../wdrozenie/portal/test36.php:/gateway/cohort.php:ro
+      - ../../wdrozenie/settlement/monitor.php:/gateway/monitor.php:ro
+      - ../jobs/e2e.php:/qa/dsllm/jobs/e2e.php:ro
+      - ../../szybkawycena/geometry/fixtures.json:/qa/szybkawycena/geometry/fixtures.json:ro
+      - ../../application-pl/showcase/kuchnie-poznan-edit.jpg:/qa/application-pl/showcase/kuchnie-poznan-edit.jpg:ro
+      - ../../application-pl/showcase/cnc-lodz-edit.jpg:/qa/application-pl/showcase/cnc-lodz-edit.jpg:ro
+      - ../../application-pl/showcase/serwis-gdansk-edit.jpg:/qa/application-pl/showcase/serwis-gdansk-edit.jpg:ro
+      - ./runtime:/lab:ro
+      - sockets:/run
+      - orders:/var/lib/dsllm34
+    command: ["/bin/sh", "/lab/fpm.sh"]
+volumes:
+  sockets:
+  orders:

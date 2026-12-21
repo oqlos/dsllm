@@ -1,0 +1,53 @@
+PASS dry run without storage or network
+PASS mock configured
+PASS off is fail closed
+PASS reject foreign gateway
+PASS live requires private operator policy
+PASS no credentials means no provider call
+PASS operator cap required per model
+PASS approved fixed-price alias dry run
+PASS explicit operator alias using mock
+PASS no POA dispatch
+PASS mock stays local
+PASS reject path traversal in tenant
+PASS no remote image URLs
+PASS check audio structure and duration
+PASS oqllm text JSON
+PASS oqllm vision geometry validator
+PASS oqllm TTS WAV test tone
+PASS oqllm STT Polish fixture
+PASS openrouter_compatible text JSON
+PASS openrouter_compatible vision geometry validator
+PASS openrouter_compatible TTS WAV test tone
+PASS openrouter_compatible STT Polish fixture
+PASS voice capabilities authorize stt
+PASS voice capabilities authorize tts
+PASS mismatched voice role blocked
+PASS fallback after 429
+PASS fallback after 503
+PASS fallback after 404
+PASS fallback after schema
+PASS fallback after broken
+PASS fallback after duplicates
+PASS fallback after timeout
+PASS temporary model cooldown
+PASS cooldown isolated per tenant
+PASS stop on http_400
+PASS stop on http_403
+PASS stop on model_mismatch
+PASS stop on http_302
+PASS switch before upload on changed-price
+PASS switch before upload on offline
+PASS switch before upload on missing
+PASS no automatic alias substitution
+PASS catalog authorization before upload
+PASS no fabricated output on provider outage
+PASS do not call expensive route
+PASS uncertain charges count toward total request cap
+PASS per-tenant daily USD budget
+PASS settle known cost and release remainder
+PASS block further attempts after unexpected charge
+PASS 12 concurrent clients, only 3 authorized attempts
+PASS SVGDoc budget contains no prompts
+PASS global deadline
+GATEWAY PASS 52 checks, loopback only, live calls 0

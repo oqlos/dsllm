@@ -1,0 +1,35 @@
+{
+  "sha256": {
+    "compose.yaml": "eede63be7ffad498ed864f35a30f058718cff44e9af186595c6f38d1adb50c26",
+    "dev.yaml": "5c89be212ee0d70a6a77afae0f21276ce31e9c42bcd529db25a12299b0f5e8a6",
+    "dev.sh": "9a5f5b5d09b570740a85c723cec34b207eccccd0f023a9f924f95ee0a541e79b",
+    "Dockerfile": "3fedd9e40e200917535a50171f5edc13ba9e87ff407138da1a0ab410d9b44fdb",
+    "runtime/worker.sh": "c6c12e19aedd7122785b1d3b8b15f5f7b7e622505f9a1cc02fbd14c64e434670"
+  },
+  "qa": {
+    "services": [
+      "fees",
+      "nginx",
+      "oqllm",
+      "php"
+    ],
+    "loopback_ports": [],
+    "config_ok": true
+  },
+  "dev": {
+    "services": [
+      "fees",
+      "nginx",
+      "oqllm",
+      "php",
+      "worker"
+    ],
+    "loopback_ports": [
+      8411,
+      8412,
+      8413,
+      8414
+    ],
+    "config_ok": true
+  }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pracownia · SzybkaWycena</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/p2.css"><script defer src="/p2.js"></script></head>
+<body><header><nav><a href="/" id="brand"><svg viewBox="0 0 42 42" width="30" height="30" fill="currentColor"><path d="M2 11 21 1 40 11 21 21Z M2 14 19 23V41L2 31Z M23 23 40 14V31L23 41Z"/></svg><strong id="name">SzybkaWycena</strong></a><a id="login">Zaloguj</a></nav></header>
+<main><div id="state" class="tag">Wczytuję pracownię…</div>
+<h1 id="title">Projekt płyty</h1><p id="lead"></p>
+<div id="msg" role="status" hidden></div>
+<section hidden id="studio">
+<ol><li>Pomysł</li><li>Wymiary</li><li>Wycena</li></ol>
+<section id="idea" class="panel">
+<div class="hero"><svg viewBox="0 0 320 144" role="img" aria-label="Pomiar prostokątnego elementu z otworem">
+<g transform="translate(40 43) skewX(-24) rotate(-8)"><path d="M10 0H224V78H10Z" fill="#192d30" transform="translate(2 7)"/><path d="M10 0H224V78H10Z" fill="#d7ac76"/><path d="M10 0H224V69H10Z" fill="#eed1a3"/><g stroke="#c59859" fill="none" stroke-width="1"><path d="M10 10Q50 2 110 9T224 8M10 38Q57 30 134 40T224 39M10 53Q110 46 224 54"/></g><ellipse cx="46" cy="48" rx="8" ry="7" fill="#353a35"/><path d="M10 -6V-18M224 -6V-18M10 -12H224" stroke="currentColor" stroke-width="2" fill="none" class="guide"/></g>
+<rect x="197" y="103" width="104" height="30" rx="9" fill="white"/><text id="mm" x="249" y="123" text-anchor="middle" fill="currentColor" font-weight="700" font-size="15">400 mm</text></svg>
+<img id="photo" hidden alt="Załączona fotografia"></div>
+<h2 id="question">Od czego zaczynamy?</h2>
+<textarea id="prompt" rows="2" maxlength="1000" placeholder="Np. potrzebuję płyty ze sklejki z jednym otworem" aria-label="Opis projektu"></textarea>
+<div class="bar"><button id="speak">Mów</button><button id="camera">Aparat</button><button id="file">Dodaj plik</button><button id="read">Czytaj</button></div>
+<input hidden id="snap" type="file" capture="environment" accept="image/*"><input hidden type="file" id="upload" accept=".png,.jpg,.jpeg,.webp,.mp4,.webm,.mov,.obj,.stl,.wav">
+<p class="tiny" id="fileinfo">Zdjęcie, film, WAV lub model STL / OBJ. Możesz też skorzystać z przykładu.</p>
+<div class="bar"><label>Szerokość odniesienia, mm<input id="ref" type="number" step="0.001" min="10" max="5000" value="400"></label><button id="clear" hidden>Usuń plik</button></div>
+<label class="opt"><input type="checkbox" id="consent"><span id="policy"></span></label>
+<div class="bar"><button class="main" id="analyze">Przeanalizuj</button><button id="manual">Ustaw wymiary →</button></div>
+</section>
+<section class="panel" id="work" hidden><h2>Analiza pliku</h2><progress id="progress" max="100" value="0"></progress><p id="job"></p><button id="cancel">Anuluj</button></section>
+<section class="panel" id="measure" hidden>
+<h2>Sprawdź wymiary w mm</h2><p id="hint">Wpisz wartości po pomiarze. Przykład przedstawia jeden element.</p>
+<div class="grid"><label>Szerokość<input id="width" type="number" step=".001" value="400"></label><label>Wysokość<input id="height" type="number" step=".001" value="250"></label><label>Grubość<input id="thickness" type="number" step=".001" value="18"></label></div>
+<label>Materiał lub symbol płyty<input id="material" maxlength="64"></label>
+<h3>Otwory przelotowe</h3><p class="tiny">Pozycje od lewego dolnego rogu.</p><div id="holes"></div><button id="add">+ Dodaj otwór</button>
+<label class="opt"><input id="confirmed" type="checkbox">Potwierdzam wymiary i położenie otworów.</label>
+<div class="bar"><button class="main" id="build">Oblicz cenę →</button><button id="back">Opis lub zdjęcie</button></div>
+</section>
+<section class="panel" id="quote" hidden><div class="hero"><img id="preview" alt="Rysunek wycenionej płyty"></div>
+<p class="tag">Szacunek za 1 sztukę</p><h2 id="price"></h2><p id="detail"></p><p id="breakdown"></p>
+<p class="tiny">Testowy cennik za powierzchnię, cięcie i otwory. Nazwa materiału i grubość nie zmieniają stawek. Przed produkcją zatwierdź projekt z wykonawcą.</p>
+<label class="opt"><input type="checkbox" id="attach">Dodaj opis i wczytane zdjęcie do jawnej kopii SVGDoc.</label>
+<div class="bar"><button class="main" id="export">Pobierz SVGDoc</button><button id="edit">Edytuj</button></div>
+<details><summary>Pojedyncze pliki CAD i 3D</summary><div class="bar" id="formats"></div></details>
+</section>
+<p id="trace" role="status"></p><audio id="audio" controls hidden></audio>
+<div class="bar"><a id="catalog">Wróć do katalogu firmy</a><button id="stats">Włącz statystyki</button></div>
+<p class="tiny">Zgoda na statystyki jest dobrowolna. Zapisujemy wariant, kanał i ostatni szacunek na 30 dni. Wycofanie usuwa wpis. Katalog przyjmuje osobne zamówienia testowe.</p>
+</section>
+<section id="reports" hidden><div class="bar" id="shops"></div><div class="bar" id="sources"></div>
+<section class="panel"><div id="results"></div></section>
+<section class="panel"><h2>Publikacja wariantu</h2><div id="versions"></div><label class="opt"><input type="checkbox" id="approved">Zatwierdzam zmianę dla tego wdrożenia testowego.</label>
+<div class="bar"><button class="main" id="publish">Opublikuj</button><button id="undo">Przywróć poprzedni</button><a href="/auth/start?p2=wyniki&amp;step_up=1">Potwierdź tożsamość</a></div>
+<p class="tiny" id="history"></p></section></section>
+<details hidden id="android"><summary>Aplikacja na Androida</summary><p><a id="apk">Pobierz APK 34.0.1</a> · wersja testowa edytora. Inny certyfikat niż w 34.0.0. Użyj czystego profilu, zachowaj swoje dokumenty. Ten moduł P2 działa w przeglądarce.</p></details>
+<footer>Pracownia P2 · Środowisko testowe · Brak płatności</footer></main></body></html>

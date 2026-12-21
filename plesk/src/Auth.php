@@ -34,6 +34,12 @@ final class Auth {
         $context=[];
         foreach(['ref','plan'] as $k)if(isset($q[$k])&&is_string($q[$k])&&preg_match('/^[a-zA-Z0-9_-]{1,96}$/D',$q[$k]))$context[$k]=$q[$k];
         $back=$context?'/?'.http_build_query($context).'#offers':'/?signed=1';
+        if(isset($q['p2'])){
+            self::check(self::normal()&&is_string($q['p2']),400);
+            if(site()==='wdrozenia'&&$q['p2']==='wyniki')$back='/wyniki';
+            elseif(site()==='szybkawycena'&&in_array($q['p2'],Studio::PROFILES,true))$back='/projekt/'.$q['p2'];
+            else fail(400,'Nieznana strona powrotu.');
+        }
         if(isset($q['shop'])){
             self::check(self::normal());
             self::check(site()==='szybkawycena'&&in_array($q['shop'],['kuchnie-poznan','cnc-lodz','serwis-gdansk'],true),400);

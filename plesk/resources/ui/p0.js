@@ -2043,6 +2043,9 @@ async function load28() {
   brand28(cfg.color);
   media28();
   if (site === 'wdrozenia') {
+    if (role === 'admin' && can('portal.stats') && !document.getElementById('p2link')) {
+      const link = document.createElement('a'); link.id='p2link';link.href='/wyniki';link.textContent='Skuteczność wycen';$('screen').before(link);
+    }
     if (tab === 'books' && role === 'admin' && !actor.reviewer && can('billing.read')) accounting28 = await request(A + 'accounting');
     if (role === 'admin' && can('core.admin')) {
       if (params.has('providers') && !tab) tab = 'providers';

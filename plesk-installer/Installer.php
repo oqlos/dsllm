@@ -2,7 +2,7 @@
 declare(strict_types=1);
 /** Unprivileged, offline, manifest-pinned release installer for the four private pilot hosts. */
 final class Installer35 {
-    private const SHA='15a5d5023c51eccbd43406dcb7b762731a212afbc92751d51f83597d19d377b5';
+    private const SHA='c880062ef0c3c0891cabd22f3ff40d3310b173ce08a530152017c7ea1ff4de80';
     private const KEYS=['WDROZENIA','APPLICATION','SZYBKAWYCENA','PERSONAUTH'];
     private const LOOP=['http://127.0.0.1:8411','http://127.0.0.1:8412','http://127.0.0.1:8413','http://127.0.0.1:8414'];
     private string $src,$base,$action;
@@ -183,7 +183,7 @@ final class Installer35 {
             $this->verifyFiles($this->src,false);
             $cfg=$this->requested();$id=self::id($cfg);
             self::check(!is_link($root)&&realpath(dirname($root))===dirname($root),'Brak katalogu nadrzędnego lub ścieżka zawiera dowiązanie.');
-            echo "DSLLM 35 · demo · wydanie $id\n".implode("\n",$cfg['origins'])."\nPubliczny katalog $root/current/public\n";
+            echo "DSLLM 36 · demo · wydanie $id\n".implode("\n",$cfg['origins'])."\nPubliczny katalog $root/current/public\n";
             if($this->action==='plan'){echo "PLAN · bez zapisu\n";return;}
         }else self::check(self::plain($root.'/.dsllm-install'),'Nie ma takiej instalacji.');
         $this->prepare();$old=$this->link('current');$previous=$this->link('previous');

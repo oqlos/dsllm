@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
-/** DSLLM 34. No database or Python runtime. All mutable business state lives outside public/. */
+/** DSLLM 36, API 34. No database or Python runtime. All mutable business state lives outside public/. */
 define('APP_ROOT', dirname(__DIR__));
 umask(0077);
 $settings = APP_ROOT.'/config/local.php';
 if (is_file($settings)) {
     $values = require $settings;
     foreach ($values as $k=>$v) {
-        if (!preg_match('/^(SW|DSLLM)_[A-Z0-9_]+$/D',(string)$k) || !is_string($v)) throw new RuntimeException('Nieprawidłowa konfiguracja');
+        if (!preg_match('/^(?:(?:SW|DSLLM)_[A-Z0-9_]+|OQLLM_(?:MODE|BASE_URL|POLICY_FILE|API_KEY_FILE))$/D',(string)$k) || !is_string($v)) throw new RuntimeException('Nieprawidłowa konfiguracja');
         if (getenv($k)===false) putenv($k.'='.$v);
     }
 }

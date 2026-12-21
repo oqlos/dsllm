@@ -1,0 +1,265 @@
+{
+  "collected_on_utc": "2026-12-20",
+  "scope": "Public GET only, filtered fields, no inference",
+  "documents": [
+    {
+      "url": "https://api.oqllm.com/v1/models/",
+      "sha256_raw": "7e0a8bb8efffe6e15ae9ce369258649cac5cb2005e1dfaca65ecd5511e6d8b16",
+      "ids": [
+        "oqlos/system-one-router",
+        "poa/v1"
+      ]
+    },
+    {
+      "url": "https://api.oqllm.com/openapi.json",
+      "sha256_raw": "29d3ab2fe506078d68938f7fe4f2eb6b6102025f60a44b15186332c72fd43673",
+      "version": "0.3.0",
+      "operations": {
+        "GET /v1/models/": {
+          "bearer": false
+        },
+        "GET /v1/ai/capabilities": {
+          "bearer": true
+        },
+        "POST /v1/chat/completions": {
+          "bearer": true,
+          "request": {
+            "required": [
+              "model",
+              "messages"
+            ],
+            "fields": [
+              "model",
+              "messages",
+              "max_tokens",
+              "temperature",
+              "stream",
+              "timeout"
+            ]
+          },
+          "response": {
+            "required": [
+              "id",
+              "object",
+              "model",
+              "choices"
+            ],
+            "fields": [
+              "id",
+              "object",
+              "created",
+              "model",
+              "choices",
+              "usage"
+            ]
+          }
+        },
+        "POST /v1/vision/analyze": {
+          "bearer": true,
+          "request": {
+            "required": [
+              "model",
+              "prompt"
+            ],
+            "fields": [
+              "model",
+              "prompt",
+              "image_url",
+              "image_base64",
+              "media_type",
+              "detail",
+              "max_tokens",
+              "timeout"
+            ]
+          },
+          "response": {
+            "required": [
+              "schema",
+              "ok",
+              "model",
+              "provider",
+              "analysis"
+            ],
+            "fields": [
+              "schema",
+              "ok",
+              "model",
+              "provider",
+              "analysis",
+              "usage"
+            ]
+          }
+        },
+        "POST /v1/speech/transcribe": {
+          "bearer": true,
+          "request": {
+            "required": [
+              "model",
+              "audio_base64"
+            ],
+            "fields": [
+              "model",
+              "audio_base64",
+              "media_type",
+              "language",
+              "engine",
+              "device",
+              "compute_type",
+              "cpu_threads",
+              "beam_size",
+              "best_of",
+              "temperature",
+              "vad_filter",
+              "condition_on_previous_text",
+              "initial_prompt",
+              "timeout",
+              "backend_options"
+            ]
+          },
+          "response": {
+            "required": [
+              "ok",
+              "text"
+            ],
+            "fields": [
+              "schema",
+              "ok",
+              "text",
+              "engine",
+              "model",
+              "language"
+            ]
+          }
+        },
+        "POST /v1/speech/synthesize": {
+          "bearer": true,
+          "request": {
+            "required": [
+              "model",
+              "text"
+            ],
+            "fields": [
+              "model",
+              "text",
+              "engine",
+              "voice",
+              "language",
+              "format",
+              "speed",
+              "length_scale",
+              "noise_scale",
+              "noise_w",
+              "sentence_silence",
+              "speaker",
+              "timeout"
+            ]
+          },
+          "response": {
+            "required": [
+              "ok",
+              "audio_base64"
+            ],
+            "fields": [
+              "schema",
+              "ok",
+              "engine",
+              "model",
+              "media_type",
+              "audio_base64"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "url": "https://openrouter.ai/api/v1/models",
+      "sha256_raw": "b789615c637a6a576761c5a867ba7eaacffbbed0b188e817c54afcc279c3091a",
+      "models": [
+        {
+          "id": "qwen/qwen3.8-flash",
+          "modality": "text+image+video->text",
+          "pricing": {
+            "prompt": "0.00000015",
+            "completion": "0.00000047"
+          }
+        },
+        {
+          "id": "z-ai/glm-5.3-flash",
+          "modality": "text+image+video->text",
+          "pricing": {
+            "prompt": "0.000000042",
+            "completion": "0.000000184"
+          }
+        },
+        {
+          "id": "deepseek/deepseek-v4-flash-0731",
+          "modality": "text->text",
+          "pricing": {
+            "prompt": "0.00000006",
+            "completion": "0.00000018"
+          }
+        },
+        {
+          "id": "qwen/qwen3-vl-8b-instruct",
+          "modality": "text+image->text",
+          "pricing": {
+            "prompt": "0.00000025",
+            "completion": "0.00000075"
+          }
+        },
+        {
+          "id": "qwen/qwen3-vl-235b-a22b-instruct",
+          "modality": "text+image->text",
+          "pricing": {
+            "prompt": "0.00000021",
+            "completion": "0.0000019"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://openrouter.ai/api/v1/models?output_modalities=transcription",
+      "sha256_raw": "23dc16cf031088ebe2f766016c949bee96aa374174e7e0d5a002d4325682d1d9",
+      "models": [
+        {
+          "id": "qwen/qwen3-asr-0.6b",
+          "modality": "audio->transcription",
+          "pricing": {
+            "prompt": "0.00000333",
+            "completion": "0"
+          }
+        },
+        {
+          "id": "openai/whisper-large-v3",
+          "modality": "audio->transcription",
+          "pricing": {
+            "prompt": "0.0000075",
+            "completion": "0"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://openrouter.ai/api/v1/models?output_modalities=speech",
+      "sha256_raw": "d7700ba3daccbc373d371f1d8203f58569713d2c3254e427f59c3884e7b19936",
+      "models": [
+        {
+          "id": "qwen/qwen-audio-3.1-tts-flash",
+          "modality": "text->speech",
+          "pricing": {
+            "prompt": "0.00000023",
+            "completion": "0.00000187"
+          }
+        },
+        {
+          "id": "google/gemini-3.8-flash-lite-tts",
+          "modality": "text->speech",
+          "pricing": {
+            "prompt": "0.0000005",
+            "completion": "0.000006"
+          }
+        }
+      ]
+    }
+  ]
+}

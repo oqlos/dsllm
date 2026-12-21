@@ -1,0 +1,91 @@
+{
+  "schema": "dsllm.p2/1",
+  "jobs": {
+    "ttl_seconds": 86400,
+    "max_inputs_bytes": 4194304,
+    "max_frames": 6,
+    "max_pending_per_customer": 4,
+    "max_job_usd": 0.18
+  },
+  "evaluation": {
+    "min_consented": 100,
+    "min_paid": 20,
+    "max_mape": 0.08,
+    "min_contribution_per_order_gr": 300,
+    "days": 30
+  },
+  "shops": {
+    "kuchnie-poznan": {
+      "label": "Kuchnie Poznań",
+      "question": "Który element zabudowy wycenić?",
+      "base_gr": 6400,
+      "m2_gr": 19900,
+      "cut_m_gr": 780,
+      "hole_gr": 380,
+      "kind": "korpus",
+      "variants": {
+        "A": {
+          "version": "A1",
+          "question": "Który element zabudowy wycenić?",
+          "material": "Sklejka brzozowa",
+          "entry": "photo"
+        },
+        "B": {
+          "version": "B1",
+          "question": "Jakie wymiary ma front?",
+          "material": "MDF",
+          "entry": "measure"
+        }
+      },
+      "apk_sha256": "437019b9dfd87fb92d37c79d3cbb45cbc7d83ca612852bfaaae26bc38fde4684"
+    },
+    "cnc-lodz": {
+      "label": "CNC Łódź",
+      "question": "Jaki detal mamy wyciąć?",
+      "base_gr": 3800,
+      "m2_gr": 14500,
+      "cut_m_gr": 850,
+      "hole_gr": 230,
+      "kind": "panel",
+      "variants": {
+        "A": {
+          "version": "A1",
+          "question": "Jaki detal mamy wyciąć?",
+          "material": "Aluminium",
+          "entry": "photo"
+        },
+        "B": {
+          "version": "B1",
+          "question": "Jakie wymiary ma płyta?",
+          "material": "Stal",
+          "entry": "measure"
+        }
+      },
+      "apk_sha256": "8aac179a8d9a36665574940285f0dad1a831ed47368c18368dfdeee9fbc1d086"
+    },
+    "serwis-gdansk": {
+      "label": "Serwis Gdańsk",
+      "question": "Jaką część mamy dopasować?",
+      "base_gr": 7800,
+      "m2_gr": 23800,
+      "cut_m_gr": 990,
+      "hole_gr": 425,
+      "kind": "opony",
+      "variants": {
+        "A": {
+          "version": "A1",
+          "question": "Jaką część mamy dopasować?",
+          "material": "Tworzywo",
+          "entry": "photo"
+        },
+        "B": {
+          "version": "B1",
+          "question": "Jaki wymiar ma osłona?",
+          "material": "Sklejka",
+          "entry": "measure"
+        }
+      },
+      "apk_sha256": "b078909a8c6254b65f266c14f6fab3bf7cca1bdc1c7db974d74871ebf976a87d"
+    }
+  }
+}
