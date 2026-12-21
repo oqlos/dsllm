@@ -1,0 +1,42 @@
+{
+  "schema": "dsllm.oqllm/v1",
+  "rates_date": "2026-12-20",
+  "protocol": "oqllm",
+  "operator_cap_confirmed": false,
+  "reviewed_until": null,
+  "daily_usd": 1.0,
+  "daily_attempts": 800,
+  "cooldown_s": 30,
+  "routes": {
+    "text": {
+      "order": ["z-ai/glm-5.3-flash", "deepseek/deepseek-v4-flash-0731", "qwen/qwen3.8-flash"],
+      "max_output_tokens": 1024, "attempt_cap_usd": 0.006, "request_cap_usd": 0.012, "timeout_ms": 3200, "deadline_ms": 9000
+    },
+    "vision": {
+      "order": ["qwen/qwen3-vl-8b-instruct", "qwen/qwen3-vl-235b-a22b-instruct", "z-ai/glm-5.3-flash"],
+      "image_token_reserve": 12000, "max_output_tokens": 2048, "attempt_cap_usd": 0.013, "request_cap_usd": 0.025, "timeout_ms": 5800, "deadline_ms": 16500
+    },
+    "stt": {
+      "order": ["qwen/qwen3-asr-0.6b", "openai/whisper-large-v3"],
+      "attempt_cap_usd": 0.003, "request_cap_usd": 0.005, "timeout_ms": 5500, "deadline_ms": 12500
+    },
+    "tts": {
+      "order": ["google/gemini-3.8-flash-lite-tts", "qwen/qwen-audio-3.1-tts-flash"],
+      "max_output_tokens": 4096, "attempt_cap_usd": 0.03, "request_cap_usd": 0.04, "timeout_ms": 5500, "deadline_ms": 12500
+    }
+  },
+  "models": {
+    "qwen/qwen3-vl-8b-instruct": {"unit":"tokens","input_usd_m":0.25,"output_usd_m":0.75,"enabled":true},
+    "qwen/qwen3-vl-235b-a22b-instruct": {"unit":"tokens","input_usd_m":0.21,"output_usd_m":1.90,"enabled":true},
+    "z-ai/glm-5.3-flash": {"unit":"tokens","input_usd_m":0.042,"output_usd_m":0.184,"enabled":true},
+    "deepseek/deepseek-v4-flash-0731": {"unit":"tokens","input_usd_m":0.06,"output_usd_m":0.18,"enabled":true},
+    "qwen/qwen3.8-flash": {"unit":"tokens","input_usd_m":0.15,"output_usd_m":0.47,"enabled":true},
+    "qwen/qwen3-asr-0.6b": {"unit":"seconds","input_usd_m":3.33,"output_usd_m":0,"enabled":true},
+    "openai/whisper-large-v3": {"unit":"seconds","input_usd_m":7.5,"output_usd_m":0,"enabled":true},
+    "google/gemini-3.8-flash-lite-tts": {"unit":"tokens","input_usd_m":0.5,"output_usd_m":6,"voice":"Kore","enabled":true},
+    "qwen/qwen-audio-3.1-tts-flash": {"unit":"tokens","input_usd_m":0.23,"output_usd_m":1.87,"voice":"longanhuan_v3.1","enabled":true},
+    "oqlos/system-one-router": {"unit":"fixed","enabled":false},
+    "mesh/pl-stt": {"unit":"fixed","enabled":false},
+    "mesh/pl-gosia": {"unit":"fixed","enabled":false}
+  }
+}

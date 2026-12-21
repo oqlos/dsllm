@@ -1,0 +1,8 @@
+PHP 8.4.28 single process, local HTTP mock OQLLM, sealed SVGDoc, 30 bursts of 10 owners
+PASS 300 owners / 3 shops / {"video":120,"obj":90,"stl":90} / 7.539s / 39.79 jobs per second
+submit n=300 p50=5.568 ms p95=12.770 ms p99=36.908 ms max=85.713 ms
+CAD n=180 p50=7.302 ms p95=16.306 ms p99=52.055 ms max=52.962 ms
+Vision frame n=240 p50=11.663 ms p95=22.735 ms p99=74.650 ms max=162.510 ms
+read n=300 p50=1.202 ms p95=2.882 ms p99=3.623 ms max=5.922 ms
+sealed registry bytes per retained count {"10":5848,"100":22588,"200":41528,"300":60040}, PHP peak 4480560 B
+Sum of job ceilings 6.000000 USD, mock router reservation 1.135200 USD, actual provider requests 0

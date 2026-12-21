@@ -1,0 +1,923 @@
+{
+  "metadata": {
+    "schema": "dsllm.c7/1",
+    "utc": "2026-12-20T21:30:13+00:00",
+    "php": "8.4.28",
+    "python": "3.12.16",
+    "kernel": "6.18.64",
+    "cpu_affinity": 9,
+    "mode": "local-php-cli-server",
+    "fees": "php",
+    "backend_sha256": {
+      "public/index.php": "8ca382c9d19d9ee31ec6d9428297c975c832af863493eada26a3468dafc8ffcf",
+      "src/Core.php": "ec3ce1c410cb77627ed1b962eb28e848fae684bbff15d8048d5b94ffa411d371",
+      "src/Commerce.php": "b10150e4c4e2c0c09a0ef0b7654ce6613af521bf580a2fa22935d15339f703d0",
+      "src/CommerceProvider.php": "cd4fc9b6c1c6cbd92b680ef5a7fb375107ae5f4f0b5879a0b2a130702235f06a",
+      "src/SvgDoc.php": "a0ac02e9571c0c0f6aa5937bef03fc1ec5951cbaeb9379e19b3e6d57744a1407",
+      "src/Studio.php": "5def430759366abeaf43ca0450933e02420a61094a67981e4c9d4d6b43aa7d4f",
+      "src/StudioDsl.php": "cb99c22b2e8e8417b512a9ba8e37c5109bcfea5ee59b7be61c1153d410faa089",
+      "src/Auth.php": "647cf1f4d5cd272a643aabfa7c3796bb9284f34343de5373ecd9ccb2791f8cf4"
+    },
+    "independent_data_roots": 3,
+    "php_processes_per_shop": 3,
+    "visitors_in_flight": 9,
+    "editor_sessions": 6,
+    "queue": "one synthetic batch per scenario",
+    "external_calls": false,
+    "synthetic": true,
+    "quantiles": "nearest rank",
+    "trace_schema": [
+      "batch_visitors",
+      "type",
+      "shop",
+      "operation",
+      "http_status_or_revision",
+      "start_ns",
+      "end_ns"
+    ],
+    "trace_sha256": "5c9c0a46c043bc938fa669b898bdf1cda10a0458e4a6cb52aad7ef537557f84a"
+  },
+  "runs": [
+    {
+      "visits": 300,
+      "received_orders": 3,
+      "total_http": 988,
+      "http_status": {
+        "200": 965,
+        "302": 3,
+        "303": 6,
+        "409": 14
+      },
+      "unexpected_errors": 0,
+      "queue_last_pickup_ms": 1277.711,
+      "queue_drain_ms": 1301.403,
+      "all_done_ms": 1301.403,
+      "jobs_per_s": 230.52,
+      "requests_per_s": 759.18,
+      "visit": {
+        "n": 300,
+        "p50_ms": 32.976,
+        "p95_ms": 77.919,
+        "p99_ms": 152.08,
+        "max_ms": 261.948
+      },
+      "wait": {
+        "n": 300,
+        "p50_ms": 606.374,
+        "p95_ms": 1240.723,
+        "p99_ms": 1271.66,
+        "max_ms": 1277.711
+      },
+      "visit_with_queue": {
+        "n": 300,
+        "p50_ms": 659.233,
+        "p95_ms": 1263.629,
+        "p99_ms": 1299.98,
+        "max_ms": 1301.403
+      },
+      "buyer": {
+        "n": 3,
+        "p50_ms": 219.724,
+        "p95_ms": 261.948,
+        "p99_ms": 261.948,
+        "max_ms": 261.948
+      },
+      "nonbuyer": {
+        "n": 297,
+        "p50_ms": 32.55,
+        "p95_ms": 75.937,
+        "p99_ms": 148.354,
+        "max_ms": 185.272
+      },
+      "http": {
+        "n": 988,
+        "p50_ms": 9.962,
+        "p95_ms": 29.992,
+        "p99_ms": 58.992,
+        "max_ms": 117.43
+      },
+      "http_groups": {
+        "catalog": {
+          "n": 300,
+          "p50_ms": 9.186,
+          "p95_ms": 29.992,
+          "p99_ms": 50.383,
+          "max_ms": 117.43
+        },
+        "create_order": {
+          "n": 3,
+          "p50_ms": 13.745,
+          "p95_ms": 22.194,
+          "p99_ms": 22.194,
+          "max_ms": 22.194
+        },
+        "customer_auth": {
+          "n": 15,
+          "p50_ms": 6.297,
+          "p95_ms": 24.469,
+          "p99_ms": 24.469,
+          "max_ms": 24.469
+        },
+        "editor_read": {
+          "n": 24,
+          "p50_ms": 15.54,
+          "p95_ms": 37.144,
+          "p99_ms": 49.719,
+          "max_ms": 49.719
+        },
+        "order_action": {
+          "n": 13,
+          "p50_ms": 15.093,
+          "p95_ms": 61.803,
+          "p99_ms": 61.803,
+          "max_ms": 61.803
+        },
+        "profile": {
+          "n": 300,
+          "p50_ms": 9.962,
+          "p95_ms": 29.508,
+          "p99_ms": 57.16,
+          "max_ms": 116.201
+        },
+        "publish": {
+          "n": 16,
+          "p50_ms": 21.78,
+          "p95_ms": 64.37,
+          "p99_ms": 64.37,
+          "max_ms": 64.37
+        },
+        "publish_conflict": {
+          "n": 14,
+          "p50_ms": 21.795,
+          "p95_ms": 58.992,
+          "p99_ms": 58.992,
+          "max_ms": 58.992
+        },
+        "quote": {
+          "n": 300,
+          "p50_ms": 9.038,
+          "p95_ms": 24.504,
+          "p99_ms": 49.191,
+          "max_ms": 102.705
+        },
+        "receipt": {
+          "n": 3,
+          "p50_ms": 16.623,
+          "p95_ms": 20.129,
+          "p99_ms": 20.129,
+          "max_ms": 20.129
+        }
+      },
+      "staff_pairs_per_shop": 5,
+      "forced_conflicts": 3,
+      "racing_conflicts": 11,
+      "commits": 16,
+      "sites": {
+        "kuchnie-poznan": {
+          "visits": 100,
+          "purchases": 1,
+          "overlaps": 15,
+          "peak_profile_and_publish_in_flight": 5,
+          "commits": 6,
+          "conflicts": 4,
+          "forced_conflicts": 1,
+          "racing_conflicts": 3,
+          "profile": {
+            "n": 100,
+            "p50_ms": 11.621,
+            "p95_ms": 30.568,
+            "p99_ms": 44.805,
+            "max_ms": 57.16
+          },
+          "quote": {
+            "n": 100,
+            "p50_ms": 9.085,
+            "p95_ms": 26.798,
+            "p99_ms": 39.919,
+            "max_ms": 49.191
+          },
+          "publish": {
+            "n": 6,
+            "p50_ms": 20.858,
+            "p95_ms": 27.678,
+            "p99_ms": 27.678,
+            "max_ms": 27.678
+          },
+          "read_revisions": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "revisions_checked": 8,
+          "orders_checked": 1,
+          "documents_checked": 4,
+          "svgdoc_bytes": 16304,
+          "fee_grosz": 11992,
+          "gross_grosz": 149900
+        },
+        "cnc-lodz": {
+          "visits": 100,
+          "purchases": 1,
+          "overlaps": 18,
+          "peak_profile_and_publish_in_flight": 5,
+          "commits": 5,
+          "conflicts": 5,
+          "forced_conflicts": 1,
+          "racing_conflicts": 4,
+          "profile": {
+            "n": 100,
+            "p50_ms": 10.052,
+            "p95_ms": 29.075,
+            "p99_ms": 85.615,
+            "max_ms": 116.201
+          },
+          "quote": {
+            "n": 100,
+            "p50_ms": 10.466,
+            "p95_ms": 29.585,
+            "p99_ms": 69.005,
+            "max_ms": 102.705
+          },
+          "publish": {
+            "n": 5,
+            "p50_ms": 25.556,
+            "p95_ms": 64.37,
+            "p99_ms": 64.37,
+            "max_ms": 64.37
+          },
+          "read_revisions": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "revisions_checked": 7,
+          "orders_checked": 1,
+          "documents_checked": 4,
+          "svgdoc_bytes": 16500,
+          "fee_grosz": 3400,
+          "gross_grosz": 42500
+        },
+        "serwis-gdansk": {
+          "visits": 100,
+          "purchases": 1,
+          "overlaps": 17,
+          "peak_profile_and_publish_in_flight": 5,
+          "commits": 5,
+          "conflicts": 5,
+          "forced_conflicts": 1,
+          "racing_conflicts": 4,
+          "profile": {
+            "n": 100,
+            "p50_ms": 8.147,
+            "p95_ms": 27.764,
+            "p99_ms": 31.553,
+            "max_ms": 39.116
+          },
+          "quote": {
+            "n": 100,
+            "p50_ms": 7.975,
+            "p95_ms": 15.939,
+            "p99_ms": 21.649,
+            "max_ms": 23.583
+          },
+          "publish": {
+            "n": 5,
+            "p50_ms": 19.504,
+            "p95_ms": 24.958,
+            "p99_ms": 24.958,
+            "max_ms": 24.958
+          },
+          "read_revisions": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "revisions_checked": 7,
+          "orders_checked": 1,
+          "documents_checked": 4,
+          "svgdoc_bytes": 15908,
+          "fee_grosz": 1920,
+          "gross_grosz": 24000
+        }
+      }
+    },
+    {
+      "visits": 600,
+      "received_orders": 6,
+      "total_http": 1982,
+      "http_status": {
+        "200": 1942,
+        "302": 6,
+        "303": 12,
+        "409": 22
+      },
+      "unexpected_errors": 0,
+      "queue_last_pickup_ms": 3031.377,
+      "queue_drain_ms": 3090.561,
+      "all_done_ms": 3090.561,
+      "jobs_per_s": 194.14,
+      "requests_per_s": 641.31,
+      "visit": {
+        "n": 600,
+        "p50_ms": 36.669,
+        "p95_ms": 102.544,
+        "p99_ms": 193.908,
+        "max_ms": 354.539
+      },
+      "wait": {
+        "n": 600,
+        "p50_ms": 1404.285,
+        "p95_ms": 2943.398,
+        "p99_ms": 3015.133,
+        "max_ms": 3031.377
+      },
+      "visit_with_queue": {
+        "n": 600,
+        "p50_ms": 1438.893,
+        "p95_ms": 2972.713,
+        "p99_ms": 3041.67,
+        "max_ms": 3090.561
+      },
+      "buyer": {
+        "n": 6,
+        "p50_ms": 337.065,
+        "p95_ms": 354.539,
+        "p99_ms": 354.539,
+        "max_ms": 354.539
+      },
+      "nonbuyer": {
+        "n": 594,
+        "p50_ms": 36.348,
+        "p95_ms": 93.401,
+        "p99_ms": 137.617,
+        "max_ms": 193.908
+      },
+      "http": {
+        "n": 1982,
+        "p50_ms": 10.921,
+        "p95_ms": 40.126,
+        "p99_ms": 80.245,
+        "max_ms": 114.657
+      },
+      "http_groups": {
+        "catalog": {
+          "n": 600,
+          "p50_ms": 9.92,
+          "p95_ms": 36.183,
+          "p99_ms": 62.424,
+          "max_ms": 102.253
+        },
+        "create_order": {
+          "n": 6,
+          "p50_ms": 23.949,
+          "p95_ms": 93.598,
+          "p99_ms": 93.598,
+          "max_ms": 93.598
+        },
+        "customer_auth": {
+          "n": 30,
+          "p50_ms": 10.503,
+          "p95_ms": 37.073,
+          "p99_ms": 63.874,
+          "max_ms": 63.874
+        },
+        "editor_read": {
+          "n": 54,
+          "p50_ms": 15.566,
+          "p95_ms": 73.087,
+          "p99_ms": 86.549,
+          "max_ms": 86.549
+        },
+        "order_action": {
+          "n": 26,
+          "p50_ms": 29.341,
+          "p95_ms": 70.928,
+          "p99_ms": 114.657,
+          "max_ms": 114.657
+        },
+        "profile": {
+          "n": 600,
+          "p50_ms": 10.612,
+          "p95_ms": 38.761,
+          "p99_ms": 66.267,
+          "max_ms": 99.913
+        },
+        "publish": {
+          "n": 38,
+          "p50_ms": 19.097,
+          "p95_ms": 59.581,
+          "p99_ms": 82.607,
+          "max_ms": 82.607
+        },
+        "publish_conflict": {
+          "n": 22,
+          "p50_ms": 24.558,
+          "p95_ms": 47.615,
+          "p99_ms": 53.551,
+          "max_ms": 53.551
+        },
+        "quote": {
+          "n": 600,
+          "p50_ms": 10.712,
+          "p95_ms": 40.126,
+          "p99_ms": 61.612,
+          "max_ms": 109.554
+        },
+        "receipt": {
+          "n": 6,
+          "p50_ms": 22.333,
+          "p95_ms": 43.872,
+          "p99_ms": 43.872,
+          "max_ms": 43.872
+        }
+      },
+      "staff_pairs_per_shop": 10,
+      "forced_conflicts": 3,
+      "racing_conflicts": 19,
+      "commits": 38,
+      "sites": {
+        "kuchnie-poznan": {
+          "visits": 200,
+          "purchases": 2,
+          "overlaps": 35,
+          "peak_profile_and_publish_in_flight": 5,
+          "commits": 13,
+          "conflicts": 7,
+          "forced_conflicts": 1,
+          "racing_conflicts": 6,
+          "profile": {
+            "n": 200,
+            "p50_ms": 10.698,
+            "p95_ms": 35.112,
+            "p99_ms": 60.911,
+            "max_ms": 89.835
+          },
+          "quote": {
+            "n": 200,
+            "p50_ms": 10.813,
+            "p95_ms": 39.343,
+            "p99_ms": 61.612,
+            "max_ms": 85.685
+          },
+          "publish": {
+            "n": 13,
+            "p50_ms": 19.823,
+            "p95_ms": 59.243,
+            "p99_ms": 59.243,
+            "max_ms": 59.243
+          },
+          "read_revisions": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "revisions_checked": 15,
+          "orders_checked": 2,
+          "documents_checked": 4,
+          "svgdoc_bytes": 18996,
+          "fee_grosz": 23984,
+          "gross_grosz": 299800
+        },
+        "cnc-lodz": {
+          "visits": 200,
+          "purchases": 2,
+          "overlaps": 40,
+          "peak_profile_and_publish_in_flight": 5,
+          "commits": 12,
+          "conflicts": 8,
+          "forced_conflicts": 1,
+          "racing_conflicts": 7,
+          "profile": {
+            "n": 200,
+            "p50_ms": 10.067,
+            "p95_ms": 43.107,
+            "p99_ms": 57.443,
+            "max_ms": 99.913
+          },
+          "quote": {
+            "n": 200,
+            "p50_ms": 10.176,
+            "p95_ms": 42.592,
+            "p99_ms": 72.155,
+            "max_ms": 109.554
+          },
+          "publish": {
+            "n": 12,
+            "p50_ms": 22.306,
+            "p95_ms": 82.607,
+            "p99_ms": 82.607,
+            "max_ms": 82.607
+          },
+          "read_revisions": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "revisions_checked": 14,
+          "orders_checked": 2,
+          "documents_checked": 4,
+          "svgdoc_bytes": 18948,
+          "fee_grosz": 6800,
+          "gross_grosz": 85000
+        },
+        "serwis-gdansk": {
+          "visits": 200,
+          "purchases": 2,
+          "overlaps": 25,
+          "peak_profile_and_publish_in_flight": 5,
+          "commits": 13,
+          "conflicts": 7,
+          "forced_conflicts": 1,
+          "racing_conflicts": 6,
+          "profile": {
+            "n": 200,
+            "p50_ms": 10.947,
+            "p95_ms": 32.149,
+            "p99_ms": 66.267,
+            "max_ms": 94.766
+          },
+          "quote": {
+            "n": 200,
+            "p50_ms": 11.015,
+            "p95_ms": 32.279,
+            "p99_ms": 55.187,
+            "max_ms": 96.869
+          },
+          "publish": {
+            "n": 13,
+            "p50_ms": 16.122,
+            "p95_ms": 49.549,
+            "p99_ms": 49.549,
+            "max_ms": 49.549
+          },
+          "read_revisions": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "revisions_checked": 15,
+          "orders_checked": 2,
+          "documents_checked": 4,
+          "svgdoc_bytes": 19212,
+          "fee_grosz": 3840,
+          "gross_grosz": 48000
+        }
+      }
+    },
+    {
+      "visits": 1000,
+      "received_orders": 10,
+      "total_http": 3313,
+      "http_status": {
+        "200": 3243,
+        "302": 10,
+        "303": 20,
+        "409": 40
+      },
+      "unexpected_errors": 0,
+      "queue_last_pickup_ms": 5982.545,
+      "queue_drain_ms": 6026.612,
+      "all_done_ms": 6026.612,
+      "jobs_per_s": 165.93,
+      "requests_per_s": 549.73,
+      "visit": {
+        "n": 1000,
+        "p50_ms": 40.495,
+        "p95_ms": 116.253,
+        "p99_ms": 305.67,
+        "max_ms": 877.206
+      },
+      "wait": {
+        "n": 1000,
+        "p50_ms": 2765.514,
+        "p95_ms": 5676.096,
+        "p99_ms": 5928.554,
+        "max_ms": 5982.545
+      },
+      "visit_with_queue": {
+        "n": 1000,
+        "p50_ms": 2800.795,
+        "p95_ms": 5768.782,
+        "p99_ms": 5976.691,
+        "max_ms": 6026.612
+      },
+      "buyer": {
+        "n": 10,
+        "p50_ms": 331.312,
+        "p95_ms": 877.206,
+        "p99_ms": 877.206,
+        "max_ms": 877.206
+      },
+      "nonbuyer": {
+        "n": 990,
+        "p50_ms": 40.27,
+        "p95_ms": 105.344,
+        "p99_ms": 212.127,
+        "max_ms": 532.979
+      },
+      "http": {
+        "n": 3313,
+        "p50_ms": 12.423,
+        "p95_ms": 40.885,
+        "p99_ms": 97.351,
+        "max_ms": 506.705
+      },
+      "http_groups": {
+        "catalog": {
+          "n": 1000,
+          "p50_ms": 11.437,
+          "p95_ms": 39.939,
+          "p99_ms": 70.457,
+          "max_ms": 475.906
+        },
+        "create_order": {
+          "n": 10,
+          "p50_ms": 25.437,
+          "p95_ms": 45.512,
+          "p99_ms": 45.512,
+          "max_ms": 45.512
+        },
+        "customer_auth": {
+          "n": 50,
+          "p50_ms": 10.453,
+          "p95_ms": 37.622,
+          "p99_ms": 506.705,
+          "max_ms": 506.705
+        },
+        "editor_read": {
+          "n": 96,
+          "p50_ms": 14.533,
+          "p95_ms": 45.752,
+          "p99_ms": 126.974,
+          "max_ms": 126.974
+        },
+        "order_action": {
+          "n": 45,
+          "p50_ms": 26.272,
+          "p95_ms": 100.108,
+          "p99_ms": 122.878,
+          "max_ms": 122.878
+        },
+        "profile": {
+          "n": 1000,
+          "p50_ms": 12.497,
+          "p95_ms": 38.72,
+          "p99_ms": 69.986,
+          "max_ms": 224.371
+        },
+        "publish": {
+          "n": 62,
+          "p50_ms": 22.642,
+          "p95_ms": 45.6,
+          "p99_ms": 74.109,
+          "max_ms": 74.109
+        },
+        "publish_conflict": {
+          "n": 40,
+          "p50_ms": 27.234,
+          "p95_ms": 56.062,
+          "p99_ms": 80.737,
+          "max_ms": 80.737
+        },
+        "quote": {
+          "n": 1000,
+          "p50_ms": 11.816,
+          "p95_ms": 38.892,
+          "p99_ms": 148.523,
+          "max_ms": 499.844
+        },
+        "receipt": {
+          "n": 10,
+          "p50_ms": 24.364,
+          "p95_ms": 75.361,
+          "p99_ms": 75.361,
+          "max_ms": 75.361
+        }
+      },
+      "staff_pairs_per_shop": 17,
+      "forced_conflicts": 3,
+      "racing_conflicts": 37,
+      "commits": 62,
+      "sites": {
+        "kuchnie-poznan": {
+          "visits": 334,
+          "purchases": 4,
+          "overlaps": 57,
+          "peak_profile_and_publish_in_flight": 5,
+          "commits": 21,
+          "conflicts": 13,
+          "forced_conflicts": 1,
+          "racing_conflicts": 12,
+          "profile": {
+            "n": 334,
+            "p50_ms": 12.485,
+            "p95_ms": 38.874,
+            "p99_ms": 54.369,
+            "max_ms": 111.281
+          },
+          "quote": {
+            "n": 334,
+            "p50_ms": 13.172,
+            "p95_ms": 39.444,
+            "p99_ms": 229.892,
+            "max_ms": 499.844
+          },
+          "publish": {
+            "n": 21,
+            "p50_ms": 24.17,
+            "p95_ms": 45.929,
+            "p99_ms": 73.607,
+            "max_ms": 73.607
+          },
+          "read_revisions": [
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23
+          ],
+          "revisions_checked": 23,
+          "orders_checked": 4,
+          "documents_checked": 4,
+          "svgdoc_bytes": 21684,
+          "fee_grosz": 47968,
+          "gross_grosz": 599600
+        },
+        "cnc-lodz": {
+          "visits": 333,
+          "purchases": 3,
+          "overlaps": 57,
+          "peak_profile_and_publish_in_flight": 7,
+          "commits": 21,
+          "conflicts": 13,
+          "forced_conflicts": 1,
+          "racing_conflicts": 12,
+          "profile": {
+            "n": 333,
+            "p50_ms": 12.746,
+            "p95_ms": 45.376,
+            "p99_ms": 90.716,
+            "max_ms": 224.371
+          },
+          "quote": {
+            "n": 333,
+            "p50_ms": 11.488,
+            "p95_ms": 44.933,
+            "p99_ms": 100.416,
+            "max_ms": 148.523
+          },
+          "publish": {
+            "n": 21,
+            "p50_ms": 20.88,
+            "p95_ms": 43.207,
+            "p99_ms": 45.6,
+            "max_ms": 45.6
+          },
+          "read_revisions": [
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "revisions_checked": 23,
+          "orders_checked": 3,
+          "documents_checked": 4,
+          "svgdoc_bytes": 22376,
+          "fee_grosz": 10200,
+          "gross_grosz": 127500
+        },
+        "serwis-gdansk": {
+          "visits": 333,
+          "purchases": 3,
+          "overlaps": 54,
+          "peak_profile_and_publish_in_flight": 5,
+          "commits": 20,
+          "conflicts": 14,
+          "forced_conflicts": 1,
+          "racing_conflicts": 13,
+          "profile": {
+            "n": 333,
+            "p50_ms": 12.265,
+            "p95_ms": 34.965,
+            "p99_ms": 51.931,
+            "max_ms": 115.286
+          },
+          "quote": {
+            "n": 333,
+            "p50_ms": 11.446,
+            "p95_ms": 35.605,
+            "p99_ms": 105.541,
+            "max_ms": 209.78
+          },
+          "publish": {
+            "n": 20,
+            "p50_ms": 22.055,
+            "p95_ms": 39.991,
+            "p99_ms": 74.109,
+            "max_ms": 74.109
+          },
+          "read_revisions": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "revisions_checked": 22,
+          "orders_checked": 3,
+          "documents_checked": 4,
+          "svgdoc_bytes": 23224,
+          "fee_grosz": 5760,
+          "gross_grosz": 72000
+        }
+      }
+    }
+  ]
+}

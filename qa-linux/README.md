@@ -1,4 +1,4 @@
-# DSLLM 35 · pełna próba instalatora i PHP z Sorust w maszynie Linux
+# DSLLM 36 · pełna próba instalatora i PHP z Sorust w maszynie Linux
 
 Test uruchamia jednorazową maszynę x86-64 z 512 MiB RAM. Pobiera wyłącznie zawartość ze zweryfikowanego manifestu wydania, dwa skrypty instalatora, lokalne narzędzia systemowe i ten zestaw testów. Maszyna startuje z obrazu w RAM i ma tylko interfejs sieciowy pętli zwrotnej. Zatrzymanie maszyny usuwa utworzone środowisko. Stan produkcji, skonfigurowane domeny i klucze operatorów pozostają poza próbą.
 

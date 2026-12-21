@@ -1,6 +1,6 @@
-# Instalacja 35 · prywatny pilot na Plesk Linux
+# Instalacja 36 · prywatny pilot na Plesk Linux
 
-Serwer i aplikacje pochodzą ze zweryfikowanego wydania 34.0.0. Numer 35 oznacza zestaw instalacyjny i scenariusze odbioru. Poniższe czynności uruchamiają wyłącznie profil demonstracyjny. Użyj danych przykładowych i ogranicz dostęp na poziomie sieci lub hostingu przed udostępnieniem domen.
+Wydanie 36 zachowuje zgodność z API 34 i katalogiem instalatora 35. Do pakietu dodano warstwę P2 i trzy osobne poprawki Android 34.0.1. Podpisane archiwa wzorcowe 34.0.0 pozostały w oryginalnej formie. Poniższe czynności uruchamiają wyłącznie profil demonstracyjny. Użyj danych przykładowych i ogranicz dostęp na poziomie sieci lub hostingu przed udostępnieniem domen.
 
 ## Najkrótszy start bez Pleska
 

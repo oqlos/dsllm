@@ -1,0 +1,174 @@
+INPUT36 4b64b91c8659df0adf5b8a723d75a3f13e07656708ecc79a0b43cda3329333fd dsllm/compose/run.sh
+INPUT36 eede63be7ffad498ed864f35a30f058718cff44e9af186595c6f38d1adb50c26 dsllm/compose/compose.yaml
+INPUT36 da33594fd5ae501609f4cdd1ca8c3fbe1f64383f12ba2f954831c711107a6c3e dsllm/compose/vm/init
+INPUT36 6e95f65387116501fecfbd78ad599dafe44bbc43d7ff2d4a9e25aeabafb04df3 dsllm/compose/vm/replay.sh
+INPUT36 42bb8027908001eb5e0d97317027bc76b079d0b72b1dc5030dd08bf0cb5410fa dsllm/compose/vm/build.py
+INPUT36 75494ce2cecf4637f365d8e2dbe43e1d0be00b785b6930c033f55ef874e92874 dsllm/compose/runtime/check.sh
+INPUT36 ac494c54bd7bfbede207e034aeae89c08641c86e23cdc8db68062ebd50fac13f dsllm/compose/runtime/fees.sh
+INPUT36 1d510d17bb5d61644b68d30e7761300265614317b9d5c64bd65d3b2b3579a7df dsllm/compose/runtime/fpm.sh
+INPUT36 28998c4f6cd2e48e2a0916cb5e430ef8b7de68d1e13ac46edec174908bb41eed dsllm/compose/runtime/isolation.php
+INPUT36 a5fcb0fb7f80493b85a63796b04d9e9954cebad332feda1d1231b4c590f5931d dsllm/compose/runtime/load.php
+INPUT36 3c23b9abb7756a803faaa72597773a1feb2b9868979b140976119117ce1ac711 dsllm/compose/runtime/nginx.sh
+INPUT36 c6c12e19aedd7122785b1d3b8b15f5f7b7e622505f9a1cc02fbd14c64e434670 dsllm/compose/runtime/worker.sh
+INPUT36 ad0366d4853eb0d05215ef4d108416823b1f7b62ef7c95fd09791e70c39b5aab dsllm/qa-linux/http-cycle.php
+INPUT36 545ae774eff6f7d8dedc8a4d549cdcc0d147496eebc79599ebb430d8c6f944d6 dsllm/gateway/mock.php
+INPUT36 530df3853d9cdf900dc6c2d573df6f5561a21fab70ba39c9e8008edfcf1c8bf1 dsllm/gateway/e2e.php
+INPUT36 78078b58db08c786d6fe835689392420271f7ba69a5e5ed7232d965606184c72 wdrozenie/portal/test36.php
+INPUT36 156d4365bcab1bc1f775a7a74f50363568c1aaabf0be1005ec98d1cf01e25833 wdrozenie/settlement/monitor.php
+INPUT36 42aa217281c4dc0c163020103ab986227ad80dc827da85c780dd95336ded15ea dsllm/jobs/e2e.php
+INPUT36 00b6522dfa077b2ec55af72b23711abfc78cca1a5e3ac3fb38f3b0df7aa88298 szybkawycena/geometry/fixtures.json
+INPUT36 b21e79c4bb73630b307a40d7a805a0ea45ac69d3661f176a2a55629001e460b5 application-pl/showcase/kuchnie-poznan-edit.jpg
+INPUT36 c77647a6729eebdb35f2aeb6490147f88933e94f711d8a504cfee51b3a9ae53c application-pl/showcase/cnc-lodz-edit.jpg
+INPUT36 4e28acdb47f187f2f6b647db8f2b7cb7d08e2c4944aedb12452a3e5e72196ca4 application-pl/showcase/serwis-gdansk-edit.jpg
+IMAGE36 89977dc93f820e92455724d90fdfc933df65494c911885338534243d663463e3
+Manifest SHA256 52455fc871bee01c6ee8c8f3a2ba41b32c84534c4db8f965bf87822b66a6d31e
+Guest bytes 365522736
+Linux 6.12.117+deb13-cloud-amd64
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+Docker version 26.1.5+dfsg1, build a72d7cd
+Docker Compose version 2.26.1-4
+START Docker engine
+Docker engine=26.1.5+dfsg1 storage=vfs cgroups=2
+sha256:f3d61ced834f0dae530ae05df9d6a771c5b09edd8daff83fee356bf928da298e
+START compose
+ Volume "dsllm36qa-1797802781-149_sockets"  Creating
+ Volume "dsllm36qa-1797802781-149_sockets"  Created
+ Volume "dsllm36qa-1797802781-149_orders"  Creating
+ Volume "dsllm36qa-1797802781-149_orders"  Created
+ Container dsllm36qa-1797802781-149-nginx-1  Creating
+ Container dsllm36qa-1797802781-149-fees-1  Creating
+ Container dsllm36qa-1797802781-149-nginx-1  Created
+ Container dsllm36qa-1797802781-149-oqllm-1  Creating
+ Container dsllm36qa-1797802781-149-fees-1  Created
+ oqllm IPv4 forwarding is disabled. Networking will not work. 
+ Container dsllm36qa-1797802781-149-oqllm-1  Created
+ Container dsllm36qa-1797802781-149-php-1  Creating
+ php IPv4 forwarding is disabled. Networking will not work. 
+ Container dsllm36qa-1797802781-149-php-1  Created
+ Container dsllm36qa-1797802781-149-nginx-1  Starting
+ Container dsllm36qa-1797802781-149-fees-1  Starting
+ Container dsllm36qa-1797802781-149-fees-1  Started
+ Container dsllm36qa-1797802781-149-nginx-1  Started
+ Container dsllm36qa-1797802781-149-oqllm-1  Starting
+ Container dsllm36qa-1797802781-149-oqllm-1  Started
+ Container dsllm36qa-1797802781-149-php-1  Starting
+ Container dsllm36qa-1797802781-149-php-1  Started
+NAME                               IMAGE             COMMAND                  SERVICE   CREATED          STATUS         PORTS
+dsllm36qa-1797802781-149-fees-1    dsllm/php36:lab   "/bin/sh /lab/fees.sh"   fees      15 seconds ago   Up 7 seconds   
+dsllm36qa-1797802781-149-nginx-1   dsllm/php36:lab   "/bin/sh /lab/nginx.…"   nginx     15 seconds ago   Up 7 seconds   
+dsllm36qa-1797802781-149-oqllm-1   dsllm/php36:lab   "/bin/php -S 127.0.0…"   oqllm     14 seconds ago   Up 3 seconds   
+dsllm36qa-1797802781-149-php-1     dsllm/php36:lab   "/bin/sh /lab/fpm.sh"    php       13 seconds ago   Up 1 second    
+Zweryfikowane dokumenty SVGDoc 0
+{"php":"8.4.27","mode":"sorust","issuer":"19d2790676f7d4fcc487367b99ef465d48481a7707bb6551b8092a03ada4748f","check":{"fee_grosz":800,"seller_grosz":9200}}
+PHP 8.4.27 (cli) (built: Oct 21 2026 07:53:46) (NTS)
+nginx version: nginx/1.26.3
+MOCK36 PASS 9 models
+PASS wdrozenia php-fpm + Sorust, 5 paths denied, Host 421
+PASS application php-fpm + Sorust, 5 paths denied, Host 421
+PASS szybkawycena php-fpm + Sorust, 5 paths denied, Host 421
+PASS personauth php-fpm + Sorust, 5 paths denied, Host 421
+PASS wdrozenia HTML JS CSS /auth/me config
+PASS application HTML JS CSS /auth/me config
+PASS szybkawycena HTML JS CSS /auth/me config
+PASS kuchnie-poznan korpus oversize 149900 page /catalog /plan guard 403
+PASS cnc-lodz panel courier 42500 page /catalog /plan guard 403
+PASS cnc-lodz uchwyt locker 3900 page /catalog /plan guard 403
+PASS serwis-gdansk opony service 24000 page /catalog /plan guard 403
+PASS kuchnie-poznan PWA 8/8 HTTP SHA-256
+PASS cnc-lodz PWA 8/8 HTTP SHA-256
+PASS serwis-gdansk PWA 8/8 HTTP SHA-256
+PORTAL wdrozenia sorust OK
+PORTAL application sorust OK
+PORTAL szybkawycena sorust OK
+CHECKOUT kuchnie-poznan korpus 149900 SVGDoc PASS
+CHECKOUT cnc-lodz panel 42500 SVGDoc PASS
+CHECKOUT cnc-lodz uchwyt 3900 SVGDoc PASS
+CHECKOUT serwis-gdansk opony 24000 SVGDoc PASS
+HTTP34 PASS 3/3 stores 4/4 orders total=220300 fee=17624 PLN grosz
+PASS SALES_HTTP kuchnie-poznan stripe referral signed invoice upo settlement=60000 gr
+PASS SHOP_HTTP wl-kuchnie-poznan signed release catalog=3 paid delivered fee=11992 gr rated=5
+PASS SALES_HTTP cnc-lodz payu referral signed invoice upo settlement=90000 gr
+PASS SHOP_HTTP wl-cnc-lodz signed release catalog=3 paid delivered fee=3400 gr rated=5
+PASS SALES_HTTP serwis-gdansk p24 referral signed invoice upo settlement=30000 gr
+PASS SHOP_HTTP wl-serwis-gdansk signed release catalog=3 paid delivered fee=1920 gr rated=5
+HTTP_CYCLE35 PASS
+kuchnie-poznan PASS mock=text,vision,stt,tts formats=7 signed=1 total_gr=9809
+cnc-lodz PASS mock=text,vision,stt,tts formats=7 signed=1 total_gr=6612
+serwis-gdansk PASS mock=text,vision,stt,tts formats=7 signed=1 total_gr=11923
+P2 MOCK E2E PASS 3/3
+GATEWAY36 PASS
+kuchnie-poznan PASS opt-in, withdrawal, financial import, sample / MAPE / CAC, step-up, version, 409, rollback · simulation=expand
+cnc-lodz PASS opt-in, withdrawal, financial import, sample / MAPE / CAC, step-up, version, 409, rollback · simulation=revise
+serwis-gdansk PASS opt-in, withdrawal, financial import, sample / MAPE / CAC, step-up, version, 409, rollback · simulation=hold
+COHORT36 PASS
+kuchnie-poznan PASS OBJ + STL (540 triangles), AABB, video 0→50→100, consent, quota = 0.05 USD
+cnc-lodz PASS OBJ + STL (324 triangles), AABB, video 0→50→100, consent, quota = 0.05 USD
+serwis-gdansk PASS OBJ + STL (1196 triangles), AABB, video 0→50→100, consent, quota = 0.05 USD
+PASS dsllm/jobs 3/3 scope and cancellation
+JOBS36 PASS
+WORKER36 PASS idle
+Zweryfikowane dokumenty SVGDoc 15
+{"php":"8.4.27","mode":"sorust","issuer":"19d2790676f7d4fcc487367b99ef465d48481a7707bb6551b8092a03ada4748f","check":{"fee_grosz":800,"seller_grosz":9200}}
+ Container dsllm36qa-1797802781-149-php-1  Restarting
+ Container dsllm36qa-1797802781-149-php-1  Started
+Zweryfikowane dokumenty SVGDoc 15
+{"php":"8.4.27","mode":"sorust","issuer":"19d2790676f7d4fcc487367b99ef465d48481a7707bb6551b8092a03ada4748f","check":{"fee_grosz":800,"seller_grosz":9200}}
+PORTAL wdrozenia sorust OK
+PORTAL application sorust OK
+PORTAL szybkawycena sorust OK
+READ kuchnie-poznan korpus 149900 SVGDoc PASS
+READ cnc-lodz panel 42500 SVGDoc PASS
+READ cnc-lodz uchwyt 3900 SVGDoc PASS
+READ serwis-gdansk opony 24000 SVGDoc PASS
+HTTP34 PASS 3/3 stores 4/4 orders total=220300 fee=17624 PLN grosz
+PASS RELOAD_HTTP kuchnie-poznan 1 rated order
+PASS RELOAD_HTTP cnc-lodz 1 rated order
+PASS RELOAD_HTTP serwis-gdansk 1 rated order
+RECHECK35 PASS 3 sales settled=180000 gr 3 stores
+MONITOR36 {"ledgers":1,"orders":3,"unreadable":0,"open":0,"new":0,"queued":0}
+MONITOR36 PASS
+HTTP_UI36 PASS 4 pages 4 assets
+PASS SCOPE36 kuchnie-poznan customer 1 own order, other shops 2 reads empty, 2 writes denied
+PASS SCOPE36 cnc-lodz customer 1 own order, other shops 2 reads empty, 2 writes denied
+PASS SCOPE36 serwis-gdansk customer 1 own order, other shops 2 reads empty, 2 writes denied
+PASS BALANCE36 customer 3 shops gross=216400 fees=17312 seller=199088 gr
+PASS SCOPE36 kuchnie-poznan business 1 own order, other shops 2 reads empty, 2 writes denied
+PASS SCOPE36 cnc-lodz business 1 own order, other shops 2 reads empty, 2 writes denied
+PASS SCOPE36 serwis-gdansk business 1 own order, other shops 2 reads empty, 2 writes denied
+PASS BALANCE36 business 3 shops gross=216400 fees=17312 seller=199088 gr
+ISOLATION36 PASS
+PASS LOAD36 wl-kuchnie-poznan n=100 errors=0 p50_ms=29.260 p95_ms=44.083 p99_ms=91.618 max_ms=174.576
+PASS LOAD36 wl-cnc-lodz n=100 errors=0 p50_ms=28.974 p95_ms=40.232 p99_ms=58.090 max_ms=64.290
+PASS LOAD36 wl-serwis-gdansk n=100 errors=0 p50_ms=29.364 p95_ms=44.223 p99_ms=84.076 max_ms=155.924
+PASS LOAD36 all n=300 errors=0 p50_ms=29.260 p95_ms=44.223 p99_ms=84.076 max_ms=174.576
+LOAD36 PASS requests=300 concurrency=1 seconds=9.653 rate_rps=31.079
+Zweryfikowane dokumenty SVGDoc 16
+{"php":"8.4.27","mode":"sorust","issuer":"19d2790676f7d4fcc487367b99ef465d48481a7707bb6551b8092a03ada4748f","check":{"fee_grosz":800,"seller_grosz":9200}}
+COMPOSE36 PASS
+ Container dsllm36qa-1797802781-149-php-1  Stopping
+ Container dsllm36qa-1797802781-149-php-1  Stopped
+ Container dsllm36qa-1797802781-149-php-1  Removing
+ Container dsllm36qa-1797802781-149-php-1  Removed
+ Container dsllm36qa-1797802781-149-oqllm-1  Stopping
+ Container dsllm36qa-1797802781-149-fees-1  Stopping
+ Container dsllm36qa-1797802781-149-oqllm-1  Stopped
+ Container dsllm36qa-1797802781-149-oqllm-1  Removing
+ Container dsllm36qa-1797802781-149-oqllm-1  Removed
+ Container dsllm36qa-1797802781-149-nginx-1  Stopping
+ Container dsllm36qa-1797802781-149-fees-1  Stopped
+ Container dsllm36qa-1797802781-149-fees-1  Removing
+ Container dsllm36qa-1797802781-149-fees-1  Removed
+ Container dsllm36qa-1797802781-149-nginx-1  Stopped
+ Container dsllm36qa-1797802781-149-nginx-1  Removing
+ Container dsllm36qa-1797802781-149-nginx-1  Removed
+ Volume dsllm36qa-1797802781-149_sockets  Removing
+ Volume dsllm36qa-1797802781-149_orders  Removing
+ Volume dsllm36qa-1797802781-149_sockets  Removed
+ Volume dsllm36qa-1797802781-149_orders  Removed
+COMPOSE36_GUEST=0
+[   91.514064] reboot: Power down

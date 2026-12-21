@@ -1,0 +1,39 @@
+{
+    "schema": "dsllm.qa-linux/35",
+    "result": "PASS",
+    "log_sha256": "77016e1c745b94fe8c022ea223a1ec302ff8c7ccff60884a3caf91c5e8b378ad",
+    "test_only": true,
+    "vm": "QEMU Linux 512 MiB",
+    "plesk_panel_tested": false,
+    "live_providers": false,
+    "shops": {
+        "kuchnie-poznan": {
+            "mock_payment": "stripe",
+            "partner_grosz": 60000,
+            "additional_shop_fee_grosz": 11992,
+            "pwa_assets": 8,
+            "rating": 5
+        },
+        "cnc-lodz": {
+            "mock_payment": "payu",
+            "partner_grosz": 90000,
+            "additional_shop_fee_grosz": 3400,
+            "pwa_assets": 8,
+            "rating": 5
+        },
+        "serwis-gdansk": {
+            "mock_payment": "p24",
+            "partner_grosz": 30000,
+            "additional_shop_fee_grosz": 1920,
+            "pwa_assets": 8,
+            "rating": 5
+        }
+    },
+    "orders_grosz": {
+        "korpus": 149900,
+        "panel": 42500,
+        "uchwyt": 3900,
+        "opony": 24000
+    },
+    "orders_fee_grosz": 17624
+}

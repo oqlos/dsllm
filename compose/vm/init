@@ -1,0 +1,46 @@
+#!/bin/busybox sh
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin HOME=/root GOMAXPROCS=1
+# pivot_root requires a real mount as the guest root. Start in disposable tmpfs.
+if [ "$#" = 0 ];then
+ /bin/busybox mkdir /rootfs
+ /bin/busybox mount -t tmpfs -o size=520m tmpfs /rootfs || /bin/busybox poweroff -f
+ /bin/busybox tar -cf - bin sbin usr lib lib64 etc opt dev proc run root sys tmp var init php36.tar | /bin/busybox tar -xf - -C /rootfs
+ exec /bin/busybox switch_root /rootfs /init ready
+fi
+/bin/busybox --install -s /bin
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /dev/shm
+mount -t devpts -o mode=620,ptmxmode=666 devpts /dev/pts
+mount -t tmpfs -o mode=1777 tmpfs /dev/shm
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t cgroup2 none /sys/fs/cgroup
+mount -t tmpfs tmpfs /run
+mount -t tmpfs tmpfs /var
+mkdir -p /var/lib/docker /var/log /var/tmp /var/lib/containerd
+ln -s /run /var/run
+hostname dsllm36
+ip link set lo up
+chmod 1777 /tmp
+uname -sr
+ip addr show
+(
+ set -eu
+ cd /opt/dsllm/compose
+ docker --version
+ docker compose version
+ dockerd --data-root /var/lib/docker --bridge=none --iptables=false --ip6tables=false --ip-forward=false --ip-masq=false --storage-driver=vfs --log-level=error >/tmp/daemon.log 2>&1 &
+ daemon=$!
+ i=0
+ while [ ! -S /var/run/docker.sock ];do sleep 1; i=$((i+1)); kill -0 "$daemon";test "$i" -lt 100;done
+ echo "START Docker engine"
+ docker info --format 'Docker engine={{.ServerVersion}} storage={{.Driver}} cgroups={{.CgroupVersion}}'
+ docker import /php36.tar dsllm/php36:lab
+ rm /php36.tar
+ echo "START compose"
+ /bin/sh ./run.sh
+)
+status=$?
+if [ "$status" != 0 ]; then tail -n 8 /tmp/daemon.log|cut -c1-290; fi
+echo "COMPOSE36_GUEST=$status"
+poweroff -f

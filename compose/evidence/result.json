@@ -1,0 +1,145 @@
+{
+    "ok": true,
+    "log_sha256": "ae0b7ec76d0ea45dcca65090cc6d017eb54f4bddb7e5e39bb700b4a8df1c1124",
+    "manifest_sha256": "52455fc871bee01c6ee8c8f3a2ba41b32c84534c4db8f965bf87822b66a6d31e",
+    "manifest_files": 172,
+    "runtime": {
+        "kernel": "6.12.117+deb13-cloud-amd64",
+        "engine": "26.1.5+dfsg1",
+        "plugin": "2.26.1-4",
+        "php": "8.4.27",
+        "nginx": "1.26.3",
+        "archive_sha256": "89977dc93f820e92455724d90fdfc933df65494c911885338534243d663463e3",
+        "machine": "QEMU TCG amd64",
+        "network": "loopback only",
+        "fees": "sorust"
+    },
+    "providers": "mock",
+    "shops": {
+        "kuchnie-poznan": {
+            "mock_payment": "stripe",
+            "partner_gr": 60000,
+            "fee_gr": 11992,
+            "geometry_quote_gr": 9809,
+            "cohort_simulation": "expand",
+            "mesh_triangles": 540,
+            "mock_frames": 2,
+            "reads": {
+                "n": 100,
+                "errors": 0,
+                "ms": {
+                    "p50": 29.26,
+                    "p95": 44.083,
+                    "p99": 91.618,
+                    "max": 174.576
+                }
+            }
+        },
+        "cnc-lodz": {
+            "mock_payment": "payu",
+            "partner_gr": 90000,
+            "fee_gr": 3400,
+            "geometry_quote_gr": 6612,
+            "cohort_simulation": "revise",
+            "mesh_triangles": 324,
+            "mock_frames": 2,
+            "reads": {
+                "n": 100,
+                "errors": 0,
+                "ms": {
+                    "p50": 28.974,
+                    "p95": 40.232,
+                    "p99": 58.09,
+                    "max": 64.29
+                }
+            }
+        },
+        "serwis-gdansk": {
+            "mock_payment": "p24",
+            "partner_gr": 30000,
+            "fee_gr": 1920,
+            "geometry_quote_gr": 11923,
+            "cohort_simulation": "hold",
+            "mesh_triangles": 1196,
+            "mock_frames": 2,
+            "reads": {
+                "n": 100,
+                "errors": 0,
+                "ms": {
+                    "p50": 29.364,
+                    "p95": 44.223,
+                    "p99": 84.076,
+                    "max": 155.924
+                }
+            }
+        }
+    },
+    "p2_http": {
+        "pages": 4,
+        "assets": 4,
+        "mock_modalities": [
+            "text",
+            "vision",
+            "stt",
+            "tts"
+        ],
+        "job_cancellation": true
+    },
+    "runtime_services": [
+        "fees",
+        "nginx",
+        "oqllm",
+        "php"
+    ],
+    "validated_dev_config": {
+        "services": [
+            "fees",
+            "nginx",
+            "oqllm",
+            "php",
+            "worker"
+        ],
+        "loopback_ports": [
+            8411,
+            8412,
+            8413,
+            8414
+        ],
+        "config_ok": true
+    },
+    "settlement_monitor": {
+        "ledgers": 1,
+        "orders": 3,
+        "open": 0,
+        "pending": 0
+    },
+    "recovered": {
+        "basic_orders": 4,
+        "white_label_orders": 3,
+        "partner_settlements": 3,
+        "verified_svgdoc": 16
+    },
+    "isolation": {
+        "empty_foreign_order_lists": 12,
+        "foreign_writes_denied": 12
+    },
+    "white_label": {
+        "gross_gr": 216400,
+        "fees_gr": 17312,
+        "merchant_gr": 199088,
+        "partners_gr": 180000
+    },
+    "catalog_get": {
+        "n": 300,
+        "errors": 0,
+        "ms": {
+            "p50": 29.26,
+            "p95": 44.223,
+            "p99": 84.076,
+            "max": 174.576
+        },
+        "concurrency": 1,
+        "seconds": 9.653,
+        "requests_per_second": 31.079
+    }
+}

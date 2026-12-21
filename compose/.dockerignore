@@ -1,0 +1,6 @@
+**
+!Dockerfile
+!vm
+vm/*
+!vm/build.py
+

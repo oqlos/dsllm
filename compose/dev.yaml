@@ -1,0 +1,40 @@
+# Optional private loopback preview. Never bind public addresses.
+services:
+  nginx:
+    network_mode: bridge
+    environment:
+      LOOPBACK_PUBLISH: "1"
+    ports:
+      - "127.0.0.1:8411:8411"
+      - "127.0.0.1:8412:8412"
+      - "127.0.0.1:8413:8413"
+      - "127.0.0.1:8414:8414"
+  worker:
+    image: dsllm/php36:lab
+    pull_policy: never
+    network_mode: service:nginx
+    depends_on:
+      - php
+      - nginx
+      - oqllm
+    working_dir: /opt/dsllm34
+    user: "10001:10001"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PHPRC: /etc/php.ini
+      PATH: /bin
+      SW_PROFILE: demo
+      OQLLM_MODE: mock
+      OQLLM_MOCK_BASE: http://127.0.0.1:18636/api/v1
+      SW_DATA: /var/lib/dsllm34
+      DSLLM_SORUST_SOCKET: /run/dsllm34-fees.sock
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+    volumes:
+      - ../plesk:/opt/dsllm34:ro
+      - ./runtime:/lab:ro
+      - sockets:/run
+      - orders:/var/lib/dsllm34
+    command: ["/bin/sh", "/lab/worker.sh"]
