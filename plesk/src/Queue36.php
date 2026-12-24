@@ -32,9 +32,10 @@ final class Queue36 {
         $plan=Oqllm36::plan($slug,'vision',Pilot36::request('vision',$frame));
         Pilot36::check($plan['ok']===true,'Nie można zaplanować analizy kadru.');
         Pilot36::check(in_array($plan['mode'],['mock','live'],true),'Analiza obrazów jest wyłączona.',503);
-        return [$plan['mode'],self::micros($plan['request_cap_usd'])];
+        $usable=count(array_filter($plan['candidates'],static fn(array $c)=>$c['skip']===null));
+        return [$plan['mode'],self::micros($plan['request_cap_usd']),max(1,$usable)];
     }
-    /** Return a small scheduler entry and the isolated input document. */
+    /** Return a small scheduler entry, the isolated input document and the attempts to hold. */
     private static function prepare(array $b,string $slug):array {
         $p=self::policy();
         $kind=$b['kind']??null;
@@ -48,7 +49,7 @@ final class Queue36 {
             $raw=base64_decode($encoded,true);
             Pilot36::check(is_string($raw)&&$raw!==''&&base64_encode($raw)===$encoded,'Nieprawidłowe kodowanie pliku.');
             Pilot36::check(strlen($raw)<=$p['max_inputs_bytes'],'Plik przekracza limit.',413);
-            return [$meta+['format'=>$b['format']],['encoded'=>$encoded]];
+            return [$meta+['format'=>$b['format']],['encoded'=>$encoded],0];
         }
         Pilot36::check($kind==='video'&&!array_diff(array_keys($b),['kind','frames','duration','reference_mm','consent']),'Nieznany typ zadania lub parametr.');
         Pilot36::check(($b['consent']??null)===true,'Potwierdź zgodę na analizę kadrów.',403);
@@ -57,21 +58,21 @@ final class Queue36 {
         Pilot36::check((is_int($seconds)||is_float($seconds))&&is_finite($seconds)&&$seconds>0,'Podaj długość nagrania w sekundach.');
         Pilot36::check(is_array($frames)&&array_is_list($frames)&&count($frames)>=2&&count($frames)<=$p['max_frames'],'Sprawdź liczbę kadrów.');
         $ref=Pilot36::ref($b['reference_mm']??null);
-        $total=0;$mode=null;$cap=null;
+        $total=0;$mode=null;$cap=null;$attempts=0;
         foreach($frames as $uri){
             [$ext,$raw]=Pilot36::image($uri);
             Pilot36::check($ext==='jpeg'&&$uri==='data:image/jpeg;base64,'.base64_encode($raw),'Oczekiwano kadru JPEG.');
             $total+=strlen($raw);
             Pilot36::check($total<=$p['max_inputs_bytes'],'Kadry przekraczają limit.',413);
-            [$m,$c]=self::plan($slug,self::frame($uri,$ref));
-            $mode??=$m;$cap??=$c;
+            [$m,$c,$n]=self::plan($slug,self::frame($uri,$ref));
+            $mode??=$m;$cap??=$c;$attempts+=$n;
             Pilot36::check($mode===$m&&$cap===$c,'Konfiguracja analizy uległa zmianie.',409);
         }
         $count=count($frames);
         Pilot36::check($cap*$count<=self::micros((float)$p['max_job_usd']),'Zadanie przekracza limit kosztu.',422);
         $meta['steps']=$count;
         $meta['reserved_usd']=$cap*$count/1e6;
-        return [$meta+['duration'=>$seconds,'reference_mm'=>$ref,'mode'=>$mode,'frame_cap_micros'=>$cap],['frames'=>$frames]];
+        return [$meta+['duration'=>$seconds,'reference_mm'=>$ref,'mode'=>$mode,'frame_cap_micros'=>$cap],['frames'=>$frames],$attempts];
     }
     private static function visible(array $j):array {
         return array_intersect_key($j,array_flip(['id','kind','status','progress','reserved_usd','result','error','expires','mode']));
@@ -88,16 +89,24 @@ final class Queue36 {
             if(is_file($file)&&!unlink($file))fail(503,'Nie udało się usunąć załączników zadania.');
         }
     }
+    private static function releaseHold(array $j):void {
+        if(isset($j['hold']))Oqllm36::release($j['slug'],$j['mode'],$j['hold']);
+    }
     private static function finish(array &$j,string $status,?string $error=null):void {
+        self::releaseHold($j);
         $j['status']=$status;
         $j['error']=$error;
-        unset($j['lease'],$j['deadline'],$j['drafts']);
+        // The customer already paid for these frames. Keep them until the job expires.
+        if($error==='budget'&&!empty($j['drafts']))$j['result']=['duration'=>$j['duration'],'frames'=>$j['drafts'],
+            'missing'=>range($j['done'],$j['steps']-1),'production_approved'=>false];
+        unset($j['lease'],$j['deadline'],$j['drafts'],$j['hold']);
         self::removeInput($j['id']);
     }
     private static function sweep(array &$jobs,bool $orphans=false):void {
         $now=time();
         foreach($jobs as $id=>$row){
             if($row['expires']<=$now){
+                self::releaseHold($row);
                 self::removeInput($id);
                 unset($jobs[$id]);
             }elseif(isset($row['deadline'])&&$row['deadline']<=$now){
@@ -115,20 +124,28 @@ final class Queue36 {
     public static function route(string $method,string $op,array $b,string $slug,string $owner):array {
         Pilot36::slug($slug);
         if($op==='jobs'&&$method==='POST'){
-            [$meta,$input]=self::prepare($b,$slug);
-            return store_update(self::INDEX,static function(array &$jobs)use($meta,$input,$owner,$slug){
+            [$meta,$input,$attempts]=self::prepare($b,$slug);
+            $id=bin2hex(random_bytes(16));$hold=null;
+            try{return store_update(self::INDEX,static function(array &$jobs)use($meta,$input,$attempts,$owner,$slug,$id,&$hold){
                 self::sweep($jobs);
                 $p=self::policy();$pending=0;
                 foreach($jobs as $row){
                     if($row['owner']===$owner&&$row['slug']===$slug&&in_array($row['status'],self::ACTIVE,true))$pending++;
                 }
                 Pilot36::check($pending<$p['max_pending_per_customer'],'Zaczekaj na zakończenie jednego z zadań.',429);
-                $id=bin2hex(random_bytes(16));
+                if($meta['kind']==='video'){
+                    // Lock order is always registry, then ledger.
+                    $hold=Oqllm36::hold($slug,$meta['mode'],$id,$meta['frame_cap_micros']*$meta['steps'],$attempts);
+                    if(!$hold)fail(429,'Dzienny limit analiz jest wykorzystany lub zarezerwowany. Spróbuj później.','BUDGET_EXHAUSTED');
+                    $meta['hold']=$hold;
+                }
                 store_update(self::PREFIX.$id,static function(array &$payload)use($input){$payload=$input;});
                 $jobs[$id]=$meta+['id'=>$id,'slug'=>$slug,'owner'=>$owner,'status'=>'queued','progress'=>0,
                     'done'=>0,'result'=>null,'error'=>null,'expires'=>time()+$p['ttl_seconds']];
                 return self::visible($jobs[$id]);
-            });
+            });}catch(Throwable $e){
+                try{if($hold)Oqllm36::release($slug,$meta['mode'],$hold);}finally{throw $e;}
+            }
         }
         if($method==='GET'&&preg_match('~^jobs/([0-9a-f]{32})$~D',$op,$m))
             return self::visible(self::owned(store_read(self::INDEX),$m[1],$slug,$owner));
@@ -171,7 +188,7 @@ final class Queue36 {
         if($mode!==$j['mode']||$cap>$j['frame_cap_micros']||$j['steps']>$p['max_frames']||
             self::micros($j['reserved_usd'])>self::micros((float)$p['max_job_usd']))
             return ['error'=>'policy_changed'];
-        $res=Pilot36::parse($j['slug'],'vision',$b);
+        $res=Pilot36::parse($j['slug'],'vision',$b,$j['hold']??null);
         if(!$res['ok'])return ['error'=>$res['error']??'vision_failed'];
         return ['index'=>$j['done'],'model'=>$res['model'],'dsl'=>$res['data'],'reserved_usd'=>$res['reserved_usd']];
     }

@@ -86,3 +86,4 @@ $after=$w->api($url);
 must34($after['status']==='cancelled'&&$after['progress']===0&&$after['result']===null,'Porzucona odpowiedź');
 tick36('idle');
 echo "PASS two CLI workers, exclusive step lease, cancellation during OQLLM HTTP call, late result rejected\n";
+require __DIR__.'/budget.php';

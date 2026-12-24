@@ -51,11 +51,11 @@ final class Pilot36 {
         };
         return null;
     }
-    public static function parse(string $slug,string $task,array $b):array{
+    public static function parse(string $slug,string $task,array $b,?array $hold=null):array{
         self::check(in_array($task,['text','vision','stt','tts'],true),'Nieznana operacja.');
         self::check(($b['consent']??null)===true,'Potwierdź zgodę na analizę.',403);
         $input=self::request($task,$b);
-        return Oqllm36::run($slug,$task,$input,self::validator($task,$b));
+        return Oqllm36::run($slug,$task,$input,self::validator($task,$b),$hold);
     }
     public static function priced(string $slug,array $dsl):array{
         $cfg=self::slug($slug);
