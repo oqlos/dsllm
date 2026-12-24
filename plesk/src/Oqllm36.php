@@ -469,6 +469,18 @@ final class Oqllm36 {
             unset($s['holds'][$hold['id']]);
         });
     }
+    /**
+     * Return holds of today that no job owns. A crash between the ledger and the registry leaves them.
+     * Call it only under the registry lock: hold() runs under the same lock, so a missing job is final.
+     */
+    public static function releaseOrphans(array $jobs):void {
+        $day=gmdate('Y-m-d');
+        foreach(glob(DATA_ROOT.'/oqllm36/*/*/'.$day.'.svgdoc.svg')?:[] as $path){
+            [$mode,$tenant]=array_slice(explode('/',$path),-3,2);
+            foreach(store_read(self::ledger($mode,$tenant,$day))['holds']??[] as $id=>$_)
+                if(!isset($jobs[$id]))self::release($tenant,$mode,['id'=>(string)$id,'day'=>$day]);
+        }
+    }
     /** The lock never spans a network call. Keep the reservation on crashes, timeouts and unknown charges. */
     private static function reserve(string $key,array $p,string $model,int $cost,?array $hold):?string {
         return store_update($key,static function(array &$s)use($p,$model,$cost,$hold){

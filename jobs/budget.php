@@ -141,8 +141,25 @@ try{
     Oqllm36::release($slug,'mock',$hold);
     Queue36::once();
     must34(Queue36::once()['status']==='done'&&$delta($before)===[2000,2],'Zadanie sprzed aktualizacji');
+    // 8. A process killed during admission leaves no hold, input or temporary file after the next worker run.
+    // The registry is replaced with a rename, so the last possible moment to die is just before it.
+    $dieCode='store_update("p2queue/index",static function(array &$jobs){$id=bin2hex(random_bytes(16));'
+        .'Oqllm36::hold("'.$slug.'","mock",$id,2000,2);'
+        .'store_update("p2queue/input-".$id,static function(array &$p){$p=["frames"=>["x"]];});'
+        .'file_put_contents(state_path("p2queue/index").".".bin2hex(random_bytes(12)).".tmp","partial");'
+        .'echo "held";posix_kill(getmypid(),SIGKILL);});';
+    $room(4000);$who=$owner();$j=$submit($who);$before=$ledger(); // A live job must keep its own hold.
+    $child=proc_open([PHP_BINARY,'-r','require $argv[1];'.$dieCode,APP_ROOT.'/src/Core.php'],[['pipe','r'],['pipe','w'],['pipe','w']],$pipes);
+    fclose($pipes[0]);$said=stream_get_contents($pipes[1]);fclose($pipes[1]);fclose($pipes[2]);proc_close($child);
+    must34($said==='held'&&$delta($before)===[2000,2]&&count($ledger()['holds'])===2
+        &&count(glob(DATA_ROOT.'/p2queue/*.tmp'))===1,'Awaria pozostawia osieroconą rezerwację');
+    must34((static function()use($submit,$owner){try{$submit($owner());return false;}catch(ApiError $e){return $e->status===429;}})(),'Osierocona rezerwacja zajmuje budżet');
+    must34(Queue36::once()['progress']===50,'Zadanie działa dalej');
+    must34($delta($before)===[0,0]&&array_keys($ledger()['holds'])===[$j['id']]&&glob(DATA_ROOT.'/p2queue/*.tmp')===[]
+        &&count(glob(DATA_ROOT.'/p2queue/input-*.svgdoc.svg'))===1,'Zwrot tylko osieroconej rezerwacji');
+    must34(Queue36::once()['status']==='done'&&$delta($before)===[0,0]&&$ledger()['holds']===[],'Rozliczenie po awarii');
 }finally{
     putenv('OQLLM_POLICY_FILE');putenv('OQLLM_TEST_FAULT');
     foreach([$policyFile,DATA_ROOT.'/budget-body.json'] as $file)if(is_file($file))unlink($file);
 }
-echo "PASS job budget held at admission, refusal without traces, single release, kept frames, day boundary, two processes\n";
+echo "PASS job budget held at admission, refusal without traces, single release, kept frames, day boundary, two processes, crash during admission\n";
