@@ -120,6 +120,9 @@ final class Queue36 {
             if(preg_match('~^input-([a-f0-9]{32})\.svgdoc\.svg(?:\.lock)?$~D',basename($path),$m)
                 &&!isset($jobs[$m[1]]))self::removeInput($m[1]);
         }
+        // Every write here happens under the registry lock, so a temporary file belongs to a dead process.
+        foreach(glob(DATA_ROOT.'/p2queue/*.tmp')?:[] as $path)if(!unlink($path))fail(503,'Nie udało się usunąć pliku tymczasowego.');
+        Oqllm36::releaseOrphans($jobs);
     }
     public static function route(string $method,string $op,array $b,string $slug,string $owner):array {
         Pilot36::slug($slug);
