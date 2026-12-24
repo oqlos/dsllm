@@ -45,10 +45,10 @@ Przykładową strukturę wideo uzupełnij rzeczywistymi danymi JPEG, czasem nagr
 }
 ~~~
 
-Rezultat zawiera `id`, `kind`, `status`, `progress` w procentach, `reserved_usd`, `expires` w sekundach od epoki Unix, `result` oraz `error`. Dla wideo podawany jest też `mode`. `result.frames` po zakończeniu zawiera pozycje z indeksem od zera, identyfikatorem modelu, DSL i rezerwacją routera. `result` pozostaje `null` do poprawnego zakończenia całości.
+Rezultat zawiera `id`, `kind`, `status`, `progress` w procentach, `reserved_usd`, `expires` w sekundach od epoki Unix, `result` oraz `error`. Dla wideo podawany jest też `mode`. `result.frames` po zakończeniu zawiera pozycje z indeksem od zera, identyfikatorem modelu, DSL i rezerwacją routera. `result` pozostaje `null` do poprawnego zakończenia całości. Wyjątkiem jest błąd `budget` w zadaniu wideo z co najmniej jednym gotowym kadrem. Status to wtedy `failed`, `result.frames` zawiera gotowe kadry, a `result.missing` indeksy brakujących. Kadry pozostają dostępne do `expires`.
 
 - Ścieżka prawidłowa to `queued` → `running` → `done`. Błąd daje `failed`. Anulowanie daje `cancelled`. Próba anulowania zadania zakończonego sukcesem bądź błędem daje HTTP 409.
-- Użytkownik ma dostęp wyłącznie w ramach konta i wdrożenia ustalonych przez `Pilot36` po stronie serwera. Obcy lub wygasły identyfikator zwraca HTTP 404. Limit równoczesnych prac zwraca HTTP 429.
+- Użytkownik ma dostęp wyłącznie w ramach konta i wdrożenia ustalonych przez `Pilot36` po stronie serwera. Obcy lub wygasły identyfikator zwraca HTTP 404. Limit równoczesnych prac zwraca HTTP 429. Brak miejsca w dziennym budżecie zwraca HTTP 429 z kodem `BUDGET_EXHAUSTED`.
 - Zgoda jest wymagana dla analizy AI. Brak zgody daje 403. Wadliwe dane można odrzucić z 422 już na wejściu. Błędy odczytu struktury siatki są zapisywane podczas pracy workera.
 
 ## Budżet i przechowywanie
@@ -65,7 +65,7 @@ Wartości domyślne pochodzą z [p2-policy.json](../plesk/resources/p2-policy.js
 | `max_job_usd` | 0,18 USD na zadanie |
 | `vision.request_cap_usd` | 0,025 USD na kadr, 0,05–0,15 USD za 2–6 kadrów |
 
-`reserved_usd` na poziomie zadania opisuje konserwatywny pułap wydatku, liczony jako liczba kadrów razy limit żądania. Dla analizy CAD wynosi 0. Zastosowanie rzeczywistych modeli, rezerwacja w dziennym limicie, przełączenia po błędach i obsługa dostępnych danych kosztowych odbywają się w `Oqllm36` podczas wykonywania kroku. Przekroczenie budżetu przy tworzeniu blokuje zadanie. Zmiana trybu z mock na live lub podniesienie pułapu kadru między krokami kończy pracę z błędem `policy_changed`. Limity są lokalne i wymagają niezależnego limitu wydatków u operatora przed użyciem płatnych modeli.
+`reserved_usd` na poziomie zadania to kwota zarezerwowana przy przyjęciu, liczona jako liczba kadrów razy limit żądania. Dla analizy CAD wynosi 0. Cała kwota i największa możliwa liczba prób trafiają od razu do dziennej księgi `Oqllm36`, więc inne żądanie tego samego wdrożenia ich nie zajmie. Zadanie, dla którego brakuje miejsca, nie jest przyjmowane. Każda próba pobiera swój koszt z rezerwacji. Zakończenie, błąd, anulowanie i wygaśnięcie zwracają jeden raz tylko niewykorzystaną część. Próba bez informacji o koszcie pozostaje naliczona w całości. Zadanie rozlicza się w księdze dnia przyjęcia (UTC), także gdy kończy się po północy. Błąd `budget` w trakcie zadania jest nadal możliwy, gdy dostawca przekroczy zapowiedzianą cenę i księga zostanie zablokowana. Awaria między zapisem rezerwacji a zapisem rejestru może zająć budżet do końca doby. Zmiana trybu z mock na live lub podniesienie pułapu kadru między krokami kończy pracę z błędem `policy_changed`. Limity są lokalne i wymagają niezależnego limitu wydatków u operatora przed użyciem płatnych modeli.
 
 Rejestr pod `SW_DATA/p2queue/index.svgdoc.svg` i załączniki `input-*.svgdoc.svg` korzystają z podpisanych i szyfrowanych dokumentów `sealed`. Stany są zmieniane przez `store_update` z blokadą plikową. Pierwsze pobranie danych jest oddzielone od obliczeń i wywołań sieciowych. Anulowanie odrzuca spóźnioną odpowiedź, usuwa dane wejściowe i nie przywraca zadania. Już wysłane zapytanie może zostać rozliczone przez dostawcę. W razie przerwania procesu po 120 sekundach kolejna iteracja workera oznacza zadanie jako `worker_timeout`, bez automatycznego powtórzenia potencjalnie płatnego wywołania. 
 
@@ -75,7 +75,7 @@ Każdy stan końcowy usuwa dane wejściowe. Podczas tworzenia zadania i podczas 
 
 Z katalogu głównego paczki uruchom `bash dsllm/jobs/test.sh`. Wymaga PHP CLI 8.4 z dostępnymi `proc_open` i `PHP_BINARY`, modułów Pleska i wolnych lokalnych portów 8413, 8414 oraz 18636. Test stawia trzy serwery PHP w trybie demo, inicjuje prywatny tymczasowy wolumen i usuwa go po zakończeniu. Wysyła kadry po pętli lokalnej do mocka OQLLM. Dane zwracane przez mock są stałe. Test nie mierzy jakości rozpoznawania zdjęć ani opłat zewnętrznego operatora.
 
-[Wyniki testu izolowanego](check.log) obejmują 3 wdrożenia, uprawnienia, odrzucanie błędnych wejść, przetwarzanie OBJ i STL, dwa kroki wideo, budżet, zmianę konfiguracji, utratę procesu, retencję, dwie równoczesne instancje CLI oraz anulowanie w trakcie żądania HTTP. [e2e.php](e2e.php) wykonuje podzbiór testów w gotowym środowisku Compose z `SW_DATA`, `DSLLM_PLESK`, `OQLLM_MODE=mock` i zatrzymanym automatycznym konsumentem. Nie uruchamiaj testów na danych rzeczywistych.
+[Wyniki testu izolowanego](check.log) obejmują 3 wdrożenia, uprawnienia, odrzucanie błędnych wejść, przetwarzanie OBJ i STL, dwa kroki wideo, budżet, zmianę konfiguracji, utratę procesu, retencję, rezerwację budżetu, dwie równoczesne instancje CLI oraz anulowanie w trakcie żądania HTTP. [e2e.php](e2e.php) wykonuje podzbiór testów w gotowym środowisku Compose z `SW_DATA`, `DSLLM_PLESK`, `OQLLM_MODE=mock` i zatrzymanym automatycznym konsumentem. Nie uruchamiaj testów na danych rzeczywistych.
 
 ## Profil 300 zadań
 

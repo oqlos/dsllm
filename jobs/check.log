@@ -1,7 +1,8 @@
-kuchnie-poznan PASS OBJ + STL (540 triangles), AABB, video 0→50→100, consent, quota = 0.05 USD
-cnc-lodz PASS OBJ + STL (324 triangles), AABB, video 0→50→100, consent, quota = 0.05 USD
-serwis-gdansk PASS OBJ + STL (1196 triangles), AABB, video 0→50→100, consent, quota = 0.05 USD
+kuchnie-poznan PASS OBJ + STL (144 triangles), AABB, video 0→50→100, consent, quota = 0.05 USD
+cnc-lodz PASS OBJ + STL (144 triangles), AABB, video 0→50→100, consent, quota = 0.05 USD
+serwis-gdansk PASS OBJ + STL (144 triangles), AABB, video 0→50→100, consent, quota = 0.05 USD
 PASS dsllm/jobs 3/3 scope and cancellation
 PASS ACL per owner and deployment, pending limit, cancellation, round-robin, invalid meshes, ASCII STL, negative OBJ
 PASS ceiling changed, cost rejected, worker timeout, sealed SVGDoc, immediate input purge, TTL
 PASS two CLI workers, exclusive step lease, cancellation during OQLLM HTTP call, late result rejected
+PASS job budget held at admission, refusal without traces, single release, kept frames, day boundary, two processes

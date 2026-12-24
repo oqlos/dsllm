@@ -435,9 +435,51 @@ final class Oqllm36 {
             'unavailable','deadline','budget','cooldown','request_cap','no_confirmed_price','price'
         ],true)?$code:'internal';
     }
+    private static function ledger(string $mode,string $tenant,string $day):string {
+        self::need(in_array($mode,['mock','live'],true)&&preg_match('~^\d{4}-\d\d-\d\d$~D',$day)===1);
+        return 'oqllm36/'.$mode.'/'.$tenant.'/'.$day;
+    }
+    /**
+     * Take the whole envelope of a multi-step job from today's budget, or return null.
+     * The hold stays in the ledger of this day, also when a step runs after midnight.
+     */
+    public static function hold(string $tenant,string $mode,string $id,int $micros,int $attempts):?array {
+        self::tenant($tenant);
+        self::need(preg_match('~^[a-f0-9]{32}$~D',$id)===1&&$micros>0&&$attempts>0);
+        $p=self::policy();$day=gmdate('Y-m-d');
+        return store_update(self::ledger($mode,$tenant,$day),static function(array &$s)use($p,$id,$micros,$attempts,$day){
+            self::need(!isset($s['holds'][$id]));
+            if(($s['blocked']??false)||($s['attempts']??0)+$attempts>$p['daily_attempts']||
+                ($s['micro_usd']??0)+$micros>self::amount($p['daily_usd'],true))return null;
+            $s['micro_usd']=($s['micro_usd']??0)+$micros;
+            $s['attempts']=($s['attempts']??0)+$attempts;
+            $s['holds'][$id]=['micro_usd'=>$micros,'attempts'=>$attempts];
+            return ['id'=>$id,'day'=>$day];
+        });
+    }
+    /** Return only the unused part of a hold. A repeated call changes nothing. */
+    public static function release(string $tenant,string $mode,array $hold):void {
+        self::tenant($tenant);
+        store_update(self::ledger($mode,$tenant,$hold['day']),static function(array &$s)use($hold){
+            $left=$s['holds'][$hold['id']]??null;
+            if(!$left)return;
+            self::need($s['micro_usd']>=$left['micro_usd']&&$s['attempts']>=$left['attempts'],'budget');
+            $s['micro_usd']-=$left['micro_usd'];
+            $s['attempts']-=$left['attempts'];
+            unset($s['holds'][$hold['id']]);
+        });
+    }
     /** The lock never spans a network call. Keep the reservation on crashes, timeouts and unknown charges. */
-    private static function reserve(string $key,array $p,string $model,int $cost):?string {
-        return store_update($key,static function(array &$s)use($p,$model,$cost){
+    private static function reserve(string $key,array $p,string $model,int $cost,?array $hold):?string {
+        return store_update($key,static function(array &$s)use($p,$model,$cost,$hold){
+            if($hold){
+                // The totals already include the hold, so an attempt only moves its cost out of it.
+                $left=$s['holds'][$hold['id']]??null;
+                if(($s['blocked']??false)||!$left||$left['micro_usd']<$cost||$left['attempts']<1)return 'budget';
+                if(($s['cooldown'][$model]??0)>time())return 'cooldown';
+                $s['holds'][$hold['id']]=['micro_usd'=>$left['micro_usd']-$cost,'attempts'=>$left['attempts']-1];
+                return null;
+            }
             if(($s['blocked']??false)||($s['attempts']??0)>=$p['daily_attempts']||
                 ($s['micro_usd']??0)+$cost>self::amount($p['daily_usd'],true))return 'budget';
             if(($s['cooldown'][$model]??0)>time())return 'cooldown';
@@ -458,7 +500,7 @@ final class Oqllm36 {
             if($wait)$s['cooldown'][$model]=time()+$p['cooldown_s'];
         });
     }
-    public static function run(string $tenant,string $task,array $input,?callable $validate=null):array {
+    public static function run(string $tenant,string $task,array $input,?callable $validate=null,?array $hold=null):array {
         $mode=self::mode();$start=self::now();
         $result=['ok'=>false,'data'=>null,'model'=>null,'attempts'=>[],'reserved_usd'=>0,
             'charged_usd'=>null,'mode'=>$mode,'error'=>null];
@@ -483,10 +525,10 @@ final class Oqllm36 {
                     if(!isset($catalog[$id]))$reason='unavailable';
                     elseif(!self::priceOk($p['models'][$id],$catalog[$id]))$reason='price';
                 }
-                $key='oqllm36/'.$mode.'/'.$tenant.'/'.gmdate('Y-m-d');
+                $key=self::ledger($mode,$tenant,$hold['day']??gmdate('Y-m-d'));
                 if(!$reason){
                     self::need(self::now()<$deadline,'deadline');
-                    $reason=self::reserve($key,$p,$id,$cost);
+                    $reason=self::reserve($key,$p,$id,$cost,$hold);
                 }
                 if($reason){
                     $skip=$reason;
