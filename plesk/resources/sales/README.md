@@ -50,3 +50,12 @@ SW_CODE="$(php bin/console.php code)" node tests/sales-browser.cjs
 ```
 
 Test otwiera odrębne sesje partnera, firmy i operatora przy szerokości ekranu 420 pikseli. Oczekuje trzech komunikatów `PASS BROWSER SALES` z prowizjami 60 000, 90 000 i 30 000 groszy.
+
+## Ocena gotowości oferty
+Administrator wysyła `POST /api/p0/offers/{id}/review` z polami `facts` i `approved_revision`. Portal sam oblicza bieżącą rewizję oferty i zwraca decyzję według profilu offer-studio z wellmanifest/policy-dsl. Operacja niczego nie zapisuje, nie publikuje i nie pobiera pieniędzy.
+
+- Fakty `client_data_confirmed`, `staging_ready` i `capacity_confirmed` mają wartość `true`, `false` albo `null`. Wartość `null` oznacza brak informacji i daje `WAITING_INPUT`. Wartość `false` daje `BLOCKED`, gdy żadnej informacji nie brakuje.
+- `approved_revision` to rewizja zaakceptowana przez klienta albo `null`. Po zmianie ceny decyzja ma stan `REAPPROVAL_REQUIRED`, także gdy cena wróci do poprzedniej kwoty.
+- Fakty i zgodę podaje administrator. Portal sprawdza ich format, nie ich prawdziwość.
+
+Wersję profilu i jego sumę zawiera `src/OfferStudio.php`. Po zmianie profilu utwórz wzorce ponownie poleceniem `python3 tests/offer-studio-vectors.py <katalog policy-dsl> > tests/offer-studio.json` i uruchom `tests/offer-studio.php`.

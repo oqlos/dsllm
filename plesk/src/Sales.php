@@ -141,6 +141,12 @@ final class Sales
         return $v;
     }
 
+    /** Digest of what the customer approves. The version makes a price that returns to its old value a new revision. */
+    private static function offerRevision(array $o): string
+    {
+        return 'sha256:'.self::digest(self::subset($o,'id version buyer plan title description currency amount_minor net_minor terms_sha256'));
+    }
+
     private static function makeOffer(array &$db, array $a, array $b): array
     {
         self::authorize($a,['business'],'portal.orders portal.plans');
@@ -284,7 +290,7 @@ final class Sales
             self::check(is_string($b['id']) && is_bool($b['pdf'] ?? false),422);
             $op='confirm';
             $id=$b['id'];
-        } elseif (preg_match('~^/api/p0/(offers|contracts|invoices|commissions|accounting)/([a-f0-9]{32})(?:/(price|accept|refund|sign|issue|checkout|document|settle))?$~D',$p,$m)) {
+        } elseif (preg_match('~^/api/p0/(offers|contracts|invoices|commissions|accounting)/([a-f0-9]{32})(?:/(price|review|accept|refund|sign|issue|checkout|document|settle))?$~D',$p,$m)) {
             $op=$m[1].(isset($m[3])?'/'.$m[3]:'');
             $id=$m[2];
         } else fail(404,'Brak operacji.');
@@ -301,6 +307,12 @@ final class Sales
             ++$o['version'];
             self::event($db,$a['sub'],$id,'price',$o['amount_minor']);
             return self::offerView($o,$a);
+        }
+        if ($op==='offers/review') {
+            self::authorize($a,['admin'],'portal.settle');
+            self::fields($b,'facts approved_revision');
+            return OfferStudio::decide(['schema'=>'offer.studio/request/v1','offer_id'=>$id,
+                'current_revision'=>self::offerRevision($o)]+$b);
         }
         return match($op) {
             'offers/accept','contracts/sign','confirm','invoices/issue','accounting'=>self::documents($db,$o,$a,$op,$b),
