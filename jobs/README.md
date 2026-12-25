@@ -45,6 +45,8 @@ Przykładową strukturę wideo uzupełnij rzeczywistymi danymi JPEG, czasem nagr
 }
 ~~~
 
+Pole `request_key` jest opcjonalne i ma 64 znaki szesnastkowe. Powtórzone żądanie z tym samym numerem i tymi samymi danymi zwraca istniejące zadanie, także zakończone lub anulowane, i nie rezerwuje kwoty ponownie. Te same numery z innymi danymi dają HTTP 409. Numer obowiązuje do wygaśnięcia zadania. Żądanie z formularza Interaction Form tworzy `queue36_request` z [interaction_form_adapter.py](../core/dsllm/interaction_form_adapter.py).
+
 Rezultat zawiera `id`, `kind`, `status`, `progress` w procentach, `reserved_usd`, `expires` w sekundach od epoki Unix, `result` oraz `error`. Dla wideo podawany jest też `mode`. `result.frames` po zakończeniu zawiera pozycje z indeksem od zera, identyfikatorem modelu, DSL i rezerwacją routera. `result` pozostaje `null` do poprawnego zakończenia całości. Wyjątkiem jest błąd `budget` w zadaniu wideo z co najmniej jednym gotowym kadrem. Status to wtedy `failed`, `result.frames` zawiera gotowe kadry, a `result.missing` indeksy brakujących. Kadry pozostają dostępne do `expires`.
 
 - Ścieżka prawidłowa to `queued` → `running` → `done`. Błąd daje `failed`. Anulowanie daje `cancelled`. Próba anulowania zadania zakończonego sukcesem bądź błędem daje HTTP 409.
@@ -76,6 +78,8 @@ Każdy stan końcowy usuwa dane wejściowe. Podczas tworzenia zadania i podczas 
 Z katalogu głównego paczki uruchom `bash dsllm/jobs/test.sh`. Wymaga PHP CLI 8.4 z dostępnymi `proc_open` i `PHP_BINARY`, modułów Pleska i wolnych lokalnych portów 8413, 8414 oraz 18636. Test stawia trzy serwery PHP w trybie demo, inicjuje prywatny tymczasowy wolumen i usuwa go po zakończeniu. Wysyła kadry po pętli lokalnej do mocka OQLLM. Dane zwracane przez mock są stałe. Test nie mierzy jakości rozpoznawania zdjęć ani opłat zewnętrznego operatora.
 
 [Wyniki testu izolowanego](check.log) obejmują 3 wdrożenia, uprawnienia, odrzucanie błędnych wejść, przetwarzanie OBJ i STL, dwa kroki wideo, budżet, zmianę konfiguracji, utratę procesu, retencję, rezerwację budżetu, dwie równoczesne instancje CLI oraz anulowanie w trakcie żądania HTTP. [e2e.php](e2e.php) wykonuje podzbiór testów w gotowym środowisku Compose z `SW_DATA`, `DSLLM_PLESK`, `OQLLM_MODE=mock` i zatrzymanym automatycznym konsumentem. Nie uruchamiaj testów na danych rzeczywistych.
+
+`bash dsllm/jobs/test.sh frames` wymaga też Pythona 3. Buduje żądania z 2–6 kadrami w adapterze Interaction Form, wysyła je do tej samej kolejki i sprawdza wynik Geometry DSL, brakujące wymiary oraz jednokrotną rezerwację.
 
 ## Profil 300 zadań
 

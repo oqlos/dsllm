@@ -14,6 +14,7 @@ from dsllm.interaction_form_adapter import (  # noqa: E402
     MAX_INPUTS_BYTES,
     TARGET_QUEUE_CONTRACT,
     adapt_interaction_form_to_queue36,
+    queue36_request,
     reconcile_queue36_charge,
 )
 
@@ -98,6 +99,20 @@ def main() -> None:
         "charged_delta_usd_micros": 0,
         "total_charged_usd_micros": 250_000,
     }
+
+    # The request body for the queue; jobs/frames.php sends it to the real PHP worker.
+    jpeg = b"\xff\xd8\xff" + b"x" * 1021
+    body = queue36_request(sub_min, [jpeg, jpeg], 4)
+    assert set(body) == {"kind", "frames", "duration", "reference_mm", "consent", "request_key"}
+    assert (body["kind"], body["reference_mm"], body["request_key"]) == ("video", 100.0, sub_min["idempotency_key"])
+    _expect_error(lambda: queue36_request(sub_min, [jpeg], 4), "one image is required")
+    _expect_error(lambda: queue36_request(sub_min, [jpeg, b"png" + jpeg], 4), "must be a JPEG")
+    _expect_error(lambda: queue36_request(sub_min, [jpeg, jpeg + b"x"], 4), "declared size")
+    _expect_error(lambda: queue36_request(sub_min, [jpeg, jpeg], 0), "duration_s")
+    mixed = _frames(2)
+    mixed[1]["reference_mm"] = 200.0
+    other = adapt_interaction_form_to_queue36(pinned_revision="40f611d", customer_id="c", frames=mixed, geometry={})
+    _expect_error(lambda: queue36_request(other, [jpeg, jpeg], 4), "one reference_mm")
 
     print("PASS oqlos/dsllm Interaction Form Queue36 adapter (D-03) verified")
 

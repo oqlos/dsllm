@@ -51,6 +51,10 @@ final class Queue36 {
             Pilot36::check(strlen($raw)<=$p['max_inputs_bytes'],'Plik przekracza limit.',413);
             return [$meta+['format'=>$b['format']],['encoded'=>$encoded],0];
         }
+        $key=$b['request_key']??null;
+        Pilot36::check($key===null||(is_string($key)&&preg_match('/^[0-9a-f]{64}$/D',$key)===1),'Niepoprawny numer żądania.');
+        unset($b['request_key']);
+        if($key!==null)$meta+=['request_key'=>$key,'request_sha'=>hash('sha256',json_data($b))];
         Pilot36::check($kind==='video'&&!array_diff(array_keys($b),['kind','frames','duration','reference_mm','consent']),'Nieznany typ zadania lub parametr.');
         Pilot36::check(($b['consent']??null)===true,'Potwierdź zgodę na analizę kadrów.',403);
         $frames=$b['frames']??null;
@@ -131,6 +135,12 @@ final class Queue36 {
             $id=bin2hex(random_bytes(16));$hold=null;
             try{return store_update(self::INDEX,static function(array &$jobs)use($meta,$input,$attempts,$owner,$slug,$id,&$hold){
                 self::sweep($jobs);
+                // A repeated request returns its job, also a finished one, and never reserves money again.
+                foreach(isset($meta['request_key'])?$jobs:[] as $row){
+                    if($row['owner']!==$owner||$row['slug']!==$slug||($row['request_key']??null)!==$meta['request_key'])continue;
+                    Pilot36::check(hash_equals($row['request_sha'],$meta['request_sha']),'Ten numer dotyczy innych danych.',409);
+                    return self::visible($row);
+                }
                 $p=self::policy();$pending=0;
                 foreach($jobs as $row){
                     if($row['owner']===$owner&&$row['slug']===$slug&&in_array($row['status'],self::ACTIVE,true))$pending++;
