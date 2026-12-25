@@ -23,6 +23,7 @@ for pid in "${workers[@]}"; do kill -0 "$pid"; done
 case "${1:-check}" in
   check) script=check.php ;;
   load) script=load.php ;;
+  frames) script=frames.php ;;
   *) exit 2 ;;
 esac
 php "$script" || { tail -n 16 "$base"/*.log; exit 1; }

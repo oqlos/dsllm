@@ -2,7 +2,7 @@
 declare(strict_types=1);
 /** Unprivileged, offline, manifest-pinned release installer for the four private pilot hosts. */
 final class Installer35 {
-    private const SHA='2273323c01ecdd6226c66885769b1e76fc7746ac343acc0d89e6818a5758671e';
+    private const SHA='004f9e0cc495ef062dfef7b91d046259a853f8ef2af5369b5bfb72ea15a0da6d';
     private const KEYS=['WDROZENIA','APPLICATION','SZYBKAWYCENA','PERSONAUTH'];
     private const LOOP=['http://127.0.0.1:8411','http://127.0.0.1:8412','http://127.0.0.1:8413','http://127.0.0.1:8414'];
     private string $src,$base,$action;

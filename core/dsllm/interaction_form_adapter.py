@@ -7,6 +7,7 @@ consent == True, reference_mm > 0, explicit missing dimensions, idempotent billi
 
 from __future__ import annotations
 
+import base64
 import math
 from typing import Any, Mapping, Sequence
 
@@ -108,6 +109,36 @@ def adapt_interaction_form_to_queue36(
         "idempotency_key": idempotency_key,
         "creates_second_queue": False,
         "geometry_complete": len(missing_dimensions) == 0,
+    }
+
+
+def queue36_request(submission: Mapping[str, Any], images: Sequence[bytes], duration_s: float) -> dict[str, Any]:
+    """Return the body for ``POST /api/p2/{slug}/jobs`` from a submission and its JPEG files.
+
+    Queue36 analyses one part, so all frames must share one reference width. Dimensions stay in the submission:
+    the queue proposes them from the images and does not accept them as input. ``request_key`` makes a repeated
+    request return the same job, so the frames are not charged twice.
+    """
+    frames = submission["frames"]
+    if len(images) != len(frames):
+        raise ValueError("one image is required for each frame")
+    for idx, (frame, image) in enumerate(zip(frames, images)):
+        if not isinstance(image, bytes) or not image.startswith(b"\xff\xd8\xff"):
+            raise ValueError(f"image[{idx}] must be a JPEG file")
+        if len(image) != frame["size_bytes"]:
+            raise ValueError(f"image[{idx}] does not have the declared size")
+    references = {frame["reference_mm"] for frame in frames}
+    if len(references) != 1:
+        raise ValueError("Queue36 accepts one reference_mm for all frames")
+    if isinstance(duration_s, bool) or not isinstance(duration_s, (int, float)) or not math.isfinite(duration_s) or duration_s <= 0:
+        raise ValueError("duration_s must be positive")
+    return {
+        "kind": "video",
+        "frames": ["data:image/jpeg;base64," + base64.b64encode(image).decode("ascii") for image in images],
+        "duration": duration_s,
+        "reference_mm": references.pop(),
+        "consent": True,
+        "request_key": submission["idempotency_key"],
     }
 
 
