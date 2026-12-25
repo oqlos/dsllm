@@ -25,7 +25,7 @@ open34(){
  done
  echo 'Nie udało się uruchomić portali. Sprawdź PHP i porty 8411–8414.' >&2;return 1
 }
-for case34 in identity legacy commerce projects sales studio34;do
+for case34 in identity legacy commerce projects sales offer-studio studio34;do
  php -d memory_limit=512M "tests/$case34.php"
 done
 export SW_DATA="$run/orders";open34
