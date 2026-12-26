@@ -3,7 +3,7 @@
   "schema": "wellmanifest.docs/document/v1",
   "id": "svgdoc-compatibility",
   "kind": "information",
-  "version": 1,
+  "version": 2,
   "title": "Zgodność DSLLM z SVGDoc i HI",
   "status": "implemented",
   "owner": "oqlos/dsllm",
@@ -35,7 +35,7 @@ Ta strona mówi, które dokumenty otwierają się zarówno w DSLLM, jak i w SVGD
 | Projekt | Rewizja | Licencja | Czyta `svgdoc.collection/1` |
 | --- | --- | --- | --- |
 | `oqlos/dsllm` | `5565d609` | Apache-2.0 | tak |
-| SVGDoc Studio | archiwum `SVGDoc-Workspace-0.25.0.zip` | nieokreślona, archiwum podaje tylko licencje części dołączonych | tak |
+| SVGDoc Studio | archiwum `SVGDoc-Workspace-0.25.0.zip` | Apache-2.0 dla kodu własnego; części dołączone mają własne licencje | tak |
 | `heyasa/ecosystem-hi` | `1baa9fb3` | brak | nie, repozytorium nie ma jeszcze schematu ani kodu |
 
 <!-- docs:section evidence -->
@@ -67,5 +67,5 @@ Test nie obejmuje dokumentów z hasłem ani dużych wydań offline (`distributio
 <!-- docs:section next_actions -->
 ## Dalsze kroki
 
-- Właściciel SVGDoc powinien podać licencję własnego kodu.
+- Archiwum 0.25.0 nie ma jeszcze pliku licencji. Następne wydanie SVGDoc powinno zawierać tekst Apache-2.0.
 - Gdy `heyasa/ecosystem-hi` dostanie schemat, dodaj jego czytnik do testu.
