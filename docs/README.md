@@ -7,5 +7,5 @@
 - [Instalator prywatny 35](../plesk-installer/README.md)
 - [Weryfikacja w maszynie QEMU Linux](../qa-linux/README.md)
 - [Testy czytnika SVGDoc](../interaction/tests34/README.md)
-- [Zgodność z SVGDoc i HI](ZGODNOSC-SVGDOC.md)
+- [Zgodność z SVGDoc i HI](information/svgdoc-compatibility.md)
 - [Katalog błędów](README.md) / [errors/README.md](../errors/README.md)
