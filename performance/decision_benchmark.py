@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 import platform
+import re
 import subprocess
 import sys
 import time
@@ -106,6 +107,37 @@ class Embedder:
         return sorted(scored, reverse=True)
 
 
+def chat_template(source):
+    from jinja2.sandbox import ImmutableSandboxedEnvironment
+
+    def refuse(message):
+        raise ValueError(message)
+
+    environment = ImmutableSandboxedEnvironment(trim_blocks=True, lstrip_blocks=True)
+    environment.globals["raise_exception"] = refuse
+    return environment.from_string(source)
+
+
+def tool_prompt(template, prompt, operations, gemma, bos=""):
+    """Prompt in the model's own format, and the operation behind each tool name."""
+    rows = [(re.sub(r"[^A-Za-z0-9_]+", "_", o["id"]), o["id"], o["description"]) for o in operations]
+    names = {name: choice for name, choice, _text in rows}
+    if len(names) != len(rows):
+        raise ValueError("operation ids give the same tool name")
+    rows.append((NONE, None, "Use when no other function clearly fits, the request is unclear, "
+                             "forbidden or about something else."))
+    names[NONE] = None
+    tools = [{"type": "function", "function": {
+        "name": name, "description": text,
+        "parameters": {"type": "object", "properties": {}, "required": []}}} for name, _id, text in rows]
+    system = {"role": "developer" if gemma else "system",
+              "content": "You are a model that can do function calling with the following functions"
+              if gemma else "Choose exactly one function for the user's request."}
+    return template.render(
+        messages=[system, {"role": "user", "content": prompt}], tools=tools,
+        add_generation_prompt=True, enable_thinking=False, bos_token=bos), names
+
+
 class ToolModel:
     """Greedy choice of one declared tool, limited to the names in the request.
 
@@ -116,7 +148,6 @@ class ToolModel:
     def __init__(self, path, threads):
         import llama_cpp
         import numpy
-        from jinja2.sandbox import ImmutableSandboxedEnvironment
 
         self.np, self.lib = numpy, llama_cpp
         self.llm = llama_cpp.Llama(
@@ -124,14 +155,8 @@ class ToolModel:
             n_gpu_layers=0, swa_full=True, verbose=False, seed=1)
         self.opening = '<tool_call>\n{"name": "' if "Qwen" in path.name else "<start_function_call>call:"
         self.closing = '"' if "Qwen" in path.name else "{"
-        environment = ImmutableSandboxedEnvironment(trim_blocks=True, lstrip_blocks=True)
-        environment.globals["raise_exception"] = self._refuse
-        self.template = environment.from_string(self.llm.metadata["tokenizer.chat_template"])
+        self.template = chat_template(self.llm.metadata["tokenizer.chat_template"])
         self.past = []
-
-    @staticmethod
-    def _refuse(message):
-        raise ValueError(message)
 
     def tokens(self, text):
         return self.llm.tokenize(text.encode(), add_bos=False, special=True)
@@ -146,21 +171,9 @@ class ToolModel:
         self.past = list(tokens)
 
     def choose(self, prompt, operations):
-        names = {o["id"].replace(".", "_"): o["id"] for o in operations}
-        rows = [(n, next(o["description"] for o in operations if o["id"] == i)) for n, i in names.items()]
-        rows.append((NONE, "Use when no other function clearly fits, the request is unclear, "
-                           "forbidden or about something else."))
-        names[NONE] = None
-        tools = [{"type": "function", "function": {
-            "name": name, "description": text,
-            "parameters": {"type": "object", "properties": {}, "required": []}}} for name, text in rows]
-        system = {"role": "developer" if self.closing == "{" else "system",
-                  "content": "You are a model that can do function calling with the following functions"
-                  if self.closing == "{" else "Choose exactly one function for the user's request."}
-        text = self.template.render(
-            messages=[system, {"role": "user", "content": prompt}], tools=tools,
-            add_generation_prompt=True, enable_thinking=False,
-            bos_token=self.llm._model.token_get_text(self.llm.token_bos()) if self.closing == "{" else "")
+        gemma = self.closing == "{"
+        bos = self.llm._model.token_get_text(self.llm.token_bos()) if gemma else ""
+        text, names = tool_prompt(self.template, prompt, operations, gemma, bos)
         path = self.tokens(text + self.opening)
         left = {name: self.tokens(text + self.opening + name + self.closing) for name in names}
         depth = min(len(path), *(self._common(path, full) for full in left.values()))
