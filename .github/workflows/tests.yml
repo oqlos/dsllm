@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: pip install .
+      # The comparison with the SVGDoc examples needs a private archive and reports that it did not run.
+      - run: |
+          failed=0
+          for test in core/tests/test_*.py; do
+            python "$test" || { echo "::error file=$test::failed"; failed=1; }
+          done
+          exit $failed
