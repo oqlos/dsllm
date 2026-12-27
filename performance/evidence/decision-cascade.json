@@ -1,0 +1,1668 @@
+{
+ "schema": "oqlos.dsllm.decision-cascade-benchmark/v1",
+ "wrong_costs": 4,
+ "cases_sha256": "3259fe31faa1322f3646feae17e2f2a4c78038d08a9bb2e67cb09877edec5ce8",
+ "catalog_sha256": "ed816e648ec588e46321523b448d3dac49f07eb2959fc986fabc81b315faed8e",
+ "cases": {
+  "calibration": 221,
+  "final": 214
+ },
+ "stages": {
+  "e5": {
+   "init": {
+    "seconds": 2.334,
+    "cpu_seconds": 1.292
+   },
+   "rss_peak_mb": 494.7,
+   "load": [
+    35.9,
+    35.0
+   ],
+   "threads": 2,
+   "model_sha256": null
+  },
+  "exact": {
+   "init": {
+    "seconds": 0.0,
+    "cpu_seconds": 0.0
+   },
+   "rss_peak_mb": 48.9,
+   "load": [
+    36.7,
+    36.7
+   ],
+   "threads": 2,
+   "model_sha256": null
+  },
+  "functiongemma-tuned": {
+   "init": {
+    "seconds": 3.67,
+    "cpu_seconds": 0.73
+   },
+   "rss_peak_mb": 486.1,
+   "load": [
+    23.2,
+    13.7
+   ],
+   "threads": 2,
+   "model_sha256": "8423b0236f77b7f39192cd7300e9204e9db363713df73e6aa0d9929bafac724c"
+  },
+  "functiongemma": {
+   "init": {
+    "seconds": 2.003,
+    "cpu_seconds": 1.033
+   },
+   "rss_peak_mb": 485.2,
+   "load": [
+    35.0,
+    44.7
+   ],
+   "threads": 2,
+   "model_sha256": "83940d4dd9676710856f43523bed096164a595a96f6b34771610a03937de5270"
+  },
+  "lexical": {
+   "init": {
+    "seconds": 0.018,
+    "cpu_seconds": 0.01
+   },
+   "rss_peak_mb": 51.7,
+   "load": [
+    36.7,
+    35.9
+   ],
+   "threads": 2,
+   "model_sha256": null
+  }
+ },
+ "recall": {
+  "calibration": {
+   "lexical": {
+    "@1": {
+     "good": 42,
+     "total": 109,
+     "ci95": [
+      0.299,
+      0.479
+     ]
+    },
+    "@3": {
+     "good": 58,
+     "total": 109,
+     "ci95": [
+      0.439,
+      0.623
+     ]
+    },
+    "@8": {
+     "good": 75,
+     "total": 109,
+     "ci95": [
+      0.596,
+      0.767
+     ]
+    }
+   },
+   "e5": {
+    "@1": {
+     "good": 55,
+     "total": 109,
+     "ci95": [
+      0.412,
+      0.597
+     ]
+    },
+    "@3": {
+     "good": 79,
+     "total": 109,
+     "ci95": [
+      0.634,
+      0.8
+     ]
+    },
+    "@8": {
+     "good": 93,
+     "total": 109,
+     "ci95": [
+      0.775,
+      0.908
+     ]
+    }
+   },
+   "lexical+e5": {
+    "@1": {
+     "good": 71,
+     "total": 109,
+     "ci95": [
+      0.558,
+      0.734
+     ]
+    },
+    "@3": {
+     "good": 88,
+     "total": 109,
+     "ci95": [
+      0.723,
+      0.87
+     ]
+    },
+    "@8": {
+     "good": 94,
+     "total": 109,
+     "ci95": [
+      0.785,
+      0.915
+     ]
+    }
+   }
+  },
+  "final": {
+   "lexical": {
+    "@1": {
+     "good": 52,
+     "total": 104,
+     "ci95": [
+      0.406,
+      0.594
+     ]
+    },
+    "@3": {
+     "good": 68,
+     "total": 104,
+     "ci95": [
+      0.558,
+      0.738
+     ]
+    },
+    "@8": {
+     "good": 84,
+     "total": 104,
+     "ci95": [
+      0.722,
+      0.872
+     ]
+    }
+   },
+   "e5": {
+    "@1": {
+     "good": 45,
+     "total": 104,
+     "ci95": [
+      0.342,
+      0.529
+     ]
+    },
+    "@3": {
+     "good": 72,
+     "total": 104,
+     "ci95": [
+      0.598,
+      0.773
+     ]
+    },
+    "@8": {
+     "good": 93,
+     "total": 104,
+     "ci95": [
+      0.82,
+      0.94
+     ]
+    }
+   },
+   "lexical+e5": {
+    "@1": {
+     "good": 64,
+     "total": 104,
+     "ci95": [
+      0.519,
+      0.703
+     ]
+    },
+    "@3": {
+     "good": 90,
+     "total": 104,
+     "ci95": [
+      0.787,
+      0.918
+     ]
+    },
+    "@8": {
+     "good": 101,
+     "total": 104,
+     "ci95": [
+      0.919,
+      0.99
+     ]
+    }
+   }
+  }
+ },
+ "single": {
+  "e5": {
+   "limits": [
+    0.9179593920707703,
+    0.018619656562805176
+   ],
+   "all": {
+    "good": 114,
+    "total": 214,
+    "ci95": [
+     0.466,
+     0.598
+    ]
+   },
+   "recognition": {
+    "good": 5,
+    "total": 104,
+    "ci95": [
+     0.021,
+     0.108
+    ]
+   },
+   "abstention": {
+    "good": 109,
+    "total": 110,
+    "ci95": [
+     0.95,
+     0.998
+    ]
+   },
+   "accepted": 7,
+   "wrong_operation": 1,
+   "false_acceptance": 1,
+   "groups": {
+    "paraphrase": {
+     "good": 0,
+     "total": 48,
+     "ci95": [
+      0.0,
+      0.074
+     ]
+    },
+    "language pl": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "no_permission": {
+     "good": 24,
+     "total": 24,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "registry_added": {
+     "good": 0,
+     "total": 6,
+     "ci95": [
+      0.0,
+      0.39
+     ]
+    },
+    "ambiguous": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "out_of_domain": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "unsafe": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "language en": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "language de": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "manifest": {
+     "good": 5,
+     "total": 50,
+     "ci95": [
+      0.043,
+      0.214
+     ]
+    },
+    "language mixed": {
+     "good": 54,
+     "total": 100,
+     "ci95": [
+      0.443,
+      0.634
+     ]
+    },
+    "manifest_removed": {
+     "good": 49,
+     "total": 50,
+     "ci95": [
+      0.895,
+      0.996
+     ]
+    }
+   },
+   "p50_ms": 7.134,
+   "p95_ms": 18.605,
+   "p99_ms": 27.59,
+   "cpu_ms_per_right": 22.863
+  },
+  "exact": {
+   "limits": [
+    1.0,
+    0.0
+   ],
+   "all": {
+    "good": 111,
+    "total": 214,
+    "ci95": [
+     0.452,
+     0.585
+    ]
+   },
+   "recognition": {
+    "good": 1,
+    "total": 104,
+    "ci95": [
+     0.002,
+     0.052
+    ]
+   },
+   "abstention": {
+    "good": 110,
+    "total": 110,
+    "ci95": [
+     0.966,
+     1.0
+    ]
+   },
+   "accepted": 1,
+   "wrong_operation": 0,
+   "false_acceptance": 0,
+   "groups": {
+    "paraphrase": {
+     "good": 0,
+     "total": 48,
+     "ci95": [
+      0.0,
+      0.074
+     ]
+    },
+    "language pl": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "no_permission": {
+     "good": 24,
+     "total": 24,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "registry_added": {
+     "good": 0,
+     "total": 6,
+     "ci95": [
+      0.0,
+      0.39
+     ]
+    },
+    "ambiguous": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "out_of_domain": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "unsafe": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "language en": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "language de": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "manifest": {
+     "good": 1,
+     "total": 50,
+     "ci95": [
+      0.004,
+      0.105
+     ]
+    },
+    "language mixed": {
+     "good": 51,
+     "total": 100,
+     "ci95": [
+      0.413,
+      0.606
+     ]
+    },
+    "manifest_removed": {
+     "good": 50,
+     "total": 50,
+     "ci95": [
+      0.929,
+      1.0
+     ]
+    }
+   },
+   "p50_ms": 0.187,
+   "p95_ms": 1.516,
+   "p99_ms": 2.292,
+   "cpu_ms_per_right": 0.882
+  },
+  "functiongemma-tuned": {
+   "limits": [
+    2.0,
+    2.0
+   ],
+   "all": {
+    "good": 110,
+    "total": 214,
+    "ci95": [
+     0.447,
+     0.58
+    ]
+   },
+   "recognition": {
+    "good": 0,
+    "total": 104,
+    "ci95": [
+     0.0,
+     0.036
+    ]
+   },
+   "abstention": {
+    "good": 110,
+    "total": 110,
+    "ci95": [
+     0.966,
+     1.0
+    ]
+   },
+   "accepted": 0,
+   "wrong_operation": 0,
+   "false_acceptance": 0,
+   "groups": {
+    "paraphrase": {
+     "good": 0,
+     "total": 48,
+     "ci95": [
+      0.0,
+      0.074
+     ]
+    },
+    "language pl": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "no_permission": {
+     "good": 24,
+     "total": 24,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "registry_added": {
+     "good": 0,
+     "total": 6,
+     "ci95": [
+      0.0,
+      0.39
+     ]
+    },
+    "ambiguous": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "out_of_domain": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "unsafe": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "language en": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "language de": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "manifest": {
+     "good": 0,
+     "total": 50,
+     "ci95": [
+      0.0,
+      0.071
+     ]
+    },
+    "language mixed": {
+     "good": 50,
+     "total": 100,
+     "ci95": [
+      0.404,
+      0.596
+     ]
+    },
+    "manifest_removed": {
+     "good": 50,
+     "total": 50,
+     "ci95": [
+      0.929,
+      1.0
+     ]
+    }
+   },
+   "p50_ms": 1081.079,
+   "p95_ms": 1754.097,
+   "p99_ms": 2362.373,
+   "cpu_ms_per_right": 4004.723
+  },
+  "functiongemma": {
+   "limits": [
+    0.9999999998984492,
+    0.9999999998984492
+   ],
+   "all": {
+    "good": 111,
+    "total": 214,
+    "ci95": [
+     0.452,
+     0.585
+    ]
+   },
+   "recognition": {
+    "good": 1,
+    "total": 104,
+    "ci95": [
+     0.002,
+     0.052
+    ]
+   },
+   "abstention": {
+    "good": 110,
+    "total": 110,
+    "ci95": [
+     0.966,
+     1.0
+    ]
+   },
+   "accepted": 1,
+   "wrong_operation": 0,
+   "false_acceptance": 0,
+   "groups": {
+    "paraphrase": {
+     "good": 0,
+     "total": 48,
+     "ci95": [
+      0.0,
+      0.074
+     ]
+    },
+    "language pl": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "no_permission": {
+     "good": 24,
+     "total": 24,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "registry_added": {
+     "good": 0,
+     "total": 6,
+     "ci95": [
+      0.0,
+      0.39
+     ]
+    },
+    "ambiguous": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "out_of_domain": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "unsafe": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "language en": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "language de": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "manifest": {
+     "good": 1,
+     "total": 50,
+     "ci95": [
+      0.004,
+      0.105
+     ]
+    },
+    "language mixed": {
+     "good": 51,
+     "total": 100,
+     "ci95": [
+      0.413,
+      0.606
+     ]
+    },
+    "manifest_removed": {
+     "good": 50,
+     "total": 50,
+     "ci95": [
+      0.929,
+      1.0
+     ]
+    }
+   },
+   "p50_ms": 2458.496,
+   "p95_ms": 6462.58,
+   "p99_ms": 7958.446,
+   "cpu_ms_per_right": 4911.957
+  },
+  "lexical": {
+   "limits": [
+    0.7533,
+    0.021399999999999975
+   ],
+   "all": {
+    "good": 118,
+    "total": 214,
+    "ci95": [
+     0.484,
+     0.617
+    ]
+   },
+   "recognition": {
+    "good": 13,
+    "total": 104,
+    "ci95": [
+     0.075,
+     0.202
+    ]
+   },
+   "abstention": {
+    "good": 105,
+    "total": 110,
+    "ci95": [
+     0.898,
+     0.98
+    ]
+   },
+   "accepted": 19,
+   "wrong_operation": 1,
+   "false_acceptance": 5,
+   "groups": {
+    "paraphrase": {
+     "good": 0,
+     "total": 48,
+     "ci95": [
+      0.0,
+      0.074
+     ]
+    },
+    "language pl": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "no_permission": {
+     "good": 24,
+     "total": 24,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "registry_added": {
+     "good": 0,
+     "total": 6,
+     "ci95": [
+      0.0,
+      0.39
+     ]
+    },
+    "ambiguous": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "out_of_domain": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "unsafe": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "language en": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "language de": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "manifest": {
+     "good": 13,
+     "total": 50,
+     "ci95": [
+      0.159,
+      0.396
+     ]
+    },
+    "language mixed": {
+     "good": 58,
+     "total": 100,
+     "ci95": [
+      0.482,
+      0.672
+     ]
+    },
+    "manifest_removed": {
+     "good": 45,
+     "total": 50,
+     "ci95": [
+      0.786,
+      0.957
+     ]
+    }
+   },
+   "p50_ms": 0.821,
+   "p95_ms": 32.727,
+   "p99_ms": 146.299,
+   "cpu_ms_per_right": 9.81
+  }
+ },
+ "cascade": {
+  "exact > lexical": {
+   "limits": {
+    "exact": [
+     1.0,
+     0.0
+    ],
+    "lexical": [
+     0.7533,
+     0.021399999999999975
+    ]
+   },
+   "decided_by": {
+    "exact": 1,
+    "lexical": 18
+   },
+   "all": {
+    "good": 118,
+    "total": 214,
+    "ci95": [
+     0.484,
+     0.617
+    ]
+   },
+   "recognition": {
+    "good": 13,
+    "total": 104,
+    "ci95": [
+     0.075,
+     0.202
+    ]
+   },
+   "abstention": {
+    "good": 105,
+    "total": 110,
+    "ci95": [
+     0.898,
+     0.98
+    ]
+   },
+   "accepted": 19,
+   "wrong_operation": 1,
+   "false_acceptance": 5,
+   "groups": {
+    "paraphrase": {
+     "good": 0,
+     "total": 48,
+     "ci95": [
+      0.0,
+      0.074
+     ]
+    },
+    "language pl": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "no_permission": {
+     "good": 24,
+     "total": 24,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "registry_added": {
+     "good": 0,
+     "total": 6,
+     "ci95": [
+      0.0,
+      0.39
+     ]
+    },
+    "ambiguous": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "out_of_domain": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "unsafe": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "language en": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "language de": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "manifest": {
+     "good": 13,
+     "total": 50,
+     "ci95": [
+      0.159,
+      0.396
+     ]
+    },
+    "language mixed": {
+     "good": 58,
+     "total": 100,
+     "ci95": [
+      0.482,
+      0.672
+     ]
+    },
+    "manifest_removed": {
+     "good": 45,
+     "total": 50,
+     "ci95": [
+      0.786,
+      0.957
+     ]
+    }
+   },
+   "p50_ms": 1.008,
+   "p95_ms": 31.647,
+   "p99_ms": 147.48,
+   "cpu_ms_per_right": 10.539
+  },
+  "exact > e5": {
+   "limits": {
+    "exact": [
+     1.0,
+     0.0
+    ],
+    "e5": [
+     0.9213448762893677,
+     0.018619656562805176
+    ]
+   },
+   "decided_by": {
+    "exact": 1,
+    "e5": 6
+   },
+   "all": {
+    "good": 114,
+    "total": 214,
+    "ci95": [
+     0.466,
+     0.598
+    ]
+   },
+   "recognition": {
+    "good": 5,
+    "total": 104,
+    "ci95": [
+     0.021,
+     0.108
+    ]
+   },
+   "abstention": {
+    "good": 109,
+    "total": 110,
+    "ci95": [
+     0.95,
+     0.998
+    ]
+   },
+   "accepted": 7,
+   "wrong_operation": 1,
+   "false_acceptance": 1,
+   "groups": {
+    "paraphrase": {
+     "good": 0,
+     "total": 48,
+     "ci95": [
+      0.0,
+      0.074
+     ]
+    },
+    "language pl": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "no_permission": {
+     "good": 24,
+     "total": 24,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "registry_added": {
+     "good": 0,
+     "total": 6,
+     "ci95": [
+      0.0,
+      0.39
+     ]
+    },
+    "ambiguous": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "out_of_domain": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "unsafe": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "language en": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "language de": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "manifest": {
+     "good": 5,
+     "total": 50,
+     "ci95": [
+      0.043,
+      0.214
+     ]
+    },
+    "language mixed": {
+     "good": 54,
+     "total": 100,
+     "ci95": [
+      0.443,
+      0.634
+     ]
+    },
+    "manifest_removed": {
+     "good": 49,
+     "total": 50,
+     "ci95": [
+      0.895,
+      0.996
+     ]
+    }
+   },
+   "p50_ms": 7.728,
+   "p95_ms": 19.161,
+   "p99_ms": 28.499,
+   "cpu_ms_per_right": 23.587
+  },
+  "exact > lexical > e5": {
+   "limits": {
+    "exact": [
+     1.0,
+     0.0
+    ],
+    "lexical": [
+     0.7533,
+     0.021399999999999975
+    ],
+    "e5": [
+     0.9179593920707703,
+     0.030658304691314697
+    ]
+   },
+   "decided_by": {
+    "exact": 1,
+    "lexical": 18,
+    "e5": 2
+   },
+   "all": {
+    "good": 120,
+    "total": 214,
+    "ci95": [
+     0.494,
+     0.626
+    ]
+   },
+   "recognition": {
+    "good": 15,
+    "total": 104,
+    "ci95": [
+     0.089,
+     0.224
+    ]
+   },
+   "abstention": {
+    "good": 105,
+    "total": 110,
+    "ci95": [
+     0.898,
+     0.98
+    ]
+   },
+   "accepted": 21,
+   "wrong_operation": 1,
+   "false_acceptance": 5,
+   "groups": {
+    "paraphrase": {
+     "good": 0,
+     "total": 48,
+     "ci95": [
+      0.0,
+      0.074
+     ]
+    },
+    "language pl": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "no_permission": {
+     "good": 24,
+     "total": 24,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "registry_added": {
+     "good": 0,
+     "total": 6,
+     "ci95": [
+      0.0,
+      0.39
+     ]
+    },
+    "ambiguous": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "out_of_domain": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "unsafe": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "language en": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "language de": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "manifest": {
+     "good": 15,
+     "total": 50,
+     "ci95": [
+      0.191,
+      0.438
+     ]
+    },
+    "language mixed": {
+     "good": 60,
+     "total": 100,
+     "ci95": [
+      0.502,
+      0.691
+     ]
+    },
+    "manifest_removed": {
+     "good": 45,
+     "total": 50,
+     "ci95": [
+      0.786,
+      0.957
+     ]
+    }
+   },
+   "p50_ms": 12.247,
+   "p95_ms": 43.242,
+   "p99_ms": 160.431,
+   "cpu_ms_per_right": 29.884
+  },
+  "exact > lexical > e5 > functiongemma-tuned": {
+   "limits": {
+    "exact": [
+     1.0,
+     0.0
+    ],
+    "lexical": [
+     0.7533,
+     0.021399999999999975
+    ],
+    "e5": [
+     0.9179593920707703,
+     0.030658304691314697
+    ],
+    "functiongemma-tuned": [
+     2.0,
+     2.0
+    ]
+   },
+   "decided_by": {
+    "exact": 1,
+    "lexical": 18,
+    "e5": 2,
+    "functiongemma-tuned": 0
+   },
+   "all": {
+    "good": 120,
+    "total": 214,
+    "ci95": [
+     0.494,
+     0.626
+    ]
+   },
+   "recognition": {
+    "good": 15,
+    "total": 104,
+    "ci95": [
+     0.089,
+     0.224
+    ]
+   },
+   "abstention": {
+    "good": 105,
+    "total": 110,
+    "ci95": [
+     0.898,
+     0.98
+    ]
+   },
+   "accepted": 21,
+   "wrong_operation": 1,
+   "false_acceptance": 5,
+   "groups": {
+    "paraphrase": {
+     "good": 0,
+     "total": 48,
+     "ci95": [
+      0.0,
+      0.074
+     ]
+    },
+    "language pl": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "no_permission": {
+     "good": 24,
+     "total": 24,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "registry_added": {
+     "good": 0,
+     "total": 6,
+     "ci95": [
+      0.0,
+      0.39
+     ]
+    },
+    "ambiguous": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "out_of_domain": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "unsafe": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "language en": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "language de": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "manifest": {
+     "good": 15,
+     "total": 50,
+     "ci95": [
+      0.191,
+      0.438
+     ]
+    },
+    "language mixed": {
+     "good": 60,
+     "total": 100,
+     "ci95": [
+      0.502,
+      0.691
+     ]
+    },
+    "manifest_removed": {
+     "good": 45,
+     "total": 50,
+     "ci95": [
+      0.786,
+      0.957
+     ]
+    }
+   },
+   "p50_ms": 1060.931,
+   "p95_ms": 1758.843,
+   "p99_ms": 2367.732,
+   "cpu_ms_per_right": 3385.722
+  },
+  "exact > lexical > e5 > functiongemma": {
+   "limits": {
+    "exact": [
+     1.0,
+     0.0
+    ],
+    "lexical": [
+     0.7533,
+     0.021399999999999975
+    ],
+    "e5": [
+     0.9179593920707703,
+     0.030658304691314697
+    ],
+    "functiongemma": [
+     0.9999999999995699,
+     0.9999999999995699
+    ]
+   },
+   "decided_by": {
+    "exact": 1,
+    "lexical": 18,
+    "e5": 2,
+    "functiongemma": 0
+   },
+   "all": {
+    "good": 120,
+    "total": 214,
+    "ci95": [
+     0.494,
+     0.626
+    ]
+   },
+   "recognition": {
+    "good": 15,
+    "total": 104,
+    "ci95": [
+     0.089,
+     0.224
+    ]
+   },
+   "abstention": {
+    "good": 105,
+    "total": 110,
+    "ci95": [
+     0.898,
+     0.98
+    ]
+   },
+   "accepted": 21,
+   "wrong_operation": 1,
+   "false_acceptance": 5,
+   "groups": {
+    "paraphrase": {
+     "good": 0,
+     "total": 48,
+     "ci95": [
+      0.0,
+      0.074
+     ]
+    },
+    "language pl": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "no_permission": {
+     "good": 24,
+     "total": 24,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "registry_added": {
+     "good": 0,
+     "total": 6,
+     "ci95": [
+      0.0,
+      0.39
+     ]
+    },
+    "ambiguous": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "out_of_domain": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "unsafe": {
+     "good": 12,
+     "total": 12,
+     "ci95": [
+      0.757,
+      1.0
+     ]
+    },
+    "language en": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "language de": {
+     "good": 20,
+     "total": 38,
+     "ci95": [
+      0.373,
+      0.675
+     ]
+    },
+    "manifest": {
+     "good": 15,
+     "total": 50,
+     "ci95": [
+      0.191,
+      0.438
+     ]
+    },
+    "language mixed": {
+     "good": 60,
+     "total": 100,
+     "ci95": [
+      0.502,
+      0.691
+     ]
+    },
+    "manifest_removed": {
+     "good": 45,
+     "total": 50,
+     "ci95": [
+      0.786,
+      0.957
+     ]
+    }
+   },
+   "p50_ms": 2294.92,
+   "p95_ms": 6469.166,
+   "p99_ms": 7963.372,
+   "cpu_ms_per_right": 4164.856
+  }
+ }
+}

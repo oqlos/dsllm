@@ -1,0 +1,107 @@
+{
+ "schema": "oqlos.dsllm.decision-memory/v1",
+ "tokenizers": {
+  "same": 746,
+  "total": 746
+ },
+ "variants": {
+  "python only": {
+   "load_s": 0.0,
+   "cpu_ms_per_call": 0.0,
+   "rss_mb": 47.1,
+   "private_mb": 28.8,
+   "peak_mb": 47.1
+  },
+  "e5 tokenizer.json only": {
+   "load_s": 1.65,
+   "cpu_ms_per_call": 0.1,
+   "rss_mb": 332.1,
+   "private_mb": 309.5,
+   "peak_mb": 347.2
+  },
+  "e5 SentencePiece only": {
+   "load_s": 1.76,
+   "cpu_ms_per_call": 0.0,
+   "rss_mb": 102.9,
+   "private_mb": 83.1,
+   "peak_mb": 114.9
+  },
+  "e5 default": {
+   "load_s": 2.71,
+   "cpu_ms_per_call": 6.4,
+   "rss_mb": 480.2,
+   "private_mb": 440.6,
+   "peak_mb": 494.0
+  },
+  "e5 without arena": {
+   "load_s": 2.25,
+   "cpu_ms_per_call": 5.9,
+   "rss_mb": 480.2,
+   "private_mb": 440.6,
+   "peak_mb": 493.9
+  },
+  "e5 without arena, no prepacking": {
+   "load_s": 2.04,
+   "cpu_ms_per_call": 9.4,
+   "rss_mb": 479.9,
+   "private_mb": 440.4,
+   "peak_mb": 493.5
+  },
+  "e5 without arena, basic graph": {
+   "load_s": 1.64,
+   "cpu_ms_per_call": 7.9,
+   "rss_mb": 481.5,
+   "private_mb": 442.0,
+   "peak_mb": 494.6
+  },
+  "e5 with SentencePiece": {
+   "load_s": 1.36,
+   "cpu_ms_per_call": 6.2,
+   "rss_mb": 250.6,
+   "private_mb": 213.8,
+   "peak_mb": 284.9
+  },
+  "functiongemma context 4096": {
+   "load_s": 1.22,
+   "cpu_ms_per_call": 7439.0,
+   "rss_mb": 482.8,
+   "private_mb": 186.4,
+   "peak_mb": 482.8
+  },
+  "functiongemma context 2048": {
+   "load_s": 1.25,
+   "cpu_ms_per_call": 7539.8,
+   "rss_mb": 443.9,
+   "private_mb": 147.6,
+   "peak_mb": 443.9
+  },
+  "functiongemma context 1024": {
+   "load_s": 1.16,
+   "cpu_ms_per_call": 7783.5,
+   "rss_mb": 424.3,
+   "private_mb": 127.9,
+   "peak_mb": 424.3
+  },
+  "qwen3 context 4096": {
+   "load_s": 1.39,
+   "cpu_ms_per_call": 30765.9,
+   "rss_mb": 1214.4,
+   "private_mb": 585.5,
+   "peak_mb": 1214.4
+  },
+  "qwen3 context 2048": {
+   "load_s": 1.34,
+   "cpu_ms_per_call": 29800.9,
+   "rss_mb": 991.7,
+   "private_mb": 362.8,
+   "peak_mb": 991.7
+  },
+  "qwen3 context 1024": {
+   "load_s": 0.85,
+   "cpu_ms_per_call": 28509.3,
+   "rss_mb": 876.0,
+   "private_mb": 247.0,
+   "peak_mb": 876.0
+  }
+ }
+}

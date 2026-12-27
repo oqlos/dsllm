@@ -1,0 +1,220 @@
+{
+  "schema": "wellmanifest.report/manifest/v2",
+  "id": "decision-cascade-benchmark",
+  "version": 1,
+  "title": "Tanie etapy decyzji są bezpieczne, ale rozpoznają za mało próśb",
+  "owner": "oqlos/dsllm",
+  "kind": "analysis",
+  "created": "2026-12-27",
+  "updated": "2026-12-27",
+  "review_after": "2027-01-27",
+  "status": "draft",
+  "authority": "none",
+  "document": {
+    "path": "docs/ANALYSIS/DECISION_CASCADE_BENCHMARK.md",
+    "index_path": "docs/README.md",
+    "sha256": "ed249b36178c18032d7cecd2a58ded50b362f4ace99e28b9d2e70f5c9aef2442"
+  },
+  "scope": {
+    "repositories": [
+      "oqlos/dsllm"
+    ],
+    "subjects": [
+      {
+        "id": "dsllm",
+        "repository": "oqlos/dsllm",
+        "revision": "554f1ef49cf546c917ba02312d6b93ab84397254"
+      }
+    ],
+    "exclusions": [
+      "No production traffic and no real user requests were evaluated."
+    ]
+  },
+  "coverage": {
+    "state": "partial",
+    "unit": "declared-check",
+    "expected": 7,
+    "observed": 5,
+    "checks": {
+      "PASS": 3,
+      "FAIL": 2,
+      "SKIP": 0,
+      "NOT_RUN": 2
+    }
+  },
+  "assessment": "failed",
+  "findings": [
+    {
+      "id": "low-recognition",
+      "kind": "fact",
+      "text": "The cascade recognised 15 of 104 operations and refused 105 of 110 requests that it must refuse.",
+      "evidence_ids": [
+        "cascade"
+      ]
+    },
+    {
+      "id": "no-tuning-gain",
+      "kind": "fact",
+      "text": "Fine-tuning raised right raw choices from 41 to 44 of 104 and lowered right refusals on the fixture from 27 to 11 of 60.",
+      "evidence_ids": [
+        "tuning"
+      ]
+    },
+    {
+      "id": "ask-a-person",
+      "kind": "recommendation",
+      "text": "Show a short list and ask. The right operation was in the first three of a retriever in 90 of 104 cases.",
+      "evidence_ids": [
+        "cascade"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "six-routes",
+      "kind": "test",
+      "subject_id": "dsllm",
+      "reference": "receipt:sha256:8e0cd541a5fa43e73aba1658ff5f783886db2bb0e4bdf44148f8291391a72fb1",
+      "sha256": "8e0cd541a5fa43e73aba1658ff5f783886db2bb0e4bdf44148f8291391a72fb1"
+    },
+    {
+      "id": "memory",
+      "kind": "test",
+      "subject_id": "dsllm",
+      "reference": "receipt:sha256:3e6fbe73a575e3f66db0228a096c01089a238d0caa56955168fe2f8b2f0f5eb8",
+      "sha256": "3e6fbe73a575e3f66db0228a096c01089a238d0caa56955168fe2f8b2f0f5eb8"
+    },
+    {
+      "id": "cascade",
+      "kind": "test",
+      "subject_id": "dsllm",
+      "reference": "receipt:sha256:71de6af1cb286bd0257eb3ed9bd662e44339e6817cef04e26d414a9db248d393",
+      "sha256": "71de6af1cb286bd0257eb3ed9bd662e44339e6817cef04e26d414a9db248d393"
+    },
+    {
+      "id": "tuning",
+      "kind": "test",
+      "subject_id": "dsllm",
+      "reference": "receipt:sha256:bb677d871c0e749da88580b21f6827068fb4541ca305cef904b41f31d5ee5b4f",
+      "sha256": "bb677d871c0e749da88580b21f6827068fb4541ca305cef904b41f31d5ee5b4f"
+    },
+    {
+      "id": "core-tests",
+      "kind": "test",
+      "subject_id": "dsllm",
+      "reference": "receipt:sha256:5fe7c8f4cf19f44ba7260f0afbae122d425563a8189b59c55ddfacbc0a9edcd3",
+      "sha256": "5fe7c8f4cf19f44ba7260f0afbae122d425563a8189b59c55ddfacbc0a9edcd3"
+    }
+  ],
+  "checks": [
+    {
+      "name": "six-routes",
+      "subject_id": "dsllm",
+      "result": "PASS",
+      "execution": "real",
+      "reason": "All six routes were measured on 159 cases.",
+      "evidence_ids": [
+        "six-routes"
+      ]
+    },
+    {
+      "name": "accuracy-target",
+      "subject_id": "dsllm",
+      "result": "FAIL",
+      "execution": "real",
+      "reason": "The cascade recognised 15 of 104 operations. The design target is 95 percent.",
+      "evidence_ids": [
+        "cascade"
+      ]
+    },
+    {
+      "name": "tuning-gain",
+      "subject_id": "dsllm",
+      "result": "FAIL",
+      "execution": "real",
+      "reason": "The tuned model added no right decision to the cascade.",
+      "evidence_ids": [
+        "tuning"
+      ]
+    },
+    {
+      "name": "light-tokenizer",
+      "subject_id": "dsllm",
+      "result": "PASS",
+      "execution": "real",
+      "reason": "746 of 746 texts got the same tokens.",
+      "evidence_ids": [
+        "memory"
+      ]
+    },
+    {
+      "name": "core-tests",
+      "subject_id": "dsllm",
+      "result": "PASS",
+      "execution": "real",
+      "reason": "All 8 test files passed.",
+      "evidence_ids": [
+        "core-tests"
+      ]
+    },
+    {
+      "name": "qwen3-and-oqllm-in-cascade",
+      "subject_id": "dsllm",
+      "result": "NOT_RUN",
+      "execution": "none",
+      "reason": "Qwen3 needs too much CPU time for this set. No OQLLM service was configured.",
+      "evidence_ids": []
+    },
+    {
+      "name": "ten-thousand-operations",
+      "subject_id": "dsllm",
+      "result": "NOT_RUN",
+      "execution": "none",
+      "reason": "Only the lexical stage was probed at this size, without retained evidence.",
+      "evidence_ids": []
+    }
+  ],
+  "limitations": [
+    "The final set was read more than once.",
+    "The fixture phrases are synthetic and few. The manifests hold no German phrase.",
+    "Times come from a busy computer and are sums of separate stage runs."
+  ],
+  "next_actions": [
+    {
+      "description": "Add a question with a short list when the cascade refuses, and measure it on a new sealed set.",
+      "owner": "oqlos/dsllm",
+      "resume_when": "This report is merged."
+    }
+  ],
+  "redaction": {
+    "state": "not_checked",
+    "evidence_ids": []
+  },
+  "publication": {
+    "state": "local",
+    "revision": null,
+    "pull_request": null,
+    "evidence_ids": []
+  },
+  "delivery": {
+    "plan": {
+      "schema": "wellmanifest.docs/delivery-plan/v1",
+      "repository": "oqlos/dsllm",
+      "owner": "oqlos/dsllm",
+      "scope": "repository",
+      "kind": "analysis",
+      "id": "decision-cascade-benchmark",
+      "path": "docs/ANALYSIS/DECISION_CASCADE_BENCHMARK.md",
+      "index": "docs/README.md",
+      "standard_revision": "3c44d73f5c8c80d4db7c46777b9fc82439343d3f",
+      "policy_sha256": "40744f7fadc83d1b38ddd370f6dabd7de13d7b0ee718aaad79057a929b4c1239",
+      "authority": "read-only-placement-evidence",
+      "document_schema": "wellmanifest.docs/document/v2"
+    },
+    "plan_sha256": "cab23f527fb4775e0408b3f6de0a18429666f4da347f0078c098c9e5ece3b64d"
+  },
+  "acceptance": {
+    "state": "pending",
+    "reference": null
+  }
+}
