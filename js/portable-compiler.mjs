@@ -58,16 +58,32 @@ export async function compilePlan(actions, registrySnapshot) {
   return { ...body, plan_sha256: await canonicalSha256(body) };
 }
 
+const isUnit = v => typeof v === 'number' && v >= 0 && v <= 1; // false for NaN
+
+function validateRequest(request) {
+  const { prompt, choice_ids: ids, registry_sha256: digest, min_confidence: min = 0.5 } = request ?? {};
+  if (typeof prompt !== 'string' || !prompt.trim()) throw new TypeError('prompt must be non-empty');
+  if (!Array.isArray(ids) || ids.length < 1 || ids.length > 64 || new Set(ids).size !== ids.length ||
+      !ids.every(id => typeof id === 'string' && id)) {
+    throw new TypeError('choice_ids must contain 1..64 unique opaque IDs');
+  }
+  if (typeof digest !== 'string' || !/^[0-9a-fA-F]{64}$/.test(digest)) {
+    throw new TypeError('registry_sha256 must be a 64-hex SHA-256 digest');
+  }
+  if (!isUnit(min)) throw new RangeError('min_confidence must be in [0, 1]');
+  return { ids, digest, min };
+}
+
 export function decideWithAllowlist(request, rawResult) {
-  const allow = new Set(request.choice_ids || []);
-  const minConf = Number(request.min_confidence ?? 0.5);
-  const score = Number.isFinite(Number(rawResult?.score)) ? Math.max(0, Math.min(1, Number(rawResult.score))) : 0;
-  const choiceId = typeof rawResult?.choice_id === 'string' ? rawResult.choice_id : null;
-  if (!choiceId || !allow.has(choiceId)) {
-    return { schema: DECISION_SCHEMA, kind: 'noul', choice_id: null, score, registry_sha256: request.registry_sha256, reason: 'choice_not_in_allowlist' };
-  }
-  if (score < minConf) {
-    return { schema: DECISION_SCHEMA, kind: 'noul', choice_id: null, score, registry_sha256: request.registry_sha256, reason: 'below_min_confidence' };
-  }
-  return { schema: DECISION_SCHEMA, kind: 'choice', choice_id: choiceId, score, registry_sha256: request.registry_sha256 };
+  const { ids, digest, min } = validateRequest(request);
+  const raw = rawResult && typeof rawResult === 'object' ? rawResult : {};
+  const valid = isUnit(raw.score);
+  const score = valid ? raw.score : 0;
+  const answer = (kind, choice_id, reason) => (
+    { schema: DECISION_SCHEMA, kind, choice_id, score, registry_sha256: digest, ...(reason && { reason }) });
+  if (typeof raw.choice_id !== 'string' || !ids.includes(raw.choice_id)) return answer('noul', null, 'choice_not_in_allowlist');
+  if ('registry_sha256' in raw && raw.registry_sha256 !== digest) return answer('noul', null, 'stale_registry');
+  if (!valid) return answer('noul', null, 'invalid_score');
+  if (score < min) return answer('noul', null, 'below_min_confidence');
+  return answer('choice', raw.choice_id);
 }
