@@ -1,0 +1,85 @@
+{
+ "schema": "oqlos.dsllm.large-index-memory/v1",
+ "measured": "2026-12-27",
+ "load_average": "about 60 to 75, so wall times are only comparable inside one row",
+ "fresh_process_rss_mb_10000_operations": {
+  "before": 450,
+  "index from this change": 331,
+  "with the smaller uri-router-rs index (its ticket-008)": 284
+ },
+ "benchmark_scale_10000": {
+  "operations": 10000,
+  "texts": 110000,
+  "queries": 300,
+  "threads": 1,
+  "lexical_index_ms": 7025,
+  "ms": {
+   "embedding": {
+    "p50": 7.8,
+    "p95": 32.2,
+    "p99": 90.6
+   },
+   "lexical": {
+    "p50": 6.3,
+    "p95": 30.2,
+    "p99": 78.0
+   },
+   "semantic and fusion": {
+    "p50": 71.9,
+    "p95": 234.9,
+    "p99": 432.1
+   },
+   "all": {
+    "p50": 93.1,
+    "p95": 274.7,
+    "p99": 473.6
+   }
+  },
+  "rss_mb_without_model": 144,
+  "rss_mb": 298,
+  "peak_mb": 343
+ },
+ "real_texts": {
+  "texts": 34542,
+  "queries": 600,
+  "same_first_places_as_exact": {
+   "before": {
+    "@1": 600,
+    "@3": 599,
+    "@10": 594
+   },
+   "after": {
+    "@1": 600,
+    "@3": 599,
+    "@10": 594
+   }
+  }
+ },
+ "semantic_search_cpu_ms": {
+  "queries": 180,
+  "before": {
+   "p50": 27.1,
+   "p95": 28.7
+  },
+  "after": {
+   "p50": 40.1,
+   "p95": 43.2
+  }
+ },
+ "rejected": {
+  "64 directions": {
+   "@3": 591
+  },
+  "64 directions, 600 operations": {
+   "@3": 598
+  },
+  "first choice by the mean vector, 700 of 3455 operations": {
+   "@3": 597
+  }
+ },
+ "limits": [
+  "The 10000 operations are synthetic and measure time and memory only.",
+  "The start needs up to 343 MB for a short time.",
+  "p95 below 100 ms was not reached and could not be judged on this busy computer."
+ ]
+}

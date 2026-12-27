@@ -2,6 +2,7 @@
 
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -54,6 +55,23 @@ def main():
         large.save(Path(folder) / "large.npz")
         again = SemanticIndex.load(Path(folder) / "large.npz", "a" * 64)
         assert again.rank(query) == large.rank(query) and len(again.rank(query)) == 300
+        assert not isinstance(again.vectors, np.ndarray) and len(again.vectors) == 6000
+        rows = np.array([0, 1, 7, 5998, 5999])
+        assert (again.vectors[rows] == large.vectors[rows]).all()
+        again.save(Path(folder) / "copy.npz")
+        assert SemanticIndex.load(Path(folder) / "copy.npz", "a" * 64).rank(query) == large.rank(query)
+        saved = dict(np.load(Path(folder) / "large.npz"))
+        np.savez(Path(folder) / "older.npz", **{k: v for k, v in saved.items() if k != "scale"})
+        np.savez_compressed(Path(folder) / "packed.npz", **saved)
+        damaged = bytearray((Path(folder) / "large.npz").read_bytes())
+        damaged[damaged.index(large.vectors.tobytes()[:64]) + 5000] ^= 255
+        (Path(folder) / "damaged.npz").write_bytes(damaged)
+        for name in ("older", "packed", "damaged"):
+            try:
+                SemanticIndex.load(Path(folder) / f"{name}.npz", "a" * 64)
+            except (ValueError, zipfile.BadZipFile):
+                continue
+            raise AssertionError(f"the {name} index was accepted")
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "index.npz"
         index.save(path)

@@ -22,7 +22,9 @@ import argparse
 import hashlib
 import json
 import random
+import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -258,15 +260,32 @@ def scale(args):
                    "examples": [" ".join(draw.sample(words, 6)) for _ in range(10)]} for n in range(args.size)]
     vectors = real[noise.integers(len(real), size=args.size * 11)]
     vectors += noise.normal(0, 0.02, vectors.shape).astype(np.float32)
+    names = [c["uri"] for c in candidates]
+    with tempfile.TemporaryDirectory() as folder:
+        place = Path(folder)
+        (place / "catalogue.json").write_text(json.dumps(candidates))
+        (place / "queries.json").write_text(json.dumps([text for text, _wanted in queries["dev"][:310]]))
+        SemanticIndex(names, np.repeat(np.arange(args.size), 11), vectors, "synthetic").save(place / "index.npz")
+        # A new process, because the texts and vectors above would count as memory of the search.
+        subprocess.run([sys.executable, __file__, "loaded", "--size", str(args.size), "--models", str(args.models),
+                        "--data", str(place), "--router", str(args.router), "--result", str(args.result)], check=True)
+
+
+def loaded(args):
+    """The second half of `scale`: only what a running service loads."""
+    import uri_router_rs
+
+    queries = json.loads((args.data / "queries.json").read_text())
+    candidates = json.loads((args.data / "catalogue.json").read_text())
     start = time.perf_counter()
     registry = uri_router_rs.load_catalogue(candidates)
     load_ms = (time.perf_counter() - start) * 1000
-    index = SemanticIndex([c["uri"] for c in candidates], np.repeat(np.arange(args.size), 11), vectors, registry)
-    del candidates, train, vectors, real, words
+    del candidates
+    index = SemanticIndex.load(args.data / "index.npz", "synthetic")
     without_model = memory_mb("VmRSS")
     encoder = LightE5(args.models / "e5")
     times = {"embedding": [], "lexical": [], "semantic and fusion": [], "all": []}
-    for text, _wanted in queries["dev"][:310]:
+    for text in queries:
         marks = [time.perf_counter()]
         vector = encoder.embed("query: " + text)
         marks.append(time.perf_counter())
@@ -481,7 +500,7 @@ def report(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("embed", "select", "score", "scale", "learn", "two-step", "tokens", "report", "summary"))
+    parser.add_argument("command", choices=("embed", "select", "score", "scale", "loaded", "learn", "two-step", "tokens", "report", "summary"))
     parser.add_argument("--data", type=Path, required=True)
     for name in ("--models", "--router", "--result"):
         parser.add_argument(name, type=Path)
@@ -511,8 +530,8 @@ def main():
     if args.command == "tokens":
         tokens(args)
         return
-    if args.command == "scale":
-        scale(args)
+    if args.command in ("scale", "loaded"):
+        (scale if args.command == "scale" else loaded)(args)
         return
     if args.command == "score":
         args.examples, = args.examples

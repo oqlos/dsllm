@@ -7,6 +7,8 @@ A ranking is a proposal. It never gives permission to run an operation.
 
 from __future__ import annotations
 
+import os
+import zipfile
 from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
@@ -18,6 +20,7 @@ MAX_TOKENS = 512
 SMALL = 5000  # texts; a larger catalogue uses the two-step search
 DIRECTIONS = 128
 SHORTLIST = 300
+BLOCK = 512  # texts unpacked at once in the first step
 
 
 class LightE5:
@@ -67,12 +70,54 @@ def _nearest_mean(near: Any, starts: Any, owners: Any) -> Any:
     return total / count
 
 
+class _FileRows:
+    """Rows of one array of an uncompressed .npz, read from the file when they are needed.
+
+    The open file keeps its content when another file takes its name.
+    """
+
+    def __init__(self, path: Path, name: str):
+        import numpy as np
+
+        with zipfile.ZipFile(path) as archive:
+            info = archive.getinfo(name + ".npy")
+            if info.compress_type != zipfile.ZIP_STORED:
+                raise ValueError("the index file must not be compressed")
+            with archive.open(info) as member:
+                version = np.lib.format.read_magic(member)
+                read = np.lib.format.read_array_header_1_0 if version == (1, 0) else np.lib.format.read_array_header_2_0
+                self.shape, fortran, self.dtype = read(member)
+                header = member.tell()
+                while member.read(1 << 20):  # the end of the member checks its CRC
+                    pass
+        if fortran or len(self.shape) != 2 or self.dtype.hasobject:
+            raise ValueError("the index file has an unexpected layout")
+        self.np, self.width = np, self.shape[1] * self.dtype.itemsize
+        self.file = open(path, "rb")
+        local = os.pread(self.file.fileno(), 30, info.header_offset)
+        names = int.from_bytes(local[26:28], "little") + int.from_bytes(local[28:30], "little")
+        self.start = info.header_offset + 30 + names + header
+
+    def __len__(self) -> int:
+        return self.shape[0]
+
+    def __getitem__(self, rows: Any) -> Any:
+        """`rows` is a growing list of numbers. Neighbours are read together."""
+        np = self.np
+        cuts = np.flatnonzero(np.diff(rows) != 1) + 1
+        parts = [os.pread(self.file.fileno(), int(b - a) * self.width, self.start + int(rows[a]) * self.width)
+                 for a, b in zip(np.r_[0, cuts], np.r_[cuts, len(rows)])]
+        return np.frombuffer(b"".join(parts), dtype=self.dtype).reshape(len(rows), -1)
+
+
 class SemanticIndex:
     """Vectors of all texts of one registry revision.
 
     A large catalogue keeps two smaller copies instead of the full vectors: the main
     directions for a first choice of SHORTLIST operations, and half precision to
-    measure those again. One byte for each dimension changed 3 to 7% of the first places.
+    measure those again. One byte for each direction is enough for the first choice;
+    for the second step it changed 3 to 7% of the first places. A loaded large index
+    leaves the half precision vectors in the file and reads only the chosen ones.
     """
 
     def __init__(self, ids: Sequence[str], owners: Any, vectors: Any, registry_sha256: str, small: int = SMALL):
@@ -87,12 +132,14 @@ class SemanticIndex:
         self.starts = np.flatnonzero(np.r_[True, self.owners[1:] != self.owners[:-1]])
         self.basis = None
         if len(vectors) <= small:
-            self.vectors = np.asarray(vectors, dtype=np.float32)
+            self.vectors = vectors if isinstance(vectors, _FileRows) else np.asarray(vectors, dtype=np.float32)
             return
         middle = vectors.mean(axis=0)
         spread = vectors.T @ vectors / len(vectors) - np.outer(middle, middle)
         self.basis = np.linalg.eigh(spread)[1][:, -DIRECTIONS:].astype(np.float32)
-        self.coarse = vectors @ self.basis
+        coarse = vectors @ self.basis
+        self.scale = np.maximum(np.abs(coarse).max(axis=0) / 127, 1e-12).astype(np.float32)
+        self.coarse = np.round(coarse / self.scale).astype(np.int8)
         self.vectors = vectors.astype(np.float16)
 
     @classmethod
@@ -104,8 +151,9 @@ class SemanticIndex:
         return cls(list(operations), owners, numpy.stack(vectors), registry_sha256)
 
     def save(self, path: Path) -> None:
-        large = {} if self.basis is None else {"basis": self.basis, "coarse": self.coarse}
-        self.np.savez(path, ids=self.np.array(self.ids), owners=self.owners, vectors=self.vectors,
+        large = {} if self.basis is None else {"basis": self.basis, "coarse": self.coarse, "scale": self.scale}
+        vectors = self.vectors if isinstance(self.vectors, self.np.ndarray) else self.vectors[self.np.arange(len(self.vectors))]
+        self.np.savez(path, ids=self.np.array(self.ids), owners=self.owners, vectors=vectors,
                       registry=self.np.array(self.registry_sha256), **large)
 
     @classmethod
@@ -115,12 +163,27 @@ class SemanticIndex:
         with numpy.load(path, allow_pickle=False) as data:
             if str(data["registry"]) != registry_sha256:
                 raise ValueError("the index belongs to another registry revision")
-            vectors = data["vectors"]
+            large = "basis" in data
+            if large and "scale" not in data:
+                raise ValueError("the index was saved by an older version; build it again")
+            vectors = _FileRows(path, "vectors") if large else data["vectors"]
             index = cls([str(i) for i in data["ids"]], data["owners"], vectors, registry_sha256, small=len(vectors))
-            if "basis" in data:
+            if large:
                 index.vectors, index.basis = vectors, data["basis"]
-                index.coarse = data["coarse"]
+                index.coarse, index.scale = data["coarse"], data["scale"]
         return index
+
+    def _first_step(self, query_vector: Any) -> Any:
+        """Similarity of every text in the main directions. One small buffer unpacks the bytes."""
+        np = self.np
+        asked = (query_vector @ self.basis * self.scale).astype(np.float32)
+        near = np.empty(len(self.coarse), dtype=np.float32)
+        buffer = np.empty((BLOCK, len(asked)), dtype=np.float32)
+        for n in range(0, len(near), BLOCK):
+            block = self.coarse[n:n + BLOCK]
+            np.copyto(buffer[:len(block)], block)
+            np.dot(buffer[:len(block)], asked, out=near[n:n + BLOCK])
+        return near
 
     def rank(self, query_vector: Any, top: int | None = None) -> list[tuple[str, float]]:
         """The first `top` operations by the mean similarity of their (at most) three nearest texts.
@@ -131,7 +194,7 @@ class SemanticIndex:
         if self.basis is None:
             score = _nearest_mean(self.vectors @ query_vector, self.starts, self.owners)
             return [(self.ids[n], float(score[n])) for n in np.argsort(-score, kind="stable")[:top]]
-        rough = _nearest_mean(self.coarse @ (query_vector @ self.basis), self.starts, self.owners)
+        rough = _nearest_mean(self._first_step(query_vector), self.starts, self.owners)
         size = min(SHORTLIST, len(self.ids))
         chosen = np.sort(np.argpartition(-rough, size - 1)[:size])
         ends = np.r_[self.starts[1:], len(self.owners)]
