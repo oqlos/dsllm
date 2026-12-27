@@ -9,4 +9,5 @@
 - [Testy czytnika SVGDoc](../interaction/tests34/README.md)
 - [Zgodność z SVGDoc i HI](information/svgdoc-compatibility.md)
 - [Decyzja bez poprawnej pewności jest wstrzymywana](BUGFIX/DECISION_SCORE_VALIDATION.md)
+- [Tanie etapy decyzji są bezpieczne, ale rozpoznają za mało próśb](ANALYSIS/DECISION_CASCADE_BENCHMARK.md)
 - [Katalog błędów](README.md) / [errors/README.md](../errors/README.md)
