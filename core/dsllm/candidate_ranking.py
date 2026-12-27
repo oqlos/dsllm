@@ -7,7 +7,7 @@ A ranking is a proposal. It never gives permission to run an operation.
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -33,8 +33,11 @@ class LightE5:
         self.pieces = sentencepiece.SentencePieceProcessor(model_file=str(folder / "sentencepiece.bpe.model"))
 
     def tokens(self, text: str) -> list[int]:
-        """The ids of the XLM-R vocabulary: <s>, pieces moved by one, </s>. Unknown is 3."""
-        return [0, *(i + 1 if i else 3 for i in self.pieces.encode(text))][:MAX_TOKENS - 1] + [2]
+        """The ids of the XLM-R vocabulary: <s>, pieces moved by one, </s>. Unknown is 3.
+
+        Repeated and outer spaces are removed, because tokenizer.json and SentencePiece treat them differently.
+        """
+        return [0, *(i + 1 if i else 3 for i in self.pieces.encode(" ".join(text.split())))][:MAX_TOKENS - 1] + [2]
 
     def embed(self, text: str) -> Any:
         np = self.np
@@ -80,16 +83,22 @@ class SemanticIndex:
                 raise ValueError("the index belongs to another registry revision")
             return cls([str(i) for i in data["ids"]], data["owners"], data["vectors"], registry_sha256)
 
-    def rank(self, query_vector: Any) -> list[tuple[str, float]]:
-        """Operations by the mean similarity of their (at most) three nearest texts."""
+    def rank(self, query_vector: Any, top: int | None = None) -> list[tuple[str, float]]:
+        """The first `top` operations by the mean similarity of their (at most) three nearest texts."""
         np = self.np
         near = self.vectors @ query_vector
-        order = np.lexsort((-near, self.owners))
-        position = np.arange(len(near)) - self.starts[self.owners[order]]
-        kept = order[position < NEAREST]
-        owners = self.owners[kept]
-        score = np.bincount(owners, near[kept]) / np.bincount(owners)
-        return [(self.ids[n], float(score[n])) for n in np.argsort(-score, kind="stable")]
+        total, count = np.zeros(len(self.ids)), np.zeros(len(self.ids))
+        for _ in range(NEAREST):
+            best = np.maximum.reduceat(near, self.starts)
+            found = np.isfinite(best)
+            total[found] += best[found]
+            count += found
+            # Remove one text with the best value from each operation. Equal texts count one by one.
+            place = np.flatnonzero((near == best[self.owners]) & found[self.owners])
+            owner = self.owners[place]
+            near[place[np.r_[True, owner[1:] != owner[:-1]][:len(place)]]] = -np.inf
+        score = total / count
+        return [(self.ids[n], float(score[n])) for n in np.argsort(-score, kind="stable")[:top]]
 
 
 def fuse(lexical: Sequence[str], semantic: Sequence[str], weight: float = SEMANTIC_WEIGHT) -> list[str]:
@@ -106,3 +115,36 @@ def certainty(lexical: Sequence[str], semantic: Sequence[tuple[str, float]]) -> 
     if not lexical or not semantic or lexical[0] != semantic[0][0]:
         return 0.0
     return semantic[0][1] - (semantic[1][1] if len(semantic) > 1 else 0.0)
+
+
+def entry_examples(entry: Mapping[str, Any]) -> dict[str, list[str]]:
+    """`examples` that a wellmanifest/registry projection recorded for an operation, by language."""
+    recorded = {item["key"]: item["value"] for item in entry.get("recorded", ())}
+    return recorded.get("examples") or {}
+
+
+def entry_texts(entry: Mapping[str, Any]) -> list[str]:
+    """All texts of a Registry entry that help to find it, each one once."""
+    phrases = [entry.get("desc") or "", *entry.get("triggers", ())]
+    for own in entry_examples(entry).values():
+        phrases += own
+    return list(dict.fromkeys(p.strip() for p in phrases if p.strip())) or [entry["uri"]]
+
+
+def entry_label(entry: Mapping[str, Any], language: str) -> str:
+    """What a person reads: the first example in their language, or the description."""
+    return (entry_examples(entry).get(language) or [entry.get("desc") or entry["uri"]])[0]
+
+
+class CandidateRanker:
+    """`lexical` returns the ids for a text, `semantic` the ids with scores. One of them can be missing."""
+
+    def __init__(self, lexical: Callable[[str], Sequence[str]] | None = None,
+                 semantic: Callable[[str], Sequence[tuple[str, float]]] | None = None):
+        if lexical is None and semantic is None:
+            raise ValueError("a ranker needs a lexical or a semantic order")
+        self.lexical, self.semantic = lexical, semantic
+
+    def rank(self, text: str) -> list[str]:
+        first = self.lexical(text) if self.lexical else []
+        return fuse(first, [operation for operation, _score in self.semantic(text)] if self.semantic else [])

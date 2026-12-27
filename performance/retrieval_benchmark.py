@@ -4,6 +4,8 @@
   embed:  python performance/retrieval_benchmark.py embed --data DIR --models DIR --lang pl
   select: python performance/retrieval_benchmark.py select --data DIR --result FILE
   score:  python performance/retrieval_benchmark.py score --data DIR --router DIR --part test --lang pl --examples 5 --result FILE
+  scale:  python performance/retrieval_benchmark.py scale --data DIR --models DIR --router DIR --size 10000 --result FILE
+  tokens: python performance/retrieval_benchmark.py tokens --data DIR --models DIR --result FILE
   report: python performance/retrieval_benchmark.py report --data DIR --result FILE
 
 An intent of MASSIVE stands for one operation. Its examples come from the `train`
@@ -35,6 +37,7 @@ EXAMPLES = (0, 1, 3, 5, 10, 20, 50, 100)
 QUERIES = {"dev": 600, "test": 1000}
 HIDDEN = 10
 RRF_K = 60  # as in uritime/autonom
+DEPTH = 200  # later places add less than 1/260 to a score
 
 
 def digest(text):
@@ -232,6 +235,52 @@ def score(args):
     args.result.write_text(json.dumps({"lang": args.lang, "examples": args.examples, "part": args.part, "rows": rows}))
 
 
+def memory_mb(field):
+    line, = (x for x in Path("/proc/self/status").read_text().splitlines() if x.startswith(field))
+    return round(int(line.split()[1]) / 1024)
+
+
+def scale(args):
+    """Time and memory of the whole path for a synthetic catalogue: 11 texts for each operation.
+
+    Texts are shuffled words of the train partition and vectors are noisy copies of real ones.
+    This measures speed only. It says nothing about quality in a large catalogue.
+    """
+    import uri_router_rs
+
+    draw, noise = random.Random(7), np.random.default_rng(7)
+    train, queries = load(args.data, "pl")
+    words = sorted({w for texts in train.values() for t in texts for w in t.split()})
+    real = np.concatenate([v for k, v in np.load(args.data / "e5-pl.npz").items() if k.startswith("train/")])
+    candidates = [{"uri": f"op://{n}", "description": " ".join(draw.sample(words, 6)),
+                   "examples": [" ".join(draw.sample(words, 6)) for _ in range(10)]} for n in range(args.size)]
+    vectors = real[noise.integers(len(real), size=args.size * 11)]
+    vectors += noise.normal(0, 0.02, vectors.shape).astype(np.float32)
+    start = time.perf_counter()
+    registry = uri_router_rs.load_catalogue(candidates)
+    load_ms = (time.perf_counter() - start) * 1000
+    index = SemanticIndex([c["uri"] for c in candidates], np.repeat(np.arange(args.size), 11), vectors, registry)
+    del candidates, train
+    without_model = memory_mb("VmRSS")
+    encoder = LightE5(args.models / "e5")
+    times = {"embedding": [], "lexical": [], "semantic and fusion": [], "all": []}
+    for text, _wanted in queries["dev"][:310]:
+        marks = [time.perf_counter()]
+        vector = encoder.embed("query: " + text)
+        marks.append(time.perf_counter())
+        lexical = [i["uri"] for i in uri_router_rs.route_loaded(text, registry, top_k=DEPTH)["ranked"]]
+        marks.append(time.perf_counter())
+        fuse(lexical, [i for i, _s in index.rank(vector, DEPTH)])
+        marks.append(time.perf_counter())
+        for name, ms in zip(times, [*np.diff(marks), marks[-1] - marks[0]]):
+            times[name].append(ms * 1000)
+    result = {"operations": args.size, "texts": args.size * 11, "queries": 300, "threads": 1, "lexical_index_ms": round(load_ms),
+              "ms": {k: {f"p{q}": round(float(np.percentile(v[10:], q)), 1) for q in (50, 95, 99)} for k, v in times.items()},
+              "rss_mb_without_model": without_model, "rss_mb": memory_mb("VmRSS"), "peak_mb": memory_mb("VmHWM")}
+    args.result.write_text(json.dumps(result))
+    print(json.dumps(result))
+
+
 def share(good, total):
     return {"good": good, "total": total, "percent": round(100 * good / total, 1) if total else None, "ci95": wilson(good, total)}
 
@@ -261,6 +310,31 @@ def calibrate(rows, wanted=0.99):
     return best
 
 
+def tokens(args):
+    """tokenizer.json and the SentencePiece file must give the same tokens for all requests of MASSIVE."""
+    from tokenizers import Tokenizer
+
+    old, new = Tokenizer.from_file(str(args.models / "e5/tokenizer.json")), LightE5(args.models / "e5")
+    texts = [json.loads(x)["utt"] for name in LANGS.values() for x in open(args.data / f"1.1/data/{name}.jsonl", encoding="utf-8")]
+    texts = ["query: " + " ".join(t.split()) for t in texts]
+    same = [t for t in texts if old.encode(t).ids == new.tokens(t)]
+    sample = same[::len(same) // 200]
+    ids = [np.array([old.encode(t).ids], dtype=np.int64) for t in sample]
+    vectors = []
+    for i in ids:
+        feed = {"input_ids": i, "attention_mask": np.ones_like(i), "token_type_ids": np.zeros_like(i)}
+        mean = new.session.run(None, {k: v for k, v in feed.items() if k in new.names})[0][0].mean(axis=0)
+        vectors.append((mean / np.linalg.norm(mean)).astype(np.float32))
+    train = np.load(args.data / "e5-pl.npz")
+    names = [k for k in train if k.startswith("train/")]
+    index = SemanticIndex(names, np.repeat(np.arange(len(names)), [len(train[k]) for k in names]),
+                          np.concatenate([train[k] for k in names]), "0" * 64)
+    ranked = sum(index.rank(v) == index.rank(new.embed(t)) for t, v in zip(sample, vectors))
+    result = {"texts": len(texts), "same_tokens": len(same), "rankings_compared": len(sample), "same_ranking_and_scores": ranked}
+    args.result.write_text(json.dumps(result))
+    print(result)
+
+
 def report(args):
     result = {"source": "AmazonScience/massive 1.1, CC BY 4.0", "languages": list(LANGS), "intents": 60 - HIDDEN,
               "intents_not_in_catalogue": HIDDEN, "test_requests_per_language": QUERIES["test"], "catalogues": {}}
@@ -286,6 +360,14 @@ def report(args):
             "session": session(rows, limit), "session_always_ask": session(rows, 9.0),
             "session_on_dev": session([r for g in parts["dev"].values() for r in g], limit),
             "ranking_ms_without_embedding": {f"p{q}": round(float(np.percentile(total, q)), 1) for q in (50, 95, 99)}}
+    result["selection_on_dev"] = {}
+    for path in sorted(args.data.glob("dev-*.json"), key=lambda path: int(path.stem.split("-")[1]) if path.stem[4:].isdigit() else -1):
+        if path.stem[4:].isdigit():
+            (name, methods), = json.loads(path.read_text()).items()
+            result["selection_on_dev"][name] = {m: {k: percent(cell["all"][k]) for k in ("@1", "@3", "@5")} for m, cell in methods.items()}
+    result["tokenizer"] = json.loads((args.data / "tokens.json").read_text())
+    sizes = sorted(args.data.glob("scale-*.json"), key=lambda path: int(path.stem.split("-")[1]))
+    result["scale"] = [json.loads(path.read_text()) for path in sizes]
     args.result.write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps({k: {"limit": v["limit_from_dev"],
                           "recall": {m: [x["percent"] for x in y.values()] for m, y in v["recall"].items()},
@@ -299,12 +381,13 @@ def report(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("embed", "select", "score", "report"))
+    parser.add_argument("command", choices=("embed", "select", "score", "scale", "tokens", "report"))
     parser.add_argument("--data", type=Path, required=True)
     for name in ("--models", "--router", "--result"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--lang", choices=LANGS)
     parser.add_argument("--part", choices=QUERIES, default="dev")
+    parser.add_argument("--size", type=int, default=1000)
     parser.add_argument("--examples", type=int, nargs="+", default=EXAMPLES)
     args = parser.parse_args()
     if args.router:
@@ -314,6 +397,12 @@ def main():
         return
     if args.command == "report":
         report(args)
+        return
+    if args.command == "tokens":
+        tokens(args)
+        return
+    if args.command == "scale":
+        scale(args)
         return
     if args.command == "score":
         args.examples, = args.examples

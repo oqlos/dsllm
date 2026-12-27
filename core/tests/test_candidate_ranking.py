@@ -5,7 +5,8 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from dsllm.candidate_ranking import SemanticIndex, certainty, fuse  # noqa: E402
+from dsllm.candidate_ranking import (  # noqa: E402
+    CandidateRanker, SemanticIndex, certainty, entry_label, entry_texts, fuse)
 
 
 def main():
@@ -13,6 +14,12 @@ def main():
     assert fuse([], ["b", "a"]) == ["b", "a"] and fuse(["a"], []) == ["a"]
     assert certainty(["a", "b"], [("a", 0.9), ("b", 0.8)]) > 0.09
     assert certainty(["b", "a"], [("a", 0.9), ("b", 0.8)]) == 0.0 == certainty([], [("a", 0.9)])
+    entry = {"uri": "proc://a", "desc": "Show", "triggers": ["show it"],
+             "recorded": [{"key": "examples", "value": {"en": ["show it"], "pl": ["pokaż"]}}]}
+    assert entry_texts(entry) == ["Show", "show it", "pokaż"] and entry_texts({"uri": "x"}) == ["x"]
+    assert [entry_label(entry, x) for x in ("pl", "de")] == ["pokaż", "Show"]
+    ranker = CandidateRanker(lambda _t: ["a", "b"], lambda _t: [("b", 0.9), ("a", 0.1)])
+    assert ranker.rank("x") == ["b", "a"] and CandidateRanker(lambda _t: ["a"]).rank("x") == ["a"]
     try:
         import numpy as np
     except ImportError:
@@ -23,6 +30,15 @@ def main():
     assert [i for i, _s in index.rank(np.array([0.5, 0.8, 0.1, 0], dtype=np.float32))] == ["b", "a", "c"]
     mixed = SemanticIndex(["a", "b"], [0, 0, 0, 0, 1], np.eye(4, dtype=np.float32)[[0, 0, 0, 1, 2]], "a" * 64)
     assert abs(dict(mixed.rank(np.array([0.9, 0.0, 0.5, 0], dtype=np.float32)))["a"] - 0.9) < 1e-6, "three nearest texts"
+    rng = np.random.default_rng(1)
+    owners = np.sort(np.r_[np.arange(400), rng.integers(400, size=3000)])
+    many = SemanticIndex([str(n) for n in range(400)], owners, rng.integers(-2, 3, size=(3400, 4)).astype(np.float32), "a" * 64)
+    for query in rng.integers(-2, 3, size=(50, 4)).astype(np.float32):
+        near = many.vectors @ query
+        slow = [np.sort(near[owners == n])[-3:].astype(float).mean() for n in range(400)]
+        expected = [str(n) for n in np.argsort(-np.array(slow), kind="stable")]
+        for top in (1, 40, None):
+            assert [i for i, _s in many.rank(query, top)] == expected[:top], "differs from the plain calculation"
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "index.npz"
         index.save(path)
