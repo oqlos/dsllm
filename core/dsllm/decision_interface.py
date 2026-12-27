@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import math
 import re
 from dataclasses import dataclass
 from typing import Any, Callable, Sequence
@@ -12,13 +11,12 @@ _SHA256 = re.compile(r"[0-9a-fA-F]{64}")
 
 
 def _is_unit(value: Any) -> bool:
-    """True for a real number in [0, 1]; NaN, infinity, bool and text are not."""
-    return (
-        isinstance(value, (int, float))
-        and not isinstance(value, bool)
-        and math.isfinite(value)
-        and 0.0 <= value <= 1.0
-    )
+    """True for a real number in [0, 1]; NaN, infinity, bool and text are not.
+
+    The range test runs first and is exact for any int, so 10**1000 is refused
+    without a float conversion. NaN and infinity fail the same comparison.
+    """
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and 0 <= value <= 1
 
 
 @dataclass(frozen=True)
@@ -29,9 +27,15 @@ class DecisionRequest:
     min_confidence: float = 0.5
 
     def validate(self) -> None:
-        if not self.prompt or not self.prompt.strip():
+        if not isinstance(self.prompt, str) or not self.prompt.strip():
             raise ValueError("prompt must be non-empty")
-        if not (1 <= len(self.choice_ids) <= 64) or len(set(self.choice_ids)) != len(self.choice_ids):
+        ids = self.choice_ids
+        if (
+            not isinstance(ids, tuple)
+            or not all(isinstance(item, str) and item for item in ids)
+            or not 1 <= len(ids) <= 64
+            or len(set(ids)) != len(ids)
+        ):
             raise ValueError("choice_ids must contain 1..64 unique opaque IDs")
         if not isinstance(self.registry_sha256, str) or not _SHA256.fullmatch(self.registry_sha256):
             raise ValueError("registry_sha256 must be a 64-hex SHA-256 digest")
@@ -58,6 +62,8 @@ class DecisionEngineAdapter:
         choice_id = raw.get("choice_id")
         if not isinstance(choice_id, str) or choice_id not in request.choice_ids:
             return self._abstain(request, "choice_not_in_allowlist", score)
+        if raw.get("registry_sha256", request.registry_sha256) != request.registry_sha256:
+            return self._abstain(request, "stale_registry", score)
         if not valid:
             return self._abstain(request, "invalid_score")
         if score < request.min_confidence:
@@ -90,7 +96,7 @@ def make_decision_request(
 ) -> DecisionRequest:
     req = DecisionRequest(
         prompt=prompt,
-        choice_ids=tuple(str(c) for c in choice_ids),
+        choice_ids=() if isinstance(choice_ids, str) else tuple(choice_ids),
         registry_sha256=registry_sha256,
         min_confidence=min_confidence,
     )
