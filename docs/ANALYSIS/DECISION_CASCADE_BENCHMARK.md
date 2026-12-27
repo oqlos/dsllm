@@ -11,7 +11,7 @@
   "updated": "2026-12-27",
   "source_revision": "554f1ef49cf546c917ba02312d6b93ab84397254",
   "priority": "P1",
-  "evidence": ["git:554f1ef49cf546c917ba02312d6b93ab84397254:performance/evidence/decision-cascade.json"]
+  "evidence": ["repo://oqlos/dsllm@554f1ef49cf546c917ba02312d6b93ab84397254/performance/evidence/decision-cascade.json"]
 }
 ---
 
