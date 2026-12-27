@@ -1,0 +1,230 @@
+{
+  "schema": "wellmanifest.report/manifest/v2",
+  "id": "candidate-ranking-benchmark",
+  "version": 1,
+  "title": "Wspólny ranking znajduje operację w trzech propozycjach w 82% próśb",
+  "owner": "oqlos/dsllm",
+  "kind": "analysis",
+  "created": "2026-12-27",
+  "updated": "2026-12-27",
+  "review_after": "2027-01-27",
+  "status": "draft",
+  "authority": "none",
+  "document": {
+    "path": "docs/ANALYSIS/CANDIDATE_RANKING_BENCHMARK.md",
+    "index_path": "docs/README.md",
+    "sha256": "57c645911d60155f5d894c94c35370deadf2e9390bbdd45995fcf280fa26065d"
+  },
+  "scope": {
+    "repositories": [
+      "oqlos/dsllm"
+    ],
+    "subjects": [
+      {
+        "id": "dsllm",
+        "repository": "oqlos/dsllm",
+        "revision": "08dca19bd849a2238e13932c54c460571ac63161"
+      }
+    ],
+    "exclusions": [
+      "No production traffic and no real user requests were evaluated."
+    ]
+  },
+  "coverage": {
+    "state": "partial",
+    "unit": "declared-check",
+    "expected": 10,
+    "observed": 8,
+    "checks": {
+      "PASS": 3,
+      "FAIL": 5,
+      "SKIP": 0,
+      "NOT_RUN": 2
+    }
+  },
+  "assessment": "failed",
+  "findings": [
+    {
+      "id": "recall",
+      "kind": "fact",
+      "text": "One list of three operations held the right one in 81.7 percent of requests with 20 examples for each language and in 72.9 percent with 5.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    },
+    {
+      "id": "examples-matter-most",
+      "kind": "fact",
+      "text": "On dev, more examples raised Recall@3 from 74 to 92 percent. The choice of fusion changed it by 1 to 3 points.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    },
+    {
+      "id": "always-ask",
+      "kind": "recommendation",
+      "text": "Do not accept a decision without a question. Collect phrases that people confirmed as candidates for reviewed examples.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ranking",
+      "kind": "test",
+      "subject_id": "dsllm",
+      "reference": "receipt:sha256:13705427368db5aed4b7c3b5b691093e8a6227f3150da33e6db784e4f18a45c6",
+      "sha256": "13705427368db5aed4b7c3b5b691093e8a6227f3150da33e6db784e4f18a45c6"
+    },
+    {
+      "id": "core-tests",
+      "kind": "test",
+      "subject_id": "dsllm",
+      "reference": "receipt:sha256:1a394733b0aa45d097ad7d79354b9d0ef54101dc0c7cd548df90dd273c74dd54",
+      "sha256": "1a394733b0aa45d097ad7d79354b9d0ef54101dc0c7cd548df90dd273c74dd54"
+    }
+  ],
+  "checks": [
+    {
+      "name": "recall-at-3",
+      "subject_id": "dsllm",
+      "result": "FAIL",
+      "execution": "real",
+      "reason": "One merged list of three held the right operation in 2134 of 2613 requests. The target is 98 percent.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    },
+    {
+      "name": "automatic-decisions",
+      "subject_id": "dsllm",
+      "result": "FAIL",
+      "execution": "real",
+      "reason": "84 of 90 decisions without a question were right, and 4 of 387 unknown requests were accepted. The targets are 99 percent and none.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    },
+    {
+      "name": "session-success",
+      "subject_id": "dsllm",
+      "result": "FAIL",
+      "execution": "real",
+      "reason": "2517 of 3000 sessions ended right. The target is 95 percent.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    },
+    {
+      "name": "questions-per-request",
+      "subject_id": "dsllm",
+      "result": "PASS",
+      "execution": "real",
+      "reason": "0.97 questions for each request. The target is at most 1.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    },
+    {
+      "name": "light-tokenizer",
+      "subject_id": "dsllm",
+      "result": "PASS",
+      "execution": "real",
+      "reason": "49563 of 49563 texts got the same tokens and 201 of 201 rankings were the same.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    },
+    {
+      "name": "ten-thousand-operations",
+      "subject_id": "dsllm",
+      "result": "FAIL",
+      "execution": "real",
+      "reason": "p95 was 302 ms on a busy computer. The target is 100 ms.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    },
+    {
+      "name": "semantic-memory",
+      "subject_id": "dsllm",
+      "result": "FAIL",
+      "execution": "real",
+      "reason": "The process used 319 MB for 100 operations and 559 MB for 10000. The target is 300 MB.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    },
+    {
+      "name": "core-tests",
+      "subject_id": "dsllm",
+      "result": "PASS",
+      "execution": "real",
+      "reason": "All 10 test files passed.",
+      "evidence_ids": [
+        "core-tests"
+      ]
+    },
+    {
+      "name": "speech",
+      "subject_id": "dsllm",
+      "result": "NOT_RUN",
+      "execution": "none",
+      "reason": "Only the text of answers was tested, no speech recognition.",
+      "evidence_ids": []
+    },
+    {
+      "name": "people",
+      "subject_id": "dsllm",
+      "result": "NOT_RUN",
+      "execution": "none",
+      "reason": "No person took part. The session figure assumes that a person finds the operation in the list.",
+      "evidence_ids": []
+    }
+  ],
+  "limitations": [
+    "MASSIVE holds requests to a home assistant, not to the products that will use the ranking.",
+    "Large catalogues are synthetic and measure time only.",
+    "Times come from a busy computer.",
+    "The test partition is used now. A changed method needs a new one."
+  ],
+  "next_actions": [
+    {
+      "description": "Study a store of confirmed phrases bound to registry revision, language and context.",
+      "owner": "oqlos/dsllm",
+      "resume_when": "This report is merged."
+    }
+  ],
+  "redaction": {
+    "state": "not_checked",
+    "evidence_ids": []
+  },
+  "publication": {
+    "state": "local",
+    "revision": null,
+    "pull_request": null,
+    "evidence_ids": []
+  },
+  "delivery": {
+    "plan": {
+      "schema": "wellmanifest.docs/delivery-plan/v1",
+      "repository": "oqlos/dsllm",
+      "owner": "oqlos/dsllm",
+      "scope": "repository",
+      "kind": "analysis",
+      "id": "candidate-ranking-benchmark",
+      "path": "docs/ANALYSIS/CANDIDATE_RANKING_BENCHMARK.md",
+      "index": "docs/README.md",
+      "standard_revision": "3c44d73f5c8c80d4db7c46777b9fc82439343d3f",
+      "policy_sha256": "40744f7fadc83d1b38ddd370f6dabd7de13d7b0ee718aaad79057a929b4c1239",
+      "authority": "read-only-placement-evidence",
+      "document_schema": "wellmanifest.docs/document/v2"
+    },
+    "plan_sha256": "d0a52b277a1cd4e1fe2d6a74073e8696bc51f64d3efe3ddbd62616437065d817"
+  },
+  "acceptance": {
+    "state": "pending",
+    "reference": null
+  }
+}
