@@ -11,4 +11,5 @@
 - [Decyzja bez poprawnej pewności jest wstrzymywana](BUGFIX/DECISION_SCORE_VALIDATION.md)
 - [Tanie etapy decyzji są bezpieczne, ale rozpoznają za mało próśb](ANALYSIS/DECISION_CASCADE_BENCHMARK.md)
 - [Wspólny ranking znajduje operację w trzech propozycjach w 82% próśb](ANALYSIS/CANDIDATE_RANKING_BENCHMARK.md)
+- [W symulacji potwierdzone zdania podnoszą trafność listy z 74% do 87%](ANALYSIS/CONFIRMED_PHRASES_AND_SCALE.md)
 - [Katalog błędów](README.md) / [errors/README.md](../errors/README.md)
