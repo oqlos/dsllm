@@ -15,6 +15,9 @@ RRF_K = 60
 SEMANTIC_WEIGHT = 2.0  # chosen on the dev partition, see performance/retrieval_benchmark.py
 NEAREST = 3
 MAX_TOKENS = 512
+SMALL = 5000  # texts; a larger catalogue uses the two-step search
+DIRECTIONS = 128
+SHORTLIST = 300
 
 
 class LightE5:
@@ -47,20 +50,50 @@ class LightE5:
         return (mean / np.linalg.norm(mean)).astype(np.float32)
 
 
+def _nearest_mean(near: Any, starts: Any, owners: Any) -> Any:
+    """Mean of the (at most) three best values of each owner. Changes `near`."""
+    import numpy as np
+
+    total, count = np.zeros(len(starts)), np.zeros(len(starts))
+    for _ in range(NEAREST):
+        best = np.maximum.reduceat(near, starts)
+        found = np.isfinite(best)
+        total[found] += best[found]
+        count += found
+        # Remove one text with the best value from each operation. Equal texts count one by one.
+        place = np.flatnonzero((near == best[owners]) & found[owners])
+        owner = owners[place]
+        near[place[np.r_[True, owner[1:] != owner[:-1]][:len(place)]]] = -np.inf
+    return total / count
+
+
 class SemanticIndex:
-    """Vectors of all texts of one registry revision."""
+    """Vectors of all texts of one registry revision.
 
-    def __init__(self, ids: Sequence[str], owners: Any, vectors: Any, registry_sha256: str):
-        import numpy
+    A large catalogue keeps two smaller copies instead of the full vectors: the main
+    directions for a first choice of SHORTLIST operations, and half precision to
+    measure those again. One byte for each dimension changed 3 to 7% of the first places.
+    """
 
-        self.np = numpy
-        self.ids, self.owners, self.vectors = list(ids), numpy.asarray(owners), vectors
-        self.registry_sha256 = registry_sha256
-        if len(self.owners) != len(vectors) or list(numpy.unique(self.owners)) != list(range(len(self.ids))):
+    def __init__(self, ids: Sequence[str], owners: Any, vectors: Any, registry_sha256: str, small: int = SMALL):
+        import numpy as np
+
+        self.np = np
+        self.ids, self.owners, self.registry_sha256 = list(ids), np.asarray(owners, dtype=np.int32), registry_sha256
+        if len(self.owners) != len(vectors) or list(np.unique(self.owners)) != list(range(len(self.ids))):
             raise ValueError("every operation needs a text and every text an operation")
-        if (numpy.diff(self.owners) < 0).any():
+        if (np.diff(self.owners) < 0).any():
             raise ValueError("texts of one operation must stand together")
-        self.starts = numpy.flatnonzero(numpy.r_[True, self.owners[1:] != self.owners[:-1]])
+        self.starts = np.flatnonzero(np.r_[True, self.owners[1:] != self.owners[:-1]])
+        self.basis = None
+        if len(vectors) <= small:
+            self.vectors = np.asarray(vectors, dtype=np.float32)
+            return
+        middle = vectors.mean(axis=0)
+        spread = vectors.T @ vectors / len(vectors) - np.outer(middle, middle)
+        self.basis = np.linalg.eigh(spread)[1][:, -DIRECTIONS:].astype(np.float32)
+        self.coarse = vectors @ self.basis
+        self.vectors = vectors.astype(np.float16)
 
     @classmethod
     def build(cls, encoder: Any, operations: Mapping[str, Sequence[str]], registry_sha256: str) -> SemanticIndex:
@@ -71,8 +104,9 @@ class SemanticIndex:
         return cls(list(operations), owners, numpy.stack(vectors), registry_sha256)
 
     def save(self, path: Path) -> None:
+        large = {} if self.basis is None else {"basis": self.basis, "coarse": self.coarse}
         self.np.savez(path, ids=self.np.array(self.ids), owners=self.owners, vectors=self.vectors,
-                      registry=self.np.array(self.registry_sha256))
+                      registry=self.np.array(self.registry_sha256), **large)
 
     @classmethod
     def load(cls, path: Path, registry_sha256: str) -> SemanticIndex:
@@ -81,24 +115,31 @@ class SemanticIndex:
         with numpy.load(path, allow_pickle=False) as data:
             if str(data["registry"]) != registry_sha256:
                 raise ValueError("the index belongs to another registry revision")
-            return cls([str(i) for i in data["ids"]], data["owners"], data["vectors"], registry_sha256)
+            vectors = data["vectors"]
+            index = cls([str(i) for i in data["ids"]], data["owners"], vectors, registry_sha256, small=len(vectors))
+            if "basis" in data:
+                index.vectors, index.basis = vectors, data["basis"]
+                index.coarse = data["coarse"]
+        return index
 
     def rank(self, query_vector: Any, top: int | None = None) -> list[tuple[str, float]]:
-        """The first `top` operations by the mean similarity of their (at most) three nearest texts."""
+        """The first `top` operations by the mean similarity of their (at most) three nearest texts.
+
+        A large catalogue returns at most SHORTLIST operations.
+        """
         np = self.np
-        near = self.vectors @ query_vector
-        total, count = np.zeros(len(self.ids)), np.zeros(len(self.ids))
-        for _ in range(NEAREST):
-            best = np.maximum.reduceat(near, self.starts)
-            found = np.isfinite(best)
-            total[found] += best[found]
-            count += found
-            # Remove one text with the best value from each operation. Equal texts count one by one.
-            place = np.flatnonzero((near == best[self.owners]) & found[self.owners])
-            owner = self.owners[place]
-            near[place[np.r_[True, owner[1:] != owner[:-1]][:len(place)]]] = -np.inf
-        score = total / count
-        return [(self.ids[n], float(score[n])) for n in np.argsort(-score, kind="stable")[:top]]
+        if self.basis is None:
+            score = _nearest_mean(self.vectors @ query_vector, self.starts, self.owners)
+            return [(self.ids[n], float(score[n])) for n in np.argsort(-score, kind="stable")[:top]]
+        rough = _nearest_mean(self.coarse @ (query_vector @ self.basis), self.starts, self.owners)
+        size = min(SHORTLIST, len(self.ids))
+        chosen = np.sort(np.argpartition(-rough, size - 1)[:size])
+        ends = np.r_[self.starts[1:], len(self.owners)]
+        lengths = ends[chosen] - self.starts[chosen]
+        rows = np.concatenate([np.arange(a, b) for a, b in zip(self.starts[chosen], ends[chosen])])
+        near = self.vectors[rows].astype(np.float32) @ query_vector
+        score = _nearest_mean(near, np.r_[0, np.cumsum(lengths)[:-1]], np.repeat(np.arange(size), lengths))
+        return [(self.ids[chosen[n]], float(score[n])) for n in np.argsort(-score, kind="stable")[:top]]
 
 
 def fuse(lexical: Sequence[str], semantic: Sequence[str], weight: float = SEMANTIC_WEIGHT) -> list[str]:

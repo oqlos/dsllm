@@ -1,0 +1,202 @@
+{
+  "schema": "wellmanifest.report/manifest/v2",
+  "id": "confirmed-phrases-and-scale",
+  "version": 1,
+  "title": "W symulacji potwierdzone zdania podnoszą trafność listy z 74% do 87%",
+  "owner": "oqlos/dsllm",
+  "kind": "analysis",
+  "created": "2026-12-27",
+  "updated": "2026-12-27",
+  "review_after": "2027-01-27",
+  "status": "draft",
+  "authority": "none",
+  "document": {
+    "path": "docs/ANALYSIS/CONFIRMED_PHRASES_AND_SCALE.md",
+    "index_path": "docs/README.md",
+    "sha256": "6e25ddfd791402a702679673689a9638a691ceee09a4dd5c0eebcb69bbf1336b"
+  },
+  "scope": {
+    "repositories": [
+      "oqlos/dsllm"
+    ],
+    "subjects": [
+      {
+        "id": "dsllm",
+        "repository": "oqlos/dsllm",
+        "revision": "10f1090dd792be14af6c4676019708e984e57a65"
+      }
+    ],
+    "exclusions": [
+      "No production traffic and no real user requests were evaluated."
+    ]
+  },
+  "coverage": {
+    "state": "partial",
+    "unit": "declared-check",
+    "expected": 7,
+    "observed": 6,
+    "checks": {
+      "PASS": 3,
+      "FAIL": 3,
+      "SKIP": 0,
+      "NOT_RUN": 1
+    }
+  },
+  "assessment": "failed",
+  "findings": [
+    {
+      "id": "learning",
+      "kind": "fact",
+      "text": "Confirmed phrases raised Recall@3 on dev from 74.3 to 86.6 percent after 4000 simulated requests.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    },
+    {
+      "id": "speed",
+      "kind": "fact",
+      "text": "The two-step search kept the first place in 600 of 600 requests. The median for 10000 operations fell from 121 to 62 ms.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    },
+    {
+      "id": "review-first",
+      "kind": "recommendation",
+      "text": "Collect confirmed phrases in the Fabless pilot and add them to manifests only after review.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ranking",
+      "kind": "test",
+      "subject_id": "dsllm",
+      "reference": "receipt:sha256:8d9d615019e1d9e2ef5091f2507ecb9ce836289f6e1fd74705eb829a67c99ceb",
+      "sha256": "8d9d615019e1d9e2ef5091f2507ecb9ce836289f6e1fd74705eb829a67c99ceb"
+    },
+    {
+      "id": "core-tests",
+      "kind": "test",
+      "subject_id": "dsllm",
+      "reference": "receipt:sha256:6d2b1c593e305b2d2f885a485f1396abd964601715f9cf5ecbceeb76b7ccad9f",
+      "sha256": "6d2b1c593e305b2d2f885a485f1396abd964601715f9cf5ecbceeb76b7ccad9f"
+    }
+  ],
+  "checks": [
+    {
+      "name": "learning-gain",
+      "subject_id": "dsllm",
+      "result": "PASS",
+      "execution": "real",
+      "reason": "Recall@3 on dev rose from 74.3 to 86.6 percent after 4000 simulated requests, and to 83.2 percent with 20 percent wrong confirmations.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    },
+    {
+      "name": "recall-at-3",
+      "subject_id": "dsllm",
+      "result": "FAIL",
+      "execution": "real",
+      "reason": "86.6 percent in the best simulated case. The target is 98 percent.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    },
+    {
+      "name": "two-step-search",
+      "subject_id": "dsllm",
+      "result": "PASS",
+      "execution": "real",
+      "reason": "The first place was the same in 600 of 600 requests and the first three in 599 of 600, for 34542 real texts.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    },
+    {
+      "name": "ten-thousand-operations",
+      "subject_id": "dsllm",
+      "result": "FAIL",
+      "execution": "real",
+      "reason": "p95 was 180 ms on a busy computer. The target is 100 ms.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    },
+    {
+      "name": "semantic-memory",
+      "subject_id": "dsllm",
+      "result": "FAIL",
+      "execution": "real",
+      "reason": "302 MB for 100 operations and 516 MB for 10000. The target is 300 MB.",
+      "evidence_ids": [
+        "ranking"
+      ]
+    },
+    {
+      "name": "core-tests",
+      "subject_id": "dsllm",
+      "result": "PASS",
+      "execution": "real",
+      "reason": "All 11 test files passed.",
+      "evidence_ids": [
+        "core-tests"
+      ]
+    },
+    {
+      "name": "people",
+      "subject_id": "dsllm",
+      "result": "NOT_RUN",
+      "execution": "none",
+      "reason": "The confirmations are simulated. No person took part.",
+      "evidence_ids": []
+    }
+  ],
+  "limitations": [
+    "The confirmations are simulated on requests to a home assistant.",
+    "Each confirmation entered at once, without the rule of two people.",
+    "Large catalogues are synthetic and measure time only.",
+    "Times come from a very busy computer."
+  ],
+  "next_actions": [
+    {
+      "description": "Collect confirmed phrases in the Fabless pilot and measure time on an idle computer.",
+      "owner": "oqlos/dsllm",
+      "resume_when": "The pilot has a screen or a voice channel."
+    }
+  ],
+  "redaction": {
+    "state": "not_checked",
+    "evidence_ids": []
+  },
+  "publication": {
+    "state": "local",
+    "revision": null,
+    "pull_request": null,
+    "evidence_ids": []
+  },
+  "delivery": {
+    "plan": {
+      "schema": "wellmanifest.docs/delivery-plan/v1",
+      "repository": "oqlos/dsllm",
+      "owner": "oqlos/dsllm",
+      "scope": "repository",
+      "kind": "analysis",
+      "id": "confirmed-phrases-and-scale",
+      "path": "docs/ANALYSIS/CONFIRMED_PHRASES_AND_SCALE.md",
+      "index": "docs/README.md",
+      "standard_revision": "3c44d73f5c8c80d4db7c46777b9fc82439343d3f",
+      "policy_sha256": "40744f7fadc83d1b38ddd370f6dabd7de13d7b0ee718aaad79057a929b4c1239",
+      "authority": "read-only-placement-evidence",
+      "document_schema": "wellmanifest.docs/document/v2"
+    },
+    "plan_sha256": "aaaa28a5b2b1b6118ba2b859a10147f903d1048db01fd7b1ce2ec941cc52aaef"
+  },
+  "acceptance": {
+    "state": "pending",
+    "reference": null
+  }
+}
