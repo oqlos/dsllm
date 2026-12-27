@@ -1,0 +1,8 @@
+test_cnc_contract.py rc=0
+test_cross_project_matrix.py rc=0
+test_decision_benchmark.py rc=0
+test_decision_cascade.py rc=0
+test_interaction_form_adapter.py rc=0
+test_portable_decision.py rc=0
+test_retention_policy.py rc=0
+test_studio_and_registry.py rc=0

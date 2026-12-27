@@ -1,0 +1,81 @@
+{
+ "schema": "oqlos.dsllm.decision-tuning/v1",
+ "base": "unsloth/functiongemma-270m-it@79eaaa84125b897f5a0ad6638362b864fec813ad",
+ "base_safetensors_sha256": "af4f8a7c4c5eb82291759fd828720c7bcfcb92a5274556d13dde3caccf5f427b",
+ "method": "LoRA r=16",
+ "tuned_gguf_sha256": "8423b0236f77b7f39192cd7300e9204e9db363713df73e6aa0d9929bafac724c",
+ "catalog_sha256": "ed816e648ec588e46321523b448d3dac49f07eb2959fc986fabc81b315faed8e",
+ "training": {
+  "samples": 425,
+  "epochs": 8,
+  "batch": 4,
+  "rate": 0.0002,
+  "seed": 17,
+  "loss": [
+   0.2607,
+   0.1838,
+   0.1521,
+   0.1433,
+   0.1093,
+   0.0987,
+   0.0977,
+   0.0825
+  ],
+  "seconds": 1968,
+  "peak_gpu_mb": 716
+ },
+ "without_threshold": {
+  "before": {
+   "calibration fixture": {
+    "right": 15,
+    "operations": 54,
+    "refused": 26,
+    "must_refuse": 57
+   },
+   "calibration manifest": {
+    "right": 18,
+    "operations": 55,
+    "refused": 2,
+    "must_refuse": 55
+   },
+   "final fixture": {
+    "right": 19,
+    "operations": 54,
+    "refused": 27,
+    "must_refuse": 60
+   },
+   "final manifest": {
+    "right": 22,
+    "operations": 50,
+    "refused": 2,
+    "must_refuse": 50
+   }
+  },
+  "after": {
+   "calibration fixture": {
+    "right": 19,
+    "operations": 54,
+    "refused": 8,
+    "must_refuse": 57
+   },
+   "calibration manifest": {
+    "right": 25,
+    "operations": 55,
+    "refused": 17,
+    "must_refuse": 55
+   },
+   "final fixture": {
+    "right": 20,
+    "operations": 54,
+    "refused": 11,
+    "must_refuse": 60
+   },
+   "final manifest": {
+    "right": 24,
+    "operations": 50,
+    "refused": 16,
+    "must_refuse": 50
+   }
+  }
+ }
+}
