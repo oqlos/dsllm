@@ -62,6 +62,57 @@ def main() -> None:
     res_low = low_adapter.decide(req)
     assert res_low["kind"] == "noul" and res_low["reason"] == "below_min_confidence"
 
+    # Unusable results abstain, also when the threshold is 0; Python and JS agree
+    digest = plan["registry_sha256"]
+    cases = [
+        ("NaN", float("nan")), ("Infinity", float("inf")), ("-Infinity", float("-inf")),
+        ("5", 5), ("-1", -1), ("true", True), ("'0.9'", "0.9"), ("null", None),
+    ]
+    for threshold in (0.0, 0.6):
+        request = make_decision_request("enable mouse", ["c_enable"], digest, min_confidence=threshold)
+        for _js, score in cases:
+            got = DecisionEngineAdapter(lambda _r, s=score: {"choice_id": "c_enable", "score": s}).decide(request)
+            assert (got["kind"], got["choice_id"], got["score"]) == ("noul", None, 0.0), (threshold, score, got)
+            assert got["reason"] == "invalid_score", (threshold, score, got)
+        for score in (0, 1, 0.75):
+            got = DecisionEngineAdapter(lambda _r, s=score: {"choice_id": "c_enable", "score": s}).decide(request)
+            assert got["kind"] == ("choice" if score >= threshold else "noul"), (threshold, score, got)
+
+    def offline(_request):
+        raise RuntimeError("offline")
+
+    failed = DecisionEngineAdapter(offline).decide(req)
+    assert failed["kind"] == "noul" and failed["reason"] == "backend_failed"
+    for junk in (None, [], "c_enable", 1):
+        got = DecisionEngineAdapter(lambda _r, j=junk: j).decide(req)
+        assert got["kind"] == "noul" and got["reason"] == "choice_not_in_allowlist", (junk, got)
+
+    for bad_digest in ("z" * 64, "0" * 63, "0" * 64 + "\n", None):
+        try:
+            make_decision_request("enable mouse", ["c_enable"], bad_digest)
+        except ValueError:
+            continue
+        raise AssertionError(f"Expected ValueError for digest {bad_digest!r}")
+    for bad_threshold in (float("nan"), float("inf"), -0.1, 1.1, True, "0.5"):
+        try:
+            make_decision_request("enable mouse", ["c_enable"], digest, min_confidence=bad_threshold)
+        except ValueError:
+            continue
+        raise AssertionError(f"Expected ValueError for threshold {bad_threshold!r}")
+
+    js_script = (
+        f"import {{ decideWithAllowlist as d }} from 'file://{ROOT}/js/portable-compiler.mjs';"
+        f"const scores = [{', '.join(js for js, _ in cases)}];"
+        "const ask = (score, min) => d({choice_ids: ['c_enable'], min_confidence: min}, {choice_id: 'c_enable', score});"
+        "const thrown = [NaN, Infinity, -0.1, 1.1, true, '0.5'].map(m => { try { ask(0.9, m); return false; } catch { return true; } });"
+        "console.log(JSON.stringify({bad: [0, 0.6].flatMap(m => scores.map(s => ask(s, m).reason)),"
+        " good: [ask(0.9, 0.6).kind, ask(0, 0).kind, ask(0.3, 0.6).reason, ask(0.9).kind], thrown}));"
+    )
+    js_out = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", js_script], text=True))
+    assert js_out["bad"] == ["invalid_score"] * (2 * len(cases)), js_out
+    assert js_out["good"] == ["choice", "choice", "below_min_confidence", "choice"], js_out
+    assert all(js_out["thrown"]), js_out
+
     print("PASS oqlos/dsllm portable compiler (Python+JS SHA-256 parity) & decision interface verified")
 
 

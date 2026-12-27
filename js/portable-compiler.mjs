@@ -58,13 +58,20 @@ export async function compilePlan(actions, registrySnapshot) {
   return { ...body, plan_sha256: await canonicalSha256(body) };
 }
 
+const isUnit = v => typeof v === 'number' && v >= 0 && v <= 1; // false for NaN
+
 export function decideWithAllowlist(request, rawResult) {
   const allow = new Set(request.choice_ids || []);
-  const minConf = Number(request.min_confidence ?? 0.5);
-  const score = Number.isFinite(Number(rawResult?.score)) ? Math.max(0, Math.min(1, Number(rawResult.score))) : 0;
+  const minConf = request.min_confidence ?? 0.5;
+  if (!isUnit(minConf)) throw new RangeError('min_confidence must be in [0, 1]');
+  const valid = isUnit(rawResult?.score);
+  const score = valid ? rawResult.score : 0;
   const choiceId = typeof rawResult?.choice_id === 'string' ? rawResult.choice_id : null;
   if (!choiceId || !allow.has(choiceId)) {
     return { schema: DECISION_SCHEMA, kind: 'noul', choice_id: null, score, registry_sha256: request.registry_sha256, reason: 'choice_not_in_allowlist' };
+  }
+  if (!valid) {
+    return { schema: DECISION_SCHEMA, kind: 'noul', choice_id: null, score, registry_sha256: request.registry_sha256, reason: 'invalid_score' };
   }
   if (score < minConf) {
     return { schema: DECISION_SCHEMA, kind: 'noul', choice_id: null, score, registry_sha256: request.registry_sha256, reason: 'below_min_confidence' };
