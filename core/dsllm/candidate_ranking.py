@@ -1,0 +1,108 @@
+"""One short ranking of operations from a lexical and a semantic order.
+
+The lexical order comes from dockuri/uri-router-rs. This module adds the E5 order
+and joins both with weighted Reciprocal Rank Fusion (the method of uritime/autonom).
+A ranking is a proposal. It never gives permission to run an operation.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping, Sequence
+from pathlib import Path
+from typing import Any
+
+RRF_K = 60
+SEMANTIC_WEIGHT = 2.0  # chosen on the dev partition, see performance/retrieval_benchmark.py
+NEAREST = 3
+MAX_TOKENS = 512
+
+
+class LightE5:
+    """multilingual-e5-small with its SentencePiece file. tokenizer.json needs about 230 MB more."""
+
+    def __init__(self, folder: Path, model: str = "model_int8.onnx", threads: int = 1):
+        import numpy
+        import onnxruntime
+        import sentencepiece
+
+        self.np = numpy
+        options = onnxruntime.SessionOptions()
+        options.intra_op_num_threads, options.inter_op_num_threads = threads, 1
+        self.session = onnxruntime.InferenceSession(str(folder / model), options, providers=["CPUExecutionProvider"])
+        self.names = {item.name for item in self.session.get_inputs()}
+        self.pieces = sentencepiece.SentencePieceProcessor(model_file=str(folder / "sentencepiece.bpe.model"))
+
+    def tokens(self, text: str) -> list[int]:
+        """The ids of the XLM-R vocabulary: <s>, pieces moved by one, </s>. Unknown is 3."""
+        return [0, *(i + 1 if i else 3 for i in self.pieces.encode(text))][:MAX_TOKENS - 1] + [2]
+
+    def embed(self, text: str) -> Any:
+        np = self.np
+        ids = np.array([self.tokens(text)], dtype=np.int64)
+        feed = {"input_ids": ids, "attention_mask": np.ones_like(ids), "token_type_ids": np.zeros_like(ids)}
+        mean = self.session.run(None, {k: v for k, v in feed.items() if k in self.names})[0][0].mean(axis=0)
+        return (mean / np.linalg.norm(mean)).astype(np.float32)
+
+
+class SemanticIndex:
+    """Vectors of all texts of one registry revision."""
+
+    def __init__(self, ids: Sequence[str], owners: Any, vectors: Any, registry_sha256: str):
+        import numpy
+
+        self.np = numpy
+        self.ids, self.owners, self.vectors = list(ids), numpy.asarray(owners), vectors
+        self.registry_sha256 = registry_sha256
+        if len(self.owners) != len(vectors) or list(numpy.unique(self.owners)) != list(range(len(self.ids))):
+            raise ValueError("every operation needs a text and every text an operation")
+        if (numpy.diff(self.owners) < 0).any():
+            raise ValueError("texts of one operation must stand together")
+        self.starts = numpy.flatnonzero(numpy.r_[True, self.owners[1:] != self.owners[:-1]])
+
+    @classmethod
+    def build(cls, encoder: Any, operations: Mapping[str, Sequence[str]], registry_sha256: str) -> SemanticIndex:
+        import numpy
+
+        owners = [n for n, texts in enumerate(operations.values()) for _ in texts]
+        vectors = [encoder.embed("passage: " + text) for texts in operations.values() for text in texts]
+        return cls(list(operations), owners, numpy.stack(vectors), registry_sha256)
+
+    def save(self, path: Path) -> None:
+        self.np.savez(path, ids=self.np.array(self.ids), owners=self.owners, vectors=self.vectors,
+                      registry=self.np.array(self.registry_sha256))
+
+    @classmethod
+    def load(cls, path: Path, registry_sha256: str) -> SemanticIndex:
+        import numpy
+
+        with numpy.load(path, allow_pickle=False) as data:
+            if str(data["registry"]) != registry_sha256:
+                raise ValueError("the index belongs to another registry revision")
+            return cls([str(i) for i in data["ids"]], data["owners"], data["vectors"], registry_sha256)
+
+    def rank(self, query_vector: Any) -> list[tuple[str, float]]:
+        """Operations by the mean similarity of their (at most) three nearest texts."""
+        np = self.np
+        near = self.vectors @ query_vector
+        order = np.lexsort((-near, self.owners))
+        position = np.arange(len(near)) - self.starts[self.owners[order]]
+        kept = order[position < NEAREST]
+        owners = self.owners[kept]
+        score = np.bincount(owners, near[kept]) / np.bincount(owners)
+        return [(self.ids[n], float(score[n])) for n in np.argsort(-score, kind="stable")]
+
+
+def fuse(lexical: Sequence[str], semantic: Sequence[str], weight: float = SEMANTIC_WEIGHT) -> list[str]:
+    """Weighted Reciprocal Rank Fusion. An operation missing from one order gets no points there."""
+    points: dict[str, float] = {}
+    for ranking, share in ((lexical, 1.0), (semantic, weight)):
+        for place, operation in enumerate(ranking, 1):
+            points[operation] = points.get(operation, 0.0) + share / (RRF_K + place)
+    return sorted(points, key=lambda operation: (-points[operation], operation))
+
+
+def certainty(lexical: Sequence[str], semantic: Sequence[tuple[str, float]]) -> float:
+    """Distance between the two best semantic scores, or 0 when the two orders disagree on the first place."""
+    if not lexical or not semantic or lexical[0] != semantic[0][0]:
+        return 0.0
+    return semantic[0][1] - (semantic[1][1] if len(semantic) > 1 else 0.0)
