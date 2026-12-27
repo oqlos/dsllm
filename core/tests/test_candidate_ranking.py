@@ -39,6 +39,21 @@ def main():
         expected = [str(n) for n in np.argsort(-np.array(slow), kind="stable")]
         for top in (1, 40, None):
             assert [i for i, _s in many.rank(query, top)] == expected[:top], "differs from the plain calculation"
+    # Two-step search: 6000 texts around 600 centres. The first places must match the exact ones.
+    centres = rng.normal(size=(600, 384))
+    texts = centres[np.repeat(np.arange(600), 10)] + rng.normal(size=(6000, 384)) * 0.6
+    texts = (texts / np.linalg.norm(texts, axis=1, keepdims=True)).astype(np.float32)
+    names, owners = [str(n) for n in range(600)], np.repeat(np.arange(600), 10)
+    exact, large = SemanticIndex(names, owners, texts, "a" * 64, small=6000), SemanticIndex(names, owners, texts, "a" * 64)
+    assert exact.basis is None and large.basis is not None and large.vectors.dtype == np.float16
+    for n in range(0, 600, 20):
+        query = (centres[n] / np.linalg.norm(centres[n])).astype(np.float32)
+        one, two = exact.rank(query, 1)[0], large.rank(query, 1)[0]
+        assert one[0] == two[0] == str(n) and abs(one[1] - two[1]) < 0.001
+    with tempfile.TemporaryDirectory() as folder:
+        large.save(Path(folder) / "large.npz")
+        again = SemanticIndex.load(Path(folder) / "large.npz", "a" * 64)
+        assert again.rank(query) == large.rank(query) and len(again.rank(query)) == 300
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "index.npz"
         index.save(path)

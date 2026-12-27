@@ -5,6 +5,8 @@
   select: python performance/retrieval_benchmark.py select --data DIR --result FILE
   score:  python performance/retrieval_benchmark.py score --data DIR --router DIR --part test --lang pl --examples 5 --result FILE
   scale:  python performance/retrieval_benchmark.py scale --data DIR --models DIR --router DIR --size 10000 --result FILE
+  learn:  python performance/retrieval_benchmark.py learn --data DIR --router DIR --mistakes 0.05 --result FILE
+  two-step: python performance/retrieval_benchmark.py two-step --data DIR --result FILE
   tokens: python performance/retrieval_benchmark.py tokens --data DIR --models DIR --result FILE
   report: python performance/retrieval_benchmark.py report --data DIR --result FILE
 
@@ -260,7 +262,7 @@ def scale(args):
     registry = uri_router_rs.load_catalogue(candidates)
     load_ms = (time.perf_counter() - start) * 1000
     index = SemanticIndex([c["uri"] for c in candidates], np.repeat(np.arange(args.size), 11), vectors, registry)
-    del candidates, train
+    del candidates, train, vectors, real, words
     without_model = memory_mb("VmRSS")
     encoder = LightE5(args.models / "e5")
     times = {"embedding": [], "lexical": [], "semantic and fusion": [], "all": []}
@@ -279,6 +281,95 @@ def scale(args):
               "rss_mb_without_model": without_model, "rss_mb": memory_mb("VmRSS"), "peak_mb": memory_mb("VmHWM")}
     args.result.write_text(json.dumps(result))
     print(json.dumps(result))
+
+
+def two_step(args):
+    """Compare the two-step search with the exact one on all real training texts, ten for each operation.
+
+    `all-LANG-PART.npz` hold their vectors (`v`) and intents (`i`).
+    """
+    parts = [np.load(path) for path in sorted(args.data.glob("all-*-?.npz"))]
+    vectors, intents = np.concatenate([p["v"] for p in parts]), np.concatenate([p["i"] for p in parts])
+    order = np.argsort(intents, kind="stable")
+    vectors, owners = vectors[order], np.arange(len(order)) // 10
+    names = [str(n) for n in range(owners[-1] + 1)]
+    exact = SemanticIndex(names, owners, vectors, "0" * 64, small=len(vectors))
+    fast = SemanticIndex(names, owners, vectors, "0" * 64)
+    asked = np.concatenate([np.load(args.data / f"e5-{lang}.npz")["dev"][:200] for lang in LANGS])
+    same, times = {1: 0, 3: 0, 10: 0}, {"exact": [], "two steps": []}
+    for vector in asked:
+        found = []
+        for name, index in (("exact", exact), ("two steps", fast)):
+            start = time.perf_counter()
+            found.append([i for i, _s in index.rank(vector, 10)])
+            times[name].append((time.perf_counter() - start) * 1000)
+        for k in same:
+            same[k] += len(set(found[0][:k]) & set(found[1][:k])) == k
+    result = {"operations": len(names), "texts": len(vectors), "queries": len(asked), "same_first_places": {f"@{k}": v for k, v in same.items()},
+              "ms": {k: {f"p{q}": round(float(np.percentile(v, q)), 1) for q in (50, 95)} for k, v in times.items()},
+              "vectors_mb": {"exact": round(vectors.nbytes / 1e6), "two steps": round((fast.vectors.nbytes + fast.coarse.nbytes) / 1e6)}}
+    args.result.write_text(json.dumps(result))
+    print(json.dumps(result))
+
+
+def learn(args):
+    """How far confirmed phrases raise Recall@3 on dev, and what wrong confirmations cost.
+
+    The catalogue starts with five examples for each language. People send new requests of the
+    train partition. A person confirms the right operation when it is in the first three.
+    With the share `args.mistakes` the person confirms another of the three.
+    """
+    import uri_router_rs
+
+    draw = random.Random(11)
+    start, dev = {}, []
+    vectors = {lang: np.load(args.data / f"e5-{lang}.npz") for lang in LANGS}
+    stream, used = [], set()
+    for lang, name in LANGS.items():
+        train, queries = load(args.data, lang)
+        for intent, own in train.items():
+            first = start.setdefault(intent, [(described(intent), vectors["pl"][f"train/{intent}"][0])])
+            first += list(zip(own[:5], vectors[lang][f"train/{intent}"][1:6]))
+            used |= {(lang, t) for t in own[:5]}
+        dev += [(t, w, v) for (t, w), v in zip(queries["dev"], vectors[lang]["dev"]) if w]
+        rows = [json.loads(x) for x in open(args.data / f"1.1/data/{name}.jsonl", encoding="utf-8")]
+        rows = sorted((x["intent"], x["id"], x["utt"]) for x in rows if x["partition"] == "train")
+        for part in range(3):
+            with np.load(args.data / f"all-{name}-{part}.npz") as data:
+                stream += [(t, i, v) for (i, _d, t), v in zip(rows[part::3], data["v"]) if i in train and (lang, t) not in used]
+    draw.shuffle(stream)
+
+    def ranker(texts):
+        candidates = [{"uri": i, "description": t[0][0], "examples": [x for x, _v in t[1:]]} for i, t in texts.items()]
+        registry = uri_router_rs.load_catalogue(candidates)
+        owners = np.repeat(np.arange(len(texts)), [len(t) for t in texts.values()])
+        index = SemanticIndex(list(texts), owners, np.stack([v for t in texts.values() for _x, v in t]), registry)
+
+        def rank(text, vector):
+            lexical = [i["uri"] for i in uri_router_rs.route_loaded(text, registry, top_k=len(texts))["ranked"]]
+            return fuse(lexical, [i for i, _s in index.rank(vector)])[:3]
+        return rank
+
+    texts, steps, seen, added, wrong = {i: list(t) for i, t in start.items()}, [], 0, 0, 0
+    for target in (0, 250, 500, 1000, 2000, 4000):
+        while seen < target:  # the ranking changes after each review, not after each answer
+            rank = ranker(texts)
+            batch = stream[seen:min(seen + 250, target)]
+            for text, intent, vector in batch:
+                first = rank(text, vector)
+                if intent in first:
+                    chosen = intent
+                    if draw.random() < args.mistakes:
+                        chosen = draw.choice([i for i in first if i != intent])
+                        wrong += 1
+                    texts[chosen].append((text, vector))
+                    added += 1
+            seen += len(batch)
+        rank = ranker(texts)
+        good = sum(w in rank(t, v) for t, w, v in dev)
+        steps.append({"requests": target, "confirmed": added, "wrong": wrong, "recall_at_3": share(good, len(dev))})
+        print(args.mistakes, steps[-1]["requests"], added, wrong, steps[-1]["recall_at_3"]["percent"], flush=True)
+    args.result.write_text(json.dumps({"mistakes": args.mistakes, "steps": steps}))
 
 
 def share(good, total):
@@ -335,6 +426,15 @@ def tokens(args):
     print(result)
 
 
+def summary(args):
+    """Evidence of docs/ANALYSIS/CONFIRMED_PHRASES_AND_SCALE.md."""
+    sizes = sorted(args.data.glob("scale-*.json"), key=lambda path: int(path.stem.split("-")[1]))
+    result = {"confirmed_phrases_on_dev": [json.loads(path.read_text()) for path in sorted(args.data.glob("learn-*.json"))],
+              "two_step_search": json.loads((args.data / "two-step.json").read_text()),
+              "scale": [json.loads(path.read_text()) for path in sizes]}
+    args.result.write_text(json.dumps(result, indent=1) + "\n")
+
+
 def report(args):
     result = {"source": "AmazonScience/massive 1.1, CC BY 4.0", "languages": list(LANGS), "intents": 60 - HIDDEN,
               "intents_not_in_catalogue": HIDDEN, "test_requests_per_language": QUERIES["test"], "catalogues": {}}
@@ -381,12 +481,13 @@ def report(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("embed", "select", "score", "scale", "tokens", "report"))
+    parser.add_argument("command", choices=("embed", "select", "score", "scale", "learn", "two-step", "tokens", "report", "summary"))
     parser.add_argument("--data", type=Path, required=True)
     for name in ("--models", "--router", "--result"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--lang", choices=LANGS)
     parser.add_argument("--part", choices=QUERIES, default="dev")
+    parser.add_argument("--mistakes", type=float, default=0.0)
     parser.add_argument("--size", type=int, default=1000)
     parser.add_argument("--examples", type=int, nargs="+", default=EXAMPLES)
     args = parser.parse_args()
@@ -397,6 +498,15 @@ def main():
         return
     if args.command == "report":
         report(args)
+        return
+    if args.command == "summary":
+        summary(args)
+        return
+    if args.command == "learn":
+        learn(args)
+        return
+    if args.command == "two-step":
+        two_step(args)
         return
     if args.command == "tokens":
         tokens(args)
