@@ -1,0 +1,384 @@
+{
+ "held_out_requests": 5922,
+ "recall": {
+  "lexical": {
+   "@1": {
+    "good": 2233,
+    "total": 5025,
+    "percent": 44.4,
+    "ci95": [
+     0.431,
+     0.458
+    ]
+   },
+   "@3": {
+    "good": 3189,
+    "total": 5025,
+    "percent": 63.5,
+    "ci95": [
+     0.621,
+     0.648
+    ]
+   },
+   "@5": {
+    "good": 3549,
+    "total": 5025,
+    "percent": 70.6,
+    "ci95": [
+     0.694,
+     0.719
+    ]
+   }
+  },
+  "E5": {
+   "@1": {
+    "good": 2579,
+    "total": 5025,
+    "percent": 51.3,
+    "ci95": [
+     0.499,
+     0.527
+    ]
+   },
+   "@3": {
+    "good": 3650,
+    "total": 5025,
+    "percent": 72.6,
+    "ci95": [
+     0.714,
+     0.739
+    ]
+   },
+   "@5": {
+    "good": 4032,
+    "total": 5025,
+    "percent": 80.2,
+    "ci95": [
+     0.791,
+     0.813
+    ]
+   }
+  },
+  "merged": {
+   "@1": {
+    "good": 2598,
+    "total": 5025,
+    "percent": 51.7,
+    "ci95": [
+     0.503,
+     0.531
+    ]
+   },
+   "@3": {
+    "good": 3673,
+    "total": 5025,
+    "percent": 73.1,
+    "ci95": [
+     0.719,
+     0.743
+    ]
+   },
+   "@5": {
+    "good": 4047,
+    "total": 5025,
+    "percent": 80.5,
+    "ci95": [
+     0.794,
+     0.816
+    ]
+   }
+  }
+ },
+ "models": {
+  "d1-2b": {
+   "dev_requests": 90,
+   "test_requests": 150,
+   "limits_from_dev": {
+    "model": 0.9404744067737852,
+    "baseline": 0.02595
+   },
+   "baseline_with_limit": {
+    "recognised": {
+     "good": 6,
+     "total": 132,
+     "percent": 4.5,
+     "ci95": [
+      0.021,
+      0.096
+     ]
+    },
+    "wrong_operation": {
+     "good": 0,
+     "total": 132,
+     "percent": 0.0,
+     "ci95": [
+      0.0,
+      0.028
+     ]
+    },
+    "unknown_accepted": {
+     "good": 0,
+     "total": 18,
+     "percent": 0.0,
+     "ci95": [
+      0.0,
+      0.176
+     ]
+    }
+   },
+   "model_with_limit": {
+    "recognised": {
+     "good": 36,
+     "total": 132,
+     "percent": 27.3,
+     "ci95": [
+      0.204,
+      0.354
+     ]
+    },
+    "wrong_operation": {
+     "good": 0,
+     "total": 132,
+     "percent": 0.0,
+     "ci95": [
+      0.0,
+      0.028
+     ]
+    },
+    "unknown_accepted": {
+     "good": 0,
+     "total": 18,
+     "percent": 0.0,
+     "ci95": [
+      0.0,
+      0.176
+     ]
+    }
+   },
+   "first_of_ranking_always": {
+    "recognised": {
+     "good": 66,
+     "total": 132,
+     "percent": 50.0,
+     "ci95": [
+      0.416,
+      0.584
+     ]
+    },
+    "wrong_operation": {
+     "good": 66,
+     "total": 132,
+     "percent": 50.0,
+     "ci95": [
+      0.416,
+      0.584
+     ]
+    },
+    "unknown_accepted": {
+     "good": 18,
+     "total": 18,
+     "percent": 100.0,
+     "ci95": [
+      0.824,
+      1.0
+     ]
+    }
+   },
+   "model_always": {
+    "recognised": {
+     "good": 77,
+     "total": 132,
+     "percent": 58.3,
+     "ci95": [
+      0.498,
+      0.664
+     ]
+    },
+    "wrong_operation": {
+     "good": 12,
+     "total": 132,
+     "percent": 9.1,
+     "ci95": [
+      0.053,
+      0.152
+     ]
+    },
+    "unknown_accepted": {
+     "good": 1,
+     "total": 18,
+     "percent": 5.6,
+     "ci95": [
+      0.01,
+      0.258
+     ]
+    }
+   },
+   "ms": {
+    "p50": 11621,
+    "p95": 36114
+   }
+  },
+  "qwen35-4b": {
+   "dev_requests": 90,
+   "test_requests": 150,
+   "limits_from_dev": {
+    "model": null,
+    "baseline": 0.02595
+   },
+   "baseline_with_limit": {
+    "recognised": {
+     "good": 6,
+     "total": 132,
+     "percent": 4.5,
+     "ci95": [
+      0.021,
+      0.096
+     ]
+    },
+    "wrong_operation": {
+     "good": 0,
+     "total": 132,
+     "percent": 0.0,
+     "ci95": [
+      0.0,
+      0.028
+     ]
+    },
+    "unknown_accepted": {
+     "good": 0,
+     "total": 18,
+     "percent": 0.0,
+     "ci95": [
+      0.0,
+      0.176
+     ]
+    }
+   },
+   "model_with_limit": {
+    "recognised": {
+     "good": 0,
+     "total": 132,
+     "percent": 0.0,
+     "ci95": [
+      0.0,
+      0.028
+     ]
+    },
+    "wrong_operation": {
+     "good": 0,
+     "total": 132,
+     "percent": 0.0,
+     "ci95": [
+      0.0,
+      0.028
+     ]
+    },
+    "unknown_accepted": {
+     "good": 0,
+     "total": 18,
+     "percent": 0.0,
+     "ci95": [
+      0.0,
+      0.176
+     ]
+    }
+   },
+   "first_of_ranking_always": {
+    "recognised": {
+     "good": 66,
+     "total": 132,
+     "percent": 50.0,
+     "ci95": [
+      0.416,
+      0.584
+     ]
+    },
+    "wrong_operation": {
+     "good": 66,
+     "total": 132,
+     "percent": 50.0,
+     "ci95": [
+      0.416,
+      0.584
+     ]
+    },
+    "unknown_accepted": {
+     "good": 18,
+     "total": 18,
+     "percent": 100.0,
+     "ci95": [
+      0.824,
+      1.0
+     ]
+    }
+   },
+   "model_always": {
+    "recognised": {
+     "good": 83,
+     "total": 132,
+     "percent": 62.9,
+     "ci95": [
+      0.544,
+      0.706
+     ]
+    },
+    "wrong_operation": {
+     "good": 28,
+     "total": 132,
+     "percent": 21.2,
+     "ci95": [
+      0.151,
+      0.289
+     ]
+    },
+    "unknown_accepted": {
+     "good": 6,
+     "total": 18,
+     "percent": 33.3,
+     "ci95": [
+      0.163,
+      0.563
+     ]
+    }
+   },
+   "ms": {
+    "p50": 707,
+    "p95": 1006
+   }
+  }
+ },
+ "baseline_on_all_requests": {
+  "limit": 0.02595,
+  "recognised": {
+   "good": 471,
+   "total": 5025,
+   "percent": 9.4,
+   "ci95": [
+    0.086,
+    0.102
+   ]
+  },
+  "wrong_operation": {
+   "good": 34,
+   "total": 5025,
+   "percent": 0.7,
+   "ci95": [
+    0.005,
+    0.009
+   ]
+  },
+  "unknown_accepted": {
+   "good": 15,
+   "total": 897,
+   "percent": 1.7,
+   "ci95": [
+    0.01,
+    0.027
+   ]
+  }
+ },
+ "ranking_ms": {
+  "p50": 21.2,
+  "p95": 72.6
+ }
+}

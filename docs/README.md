@@ -12,4 +12,5 @@
 - [Tanie etapy decyzji są bezpieczne, ale rozpoznają za mało próśb](ANALYSIS/DECISION_CASCADE_BENCHMARK.md)
 - [Wspólny ranking znajduje operację w trzech propozycjach w 82% próśb](ANALYSIS/CANDIDATE_RANKING_BENCHMARK.md)
 - [W symulacji potwierdzone zdania podnoszą trafność listy z 74% do 87%](ANALYSIS/CONFIRMED_PHRASES_AND_SCALE.md)
+- [Model d1 rozpoznaje więcej próśb bez nowych pomyłek, ale odpowiada 12 sekund](ANALYSIS/ADVISORY_MODEL_BENCHMARK.md)
 - [Katalog błędów](README.md) / [errors/README.md](../errors/README.md)
