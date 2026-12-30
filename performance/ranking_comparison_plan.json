@@ -1,0 +1,50 @@
+{
+  "schema": "dsllm.ranking-comparison-plan/v1",
+  "status": "draft",
+  "runs": "NOT_RUN",
+  "start_requires": ["dataset_accepted", "plan_accepted", "versions_and_licences_recorded", "owner_start_order"],
+  "case_fields": {
+    "id": "opaque, stable",
+    "text": "request as a person wrote it, without secrets and personal data",
+    "lang": ["pl", "en", "de"],
+    "origin": "project or channel, coded",
+    "author": "coded person",
+    "group": "one original request with all its paraphrases and translations",
+    "class": ["known", "unknown", "ambiguous"],
+    "accepted_operations": "one or more for known, empty for unknown",
+    "unknown_kind": ["near_catalogue", "other_domain", "several_operations", "not_a_request"],
+    "labels": "two independent labels and, if they differ, the decision of a third person"
+  },
+  "splits": {
+    "examples": {"use": "catalogue examples"},
+    "dev": {"use": "choice of settings"},
+    "calibration": {"use": "acceptance limit", "unknown_groups_min": 1000},
+    "test": {"use": "one reading", "known_groups_min": 1500, "unknown_groups_min": 1022},
+    "rule": "a group, an author and near-duplicate texts belong to one split only"
+  },
+  "examples_per_operation_and_language": [5, 20, 50],
+  "example_draws": 3,
+  "stages": [
+    {"id": "R0", "ranker": "lexical", "order": 1},
+    {"id": "R1", "ranker": "E5 small", "order": 1, "baseline": true},
+    {"id": "R2", "ranker": "Qwen3 Embedding 0.6B", "order": 1},
+    {"id": "R3", "ranker": "lexical + R1", "order": 1},
+    {"id": "R4", "ranker": "lexical + R2", "order": 1},
+    {"id": "V1", "ranker": "Qwen3 Reranker 0.6B on the first ten of the better of R3 and R4", "order": 2},
+    {"id": "G1", "ranker": "generative model", "order": 3, "blocked_until": "recall@5 lower bound is at least 0.90 and the owner orders it"}
+  ],
+  "statistics": {
+    "unit": "one request per group",
+    "interval": "two-sided 95%, Clopper-Pearson",
+    "comparison": "paired, exact McNemar test; interval of the difference by bootstrap over groups",
+    "correction": "Holm over R4 against R3 and V1 against its input"
+  },
+  "criteria": {
+    "primary": {"metric": "recall@3", "examples": 20, "adopt_if": "gain of at least 0.03 and lower bound of the gain above 0"},
+    "false_admission": {"metric": "unknown requests accepted without a question", "upper_bound_max": 0.01, "later_target": 0.001},
+    "accepted_precision": {"lower_bound_min": 0.99, "accepted_cases_min": 368},
+    "languages": "each language is reported; a loss above 0.03 in one language blocks adoption",
+    "ranking_p95_ms_max": 500
+  },
+  "zero_error_sample_sizes": {"0.01": [368, 555, 720, 874, 1022], "0.001": [3688, 5570, 7223, 8765, 10239]}
+}
