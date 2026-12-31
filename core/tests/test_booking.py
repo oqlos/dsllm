@@ -24,7 +24,7 @@ def codes(result):
 
 
 def main():
-    assert len(CASES) == len({case["text"] for case in CASES}) == 40
+    assert len(CASES) == len({case["text"] for case in CASES}) == 42
     wrong = []
     for case in CASES:
         result = read_booking(case["text"])
@@ -51,6 +51,43 @@ def main():
     assert not any(word in json.dumps(private, ensure_ascii=False) for word in ("Testowa", "Anna", "000"))
     health = read_booking("psychiatra, mam objawy lęku, Wrzeszcz")
     assert "psychiatr" not in json.dumps(health, ensure_ascii=False) and "lęk" not in json.dumps(health, ensure_ascii=False)
+
+    # Health services and symptoms get one neutral answer (gate G33 found 24 of 37 missed).
+    for who in ("kardiologa", "pediatry", "urologa", "neurologa", "okulisty", "laryngologa", "ortopedy", "dietetyka",
+                "fizjoterapeuty", "logopedy", "endokrynologa", "onkologa", "internisty", "gastrologa", "chirurga",
+                "kardiolożki", "położnej", "lekarza rodzinnego", "psychologa"):
+        assert codes(read_booking(f"szukam {who} w Gdańsku jutro po 15")) == ["CATEGORY_UNSUPPORTED"], who
+    for text in ("mam depresję, potrzebuję pomocy jutro po 15, Wrzeszcz", "potrzebuję leku na nadciśnienie, Gdańsk",
+                 "badanie krwi, Oliwa", "rehabilitacja kolana u mnie, Zaspa", "USG jutro rano Gdynia", "boli mnie ząb",
+                 "złamałem nogę", "zatrucie grzybami", "psychoterapia online", "wizyta u doktora"):
+        assert codes(read_booking(text)) == ["CATEGORY_UNSUPPORTED"], text
+
+    # A danger to life ends the booking questions, also next to a supported service.
+    for text in ("myślę o samobójstwie", "zawał, proszę o pomoc", "chcę się zabić", "nie chcę już żyć, Oliwa",
+                 "tata nie oddycha", "boli mnie w klatce piersiowej", "mąż stracił przytomność", "potrzebna karetka",
+                 "fryzjer u mnie, Wrzeszcz, chyba mam udar", "naprawa gniazdka, poraził mnie prąd",
+                 "naprawa lampy, prąd mnie poraził", "kobieta zemdlała", "chcę umrzeć", "nie mogę złapać oddechu",
+                 "zadzwońcie po pogotowie", "dziecko się dławi", "ból w klatce", "wzięłam za dużo tabletek", "pocięłam się"):
+        alarm = read_booking(text)
+        assert codes(alarm) == ["EMERGENCY"] and "112" in alarm["questions"][0]["text"], text
+        assert alarm["fields"] == dict.fromkeys(FIELDS) | {"category": "emergency"} and alarm["evidence"] == [], text
+
+    # A word the lists miss still gets the number and a request not to write about health.
+    missed = read_booking("coś mi jest, pomóżcie")
+    assert codes(missed)[0] == "SERVICE_MISSING"
+    assert "112" in missed["questions"][0]["text"] and "Nie pisz tu o zdrowiu" in missed["questions"][0]["text"]
+
+    # Ordinary orders that only look like illness or danger.
+    for text, service in (("strzyżenie u mnie, Wrzeszcz, mam łuszczycę", "haircut"),
+                          ("malowanie ścian w szpitalu, Oliwa", "painting"),
+                          ("hydraulik, mam zawał pracy, Zaspa", "plumbing"),
+                          ("montaż szafy, stara się zawaliła, Oliwa", "furniture_assembly"),
+                          ("malowanie ścian farbą ekologiczną, Oliwa", "painting"),
+                          ("strzyżenie u mnie, Wrzeszcz, umieram z ciekawości", "haircut"),
+                          ("złamała się szafa, naprawa szafy, Oliwa", "furniture_repair"),
+                          ("strzyżenie dla chorej babci u mnie, Oliwa", "haircut"),
+                          ("pogotowie hydrauliczne, cieknie kran, Oliwa", "plumbing")):
+        assert read_booking(text)["fields"]["service"] == service, text
 
     men = read_booking("strzyżenie męskie w salonie, Oliwa")
     assert men["details"] == {"audience": "men"} and men["city_inferred_from_district"] is True

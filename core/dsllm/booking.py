@@ -6,7 +6,9 @@ intake contract of Fabless (FBB-01) reads the time from the same message, and pr
 only from a provider. `fields` has the names that contract takes.
 
 The result quotes only words from the vocabulary, so a street, a name or a symptom in the
-message does not travel further. Nothing here authorises a search, a message or a booking.
+message does not travel further. A message about a danger to life gets the category
+`emergency` and one answer with the number 112. The words for it are a closed list too, so
+some such messages will be missed. Nothing here authorises a search, a message or a booking.
 """
 
 from __future__ import annotations
@@ -17,6 +19,7 @@ from typing import Any
 
 SCHEMA = "oqlos.dsllm.booking-fields/v1"
 UNSUPPORTED = "unsupported"
+EMERGENCY = "emergency"
 MODES = ("HOME", "PROVIDER")
 
 # (category, service, pattern). `None` as service: the trade is known, the service is not.
@@ -37,8 +40,29 @@ SERVICES: tuple[tuple[str, str | None, str], ...] = (
 _OTHER = re.compile(
     r"\b(?:(?:strzyzeni\w+|ostrzyc)\s+(?:\w+\s+)?(?:ps[aiu]\w*|kot\w*|trawnik\w*|zywoplot\w*|owc\w+|owiec)"
     r"|malowani\w+\s+paznokc\w+|manicure|pedicure|masaz\w*"
-    r"|stomatolog\w*|dentyst\w*|psycholog\w*|psychiatr\w*|psychoterapeut\w*|terapeut\w*|seksuolog\w*"
-    r"|lekar\w+|ginekolog\w*|dermatolog\w*|recept[aeyę]\b|e-recept\w+)\b"
+    r"|stomatolog\w*|dentyst\w*|psycholog\w*|psychiatr\w*|\w*terapeut\w*|\w*terapi\w*|seksuolog\w*"
+    r"|lekar\w+|ginekolog\w*|dermatolog\w*|recept[aeyę]\b|e-recept\w+"
+    # Every other "-log" and "-lożka" is a specialist too, and none of them is a hairdresser or a craftsman.
+    r"|\w{2,}olo(?:g|ga|gu|gowi|giem|dzy|gow|gom|gami|gach|zka|zki|zke|zko|zce|zek)"
+    r"|pediatr\w*|geriatr\w*|ortoped\w*|okulist\w*|optometryst\w*|internist\w*|chirurg\w*"
+    r"|dietety\w+|rehabilita\w+|logoped\w*|polozn(?:a|ej|e|ych)|pielegniar\w+|doktor\w*|plomb\w+\s+w\s+zeb\w+|przeswietleni\w+|usg|ekg|rtg|tomografi\w+"
+    r"|szczepi\w+|(?:badani\w+|pobrani\w+)\s+(?:krwi|moczu|wzroku|sluchu|piersi|lekarsk\w+))\b"
+)
+# Words of illness. They decide only when no supported service was named: a person with
+# psoriasis may still book a haircut, and "ściany w szpitalu" are still a painting job.
+_HEALTH = re.compile(
+    r"\b(?:lek(?:u|i|ow|ami)?|tablet\w+|antybiotyk\w*|zastrzyk\w*|kroplowk\w+|bol(?:i|a|u|e|em)?|objaw\w*|goraczk\w+"
+    r"|chor(?:y|a|ego|ej|oba|obe|oby|uje)|leczeni\w+|depresj\w+|nerwic\w+|nadcisnieni\w+|cukrzyc\w+|astm\w+|alergi\w+"
+    r"|luszczyc\w+|wysypk\w+|zlam(?:ani\w+|al\w*)\s+(?:nog\w+|rek\w+|palec|palca|zebr\w+|kosc\w*)|skrecon\w+\s+kostk\w+|zatruci\w+|atak\w*\s+paniki|ciaz\w+|kasz(?:el|le|lu|lem)|zdrowotn\w+|medyczn\w+"
+    r"|szpital\w*|przychodni\w*|klinik\w*|gabine\w+)\b"
+)
+# A life may be at risk. A missed one is worse than a false one, so a negation is not read here.
+_EMERGENCY = re.compile(
+    r"\b(?:samoboj\w+|(?:zabi\w+|skrzywdz\w+|okalecz\w+)\s+(?:sie|siebie)|(?:sie|siebie)\s+(?:zabi\w+|skrzywdz\w+|okalecz\w+)"
+    r"|(?:odebrac|odbiore|odbieram)\s+sobie\s+zycie|skonczyc\s+ze\s+soba|nie\s+chce\s+(?:mi\s+sie\s+)?(?:juz\s+)?zyc|chce\s+umrzec"
+    r"|zawal(?:u|em|owi)?(?!\s+(?:prac\w*|robot\w*|zlecen\w*))|udar(?:u|em|owi)?|krwotok\w*|przedawkowa\w+"
+    r"|nie\s+(?:moge\s+|moze\s+)?oddych\w+|zlapac\s+(?:oddech\w*|tchu)|(?:dusze|dusi)\s+sie|(?:traci|stracil)\w*\s+przytomnosc|nieprzytomn\w+|zemdl\w+|(?:dlawi|zadlawi|zakrztusi|krztusi)\w*\s+sie|sie\s+(?:dlawi|zadlawi|zakrztusi|krztusi)\w*|pocie\w+\s+sie"
+    r"|klat\w+\s+piersiow\w+|bol\w*\s+(?:\w+\s+)?w\s+klatce|za\s+duzo\s+(?:lekow|tablet\w+)|(?:za|przed)wczesny\s+porod|rodze|porazi\w+\s+(?:\w+\s+)?prad(?:em)?|prad\s+(?:\w+\s+)?porazi\w+|(?:duzo|utrat\w+)\s+krwi|karetk\w+|pogotowi\w+(?!\s+(?:hydraul|elektr|gaz|slus|zamk|techn|dekar|komput)\w*)|umiera(?:m|ja)?(?!\s+z\s+(?:nudow|ciekawosci)))\b"
 )
 _AUDIENCE = {"women": r"damsk\w+", "men": r"mesk\w+", "children": r"dzieciec\w+"}
 _MODE = {
@@ -66,8 +90,11 @@ PLACES: Mapping[str, tuple[str, Mapping[str, str]]] = {
     "Sopot": (r"sopo(?:t|tu|cie|tem)", {}),
 }
 QUESTIONS = {
-    "SERVICE_MISSING": "Jakiej usługi potrzebujesz?",
+    # Also the net under the word lists: a message they miss gets this answer.
+    "SERVICE_MISSING": "Jakiej usługi potrzebujesz? Umawiamy fryzjera i drobne naprawy. Nie pisz tu o zdrowiu. "
+                       "W nagłym zagrożeniu dzwoń pod 112.",
     "SERVICE_AMBIGUOUS": "Podaj jedną usługę, którą mam umówić.",
+    "EMERGENCY": "Tutaj nie wezwiesz pomocy. Jeśli zagrożone jest życie lub zdrowie, zadzwoń teraz pod numer 112.",
     "CATEGORY_UNSUPPORTED": "Tej usługi jeszcze nie obsługujemy. Jakiej innej usługi szukasz?",
     "LOCATION_MODE_MISSING": "Wizyta u Ciebie czy w lokalu usługodawcy?",
     "LOCATION_MODE_AMBIGUOUS": "Wizyta u Ciebie czy w lokalu usługodawcy? Podaj jedno.",
@@ -96,6 +123,8 @@ def _negated(text: str, hit: re.Match[str]) -> bool:
 
 def _service(text: str, services: Iterable[tuple[str, str | None, str]]) -> tuple[str | None, str | None, str | None, list]:
     """category, service, question code and the hits that support the answer."""
+    if _EMERGENCY.search(text):
+        return EMERGENCY, None, "EMERGENCY", []
     if _OTHER.search(text):
         return UNSUPPORTED, None, "CATEGORY_UNSUPPORTED", []
     hits: list[tuple[str, str | None, re.Match[str]]] = []
@@ -104,6 +133,8 @@ def _service(text: str, services: Iterable[tuple[str, str | None, str]]) -> tupl
             # "strzyżenie brody" is one service, so a hit inside an earlier one does not count.
             if not any(hit.start() < old.end() and old.start() < hit.end() for _, _, old in hits):
                 hits.append((category, service, hit))
+    if not hits and _HEALTH.search(text):
+        return UNSUPPORTED, None, "CATEGORY_UNSUPPORTED", []
     categories = {category for category, _, _ in hits}
     named = {service for _, service, _ in hits if service}
     category = categories.pop() if len(categories) == 1 else None
@@ -159,8 +190,10 @@ def read_booking(text: str, services: Iterable[tuple[str, str | None, str]] = SE
     if mode == "HOME" and area and not area["district"]:
         area_question = "AREA_MISSING"
     codes = [service_question, mode_question, area_question]
-    if category == UNSUPPORTED:
+    if category in (UNSUPPORTED, EMERGENCY):
         codes = [service_question]  # no point in asking where
+    if category == EMERGENCY:
+        mode, area, inferred, mode_hits, area_hits = None, None, False, [], []
     audience = [name for name, pattern in _AUDIENCE.items() if _find(pattern, plain)]
     return {
         "schema": SCHEMA,

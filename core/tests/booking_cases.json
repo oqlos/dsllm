@@ -38,5 +38,7 @@
   {"id": "BF-37", "text": "malowanie, Zaspa, u mnie pasuje po 15", "category": null, "service": null, "location_mode": null, "area": {"city": "Gdańsk", "district": "Zaspa"}, "questions": ["SERVICE_MISSING", "LOCATION_MODE_MISSING"]},
   {"id": "BF-38", "text": "proszę oddzwonić do mnie w sprawie strzyżenia, Oliwa", "category": "hairdressing", "service": "haircut", "location_mode": null, "area": {"city": "Gdańsk", "district": "Oliwa"}, "questions": ["LOCATION_MODE_MISSING"]},
   {"id": "BF-39", "text": "jestem w domu po 15, strzyżenie, Oliwa", "category": "hairdressing", "service": "haircut", "location_mode": null, "area": {"city": "Gdańsk", "district": "Oliwa"}, "questions": ["LOCATION_MODE_MISSING"]},
-  {"id": "BF-40", "text": "złota rączka z dojazdem na Zaspę", "category": "crafts", "service": null, "location_mode": "HOME", "area": {"city": "Gdańsk", "district": "Zaspa"}, "questions": ["SERVICE_MISSING"]}
+  {"id": "BF-40", "text": "złota rączka z dojazdem na Zaspę", "category": "crafts", "service": null, "location_mode": "HOME", "area": {"city": "Gdańsk", "district": "Zaspa"}, "questions": ["SERVICE_MISSING"]},
+  {"id": "BF-41", "text": "szukam kardiologa w Gdańsku jutro po 15", "category": "unsupported", "service": null, "location_mode": null, "area": {"city": "Gdańsk", "district": null}, "questions": ["CATEGORY_UNSUPPORTED"]},
+  {"id": "BF-42", "text": "zawał, proszę o pomoc, Oliwa", "category": "emergency", "service": null, "location_mode": null, "area": null, "questions": ["EMERGENCY"]}
 ]
